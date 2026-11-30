@@ -347,7 +347,7 @@ modded class PlayerBase
 			{
 				float strbonesPerkModifier;
 				GetTerjeSkills().GetPerkValue("athlc", "strbones", strbonesPerkModifier);
-				if (TerjeEvent(Math.Clamp(1.0 + strbonesPerkModifier, 0.0, 1.0)))
+				if (TerjeEventInverse(Math.Clamp(1 + strbonesPerkModifier, 0, 1)))
 				{
 					// Prevent bones broke
 					if (GetHealth("RightLeg", "Health") <= 1)
@@ -381,7 +381,7 @@ modded class PlayerBase
 			float survSkillMod;
 			if (g_Game.IsDedicatedServer() && GetTerjeSkills() != null && GetTerjeSkills().GetSkillModifierValue("surv", "survzmbmod", survSkillMod))
 			{
-				float actualDmg = damageResult.GetDamage(dmgZone, "Health") * Math.Clamp(Math.AbsFloat(survSkillMod), 0, 1);
+				float actualDmg = damageResult.GetDamage("", "Health") * Math.Clamp(Math.AbsFloat(survSkillMod), 0, 1);
 				if (actualDmg > 0)
 				{
 					AddHealth("", "Health", actualDmg);
