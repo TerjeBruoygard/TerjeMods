@@ -54,29 +54,26 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		else if (GetTerjeStats().GetAntipoisonLevel() || GetTerjeStats().GetSalve() || GetTerjeStats().GetHealthExtraRegen())
+		if (GetTerjeStats() != null)
 		{
-			return true;
-		}
-		else if (GetTerjeStats().GetPainkillerLevel() || GetTerjeStats().GetHemostatic() || GetTerjeStats().GetBloodRegen())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetAntidepresantLevel() || GetTerjeStats().GetAntibioticLevel() || GetTerjeStats().GetAntisepsis())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetZAntidot() || GetTerjeStats().GetAdrenalin() || GetTerjeStats().GetContusionHeal())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetAntibiohazardLevel() || GetTerjeStats().GetInfluenzaVacine() || GetTerjeStats().GetZVirusVacine())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetRabiesVacine() || GetTerjeStats().GetRabiesCureLevel() || GetTerjeStats().GetImmunityGain())
-		{
-			return true;
+			if (GetTerjeStats().GetAntipoisonLevel())    return true;
+			if (GetTerjeStats().GetSalve())              return true;
+			if (GetTerjeStats().GetHealthExtraRegen())   return true;
+			if (GetTerjeStats().GetPainkillerLevel())    return true;
+			if (GetTerjeStats().GetHemostatic())         return true;
+			if (GetTerjeStats().GetBloodRegen())         return true;
+			if (GetTerjeStats().GetAntidepresantLevel()) return true;
+			if (GetTerjeStats().GetAntibioticLevel())    return true;
+			if (GetTerjeStats().GetAntisepsis())         return true;
+			if (GetTerjeStats().GetZAntidot())           return true;
+			if (GetTerjeStats().GetAdrenalin())          return true;
+			if (GetTerjeStats().GetContusionHeal())      return true;
+			if (GetTerjeStats().GetAntibiohazardLevel()) return true;
+			if (GetTerjeStats().GetInfluenzaVacine())    return true;
+			if (GetTerjeStats().GetZVirusVacine())       return true;
+			if (GetTerjeStats().GetRabiesVacine())       return true;
+			if (GetTerjeStats().GetRabiesCureLevel())    return true;
+			if (GetTerjeStats().GetImmunityGain())       return true;
 		}
 		
 		return false;
@@ -88,13 +85,14 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		else if (GetTerjeStats().GetZVirusLevel() || GetTerjeStats().GetSepsisLevel() || GetTerjeStats().GetRabiesLevel())
+		if (GetTerjeStats() != null)
 		{
-			return true;
-		}
-		else if (GetTerjeStats().GetInfluenzaLevel() || GetTerjeStats().GetHeatStrokeLevel()  || GetTerjeStats().GetPoisonLevel() || GetTerjeStats().GetBiohazardLevel())
-		{
-			return true;
+			if (GetTerjeStats().GetZVirusLevel())     return true;
+			if (GetTerjeStats().GetSepsisLevel())     return true;
+			if (GetTerjeStats().GetRabiesLevel())     return true;
+			if (GetTerjeStats().GetInfluenzaLevel())  return true;
+			if (GetTerjeStats().GetPoisonLevel())     return true;
+			if (GetTerjeStats().GetBiohazardLevel())  return true;
 		}
 		
 		return false;
