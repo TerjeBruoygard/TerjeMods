@@ -91,6 +91,7 @@ modded class PlayerBase
 			if (GetTerjeStats().GetSepsisLevel())     return true;
 			if (GetTerjeStats().GetRabiesLevel())     return true;
 			if (GetTerjeStats().GetInfluenzaLevel())  return true;
+			if (GetTerjeStats().GetHeatStrokeLevel()) return true;
 			if (GetTerjeStats().GetPoisonLevel())     return true;
 			if (GetTerjeStats().GetBiohazardLevel())  return true;
 		}
