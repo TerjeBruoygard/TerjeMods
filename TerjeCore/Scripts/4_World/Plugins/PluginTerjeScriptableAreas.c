@@ -121,7 +121,7 @@ class PluginTerjeScriptableAreas : PluginBase
 		}
 		
 		TerjeXmlObject nodeChance = areaXml.GetChildByNodeName("SpawnChance");
-		if ((nodeChance != null) && TerjeEvent(nodeChance.GetValue().ToFloat()))
+		if ((nodeChance != null) && TerjeEventInverse(nodeChance.GetValue().ToFloat()))
 		{
 			return;
 		}
