@@ -1,5 +1,7 @@
 modded class StomachItem
 {
+	PlayerBase m_Player;
+	
 	override bool ProcessDigestion(float digestion_points, out float water, out float energy, out float toxicity, out float volume, out int agents, out float consumed_amount)
 	{
 		bool emptyStomach = super.ProcessDigestion(digestion_points, water, energy, toxicity, volume, agents, consumed_amount);
@@ -108,5 +110,10 @@ modded class PlayerStomach
 		}
 
 		super.AddToStomach(class_name, amount, food_stage, agents, temperature);
+		
+        foreach (StomachItem item : m_StomachContents)
+        {
+            item.m_Player = m_Player;
+        }
 	}
 }
