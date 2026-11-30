@@ -32,6 +32,7 @@ modded class PlayerBase
 		modifiers.Insert(new TerjePlayerModifierZVirus());
 		modifiers.Insert(new TerjePlayerModifierPoison());
 		modifiers.Insert(new TerjePlayerModifierInfluenza());
+		modifiers.Insert(new TerjePlayerModifierHeatStroke());
 		modifiers.Insert(new TerjePlayerModifierOverdose());
 		modifiers.Insert(new TerjePlayerModifierContusion());
 		modifiers.Insert(new TerjePlayerModifierHemostatic());
@@ -91,7 +92,7 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		else if (GetTerjeStats().GetInfluenzaLevel() || GetTerjeStats().GetPoisonLevel() || GetTerjeStats().GetBiohazardLevel())
+		else if (GetTerjeStats().GetInfluenzaLevel() || GetTerjeStats().GetHeatStrokeLevel()  || GetTerjeStats().GetPoisonLevel() || GetTerjeStats().GetBiohazardLevel())
 		{
 			return true;
 		}
@@ -243,6 +244,11 @@ modded class PlayerBase
 			}
 			
 			if (GetTerjeStats().GetInfluenzaLevel() > 2) 
+			{
+				return true;
+			}
+			
+			if (GetTerjeStats().GetHeatStrokeLevel() > 2) 
 			{
 				return true;
 			}

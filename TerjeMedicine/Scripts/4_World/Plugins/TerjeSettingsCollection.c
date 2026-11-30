@@ -178,6 +178,7 @@ modded class TerjeSettingsCollection
 	static int MEDICINE_INFLUENZA_TEMPERATURE_WARN_MODIFIER;
 	static int MEDICINE_INFLUENZA_TEMPERATURE_CRIT_MODIFIER;
 	static int MEDICINE_INFLUENZA_TEMPERATURE_EMPTY_MODIFIER;
+	static int MEDICINE_HEATSTROKE_ENABLED;
 	static int MEDICINE_OVERDOSE_ENABLED;
 	static int MEDICINE_OVERDOSE_VISUAL_EFFECTS;
 	static int MEDICINE_OVERDOSE_DEC_PER_SEC;
@@ -537,6 +538,9 @@ modded class TerjeSettingsCollection
 		MEDICINE_INFLUENZA_TEMPERATURE_WARN_MODIFIER = RegisterSettingFloat("Medicine.InfluenzaTemperatureWarnModifier", "Medicine", "Modifier for the evolve of the disease when the player’s temperature drops below the warning mark (light-blue thermometer).", 0.1, true);
 		MEDICINE_INFLUENZA_TEMPERATURE_CRIT_MODIFIER = RegisterSettingFloat("Medicine.InfluenzaTemperatureCritModifier", "Medicine", "Modifier for the evolve of the disease when the player’s temperature drops below the critical mark (blue thermometer).", 0.5, true);
 		MEDICINE_INFLUENZA_TEMPERATURE_EMPTY_MODIFIER = RegisterSettingFloat("Medicine.InfluenzaTemperatureEmptyModifier", "Medicine", "Modifier for the evolve of the disease when the player’s temperature drops below the empty mark (empty thermometer).", 1.0, true);
+		
+		RegisterRegion("Medicine", "HeatStroke settings");
+		MEDICINE_HEATSTROKE_ENABLED = RegisterSettingBool("Medicine.HeatStrokeEnabled", "Medicine", "The parameter determines whether heatstroke is enabled on the server or not.", true, true);
 		
 		RegisterRegion("Medicine", "Overdose settings");
 		MEDICINE_OVERDOSE_ENABLED = RegisterSettingBool("Medicine.OverdoseEnabled", "Medicine", "The parameter determines whether overdose is enabled on the server or not.", true, true);
