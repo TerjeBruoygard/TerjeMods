@@ -9,6 +9,7 @@ modded class TerjeDamageSource
 	static ref TerjeDamageSource CONTUSION = CreateDamageSource("CONTUSION");
 	static ref TerjeDamageSource HEMATOMAS = CreateDamageSource("HEMATOMAS");
 	static ref TerjeDamageSource INFLUENZA = CreateDamageSource("INFLUENZA");
+	static ref TerjeDamageSource HEATSTROKE = CreateDamageSource("HEATSTROKE");
 	static ref TerjeDamageSource MIND = CreateDamageSource("MIND");
 	static ref TerjeDamageSource PAIN = CreateDamageSource("PAIN");
 	static ref TerjeDamageSource POISON = CreateDamageSource("POISON");

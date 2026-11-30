@@ -35,6 +35,7 @@ class TerjeMedicineConstants
 	const float ZOMBIE_VIRUS_MAX_VALUE = 10;
 	const float SEPSIS_MAX_VALUE = 5;
 	const float PAIN_MAX_VALUE = 5;
+	const float HEATSTROKE_MAX_VALUE = 5;
 	const float INFLUENZA_MAX_VALUE = 5;
 	const float OVERDOSE_MAX_VALUE = 5;
 	const float POISON_MAX_VALUE = 5;
