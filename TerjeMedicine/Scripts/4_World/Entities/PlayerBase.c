@@ -32,7 +32,6 @@ modded class PlayerBase
 		modifiers.Insert(new TerjePlayerModifierZVirus());
 		modifiers.Insert(new TerjePlayerModifierPoison());
 		modifiers.Insert(new TerjePlayerModifierInfluenza());
-		modifiers.Insert(new TerjePlayerModifierHeatStroke());
 		modifiers.Insert(new TerjePlayerModifierOverdose());
 		modifiers.Insert(new TerjePlayerModifierContusion());
 		modifiers.Insert(new TerjePlayerModifierHemostatic());
