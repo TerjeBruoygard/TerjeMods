@@ -204,7 +204,7 @@ modded class BleedingSourcesManagerServer
 				playerTakeDammage = true;
 			}
 			
-			if (playerTakeDammage && TerjeEventInverse(TerjeCalculateZoneProtection(zone, "melee")))
+			if (playerTakeDammage && TerjeEvent(TerjeCalculateZoneProtection(zone, "melee")))
 			{
 				playerTakeDammage = false;
 			}
@@ -355,7 +355,7 @@ modded class BleedingSourcesManagerServer
 				playerTakeDammage = true;
 			}
 			
-			if (playerTakeDammage && TerjeEventInverse(TerjeCalculateZoneProtection(zone, "melee")))
+			if (playerTakeDammage && TerjeEvent(TerjeCalculateZoneProtection(zone, "melee")))
 			{
 				playerTakeDammage = false;
 			}
