@@ -39,7 +39,7 @@ modded class IngameHud
 		notifierWidget.FindAnyWidget("TendencyTemplateArrowDown3").SetName(name + "ArrowDown3");
 		
 		tendencyRoot.RemoveChild(notifierWidget);
-	//	tendencyRoot.Unlink();
+		tendencyRoot.Unlink();
 		
 		int id = 0;
 		foreach (int xid, string xname : m_StatesWidgetNames)
@@ -122,7 +122,7 @@ modded class IngameHud
 		
 		badgeWidget.LoadImageFile(0, iconPath);
 		badgeRoot.RemoveChild(badgeWidget);
-	//	badgeRoot.Unlink();
+		badgeRoot.Unlink();
 		m_Badges.AddChild(badgeWidget);
 		
 		int id = 0;
