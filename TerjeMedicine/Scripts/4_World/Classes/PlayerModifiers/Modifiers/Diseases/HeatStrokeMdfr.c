@@ -11,7 +11,6 @@ modded class HeatStrokePhase1Mdfr
 	{
 		super.OnDeactivate(player);
 		Print("OnDeactivate HeatStroke LvL" + 1);
-		player.GetTerjeStats().SetHeatStrokeValue(0);
 	}
 }
 
@@ -28,7 +27,6 @@ modded class HeatStrokePhase2Mdfr
 	{
 		super.OnDeactivate(player);
 		Print("OnDeactivate HeatStroke LvL" + 2);
-		player.GetTerjeStats().SetHeatStrokeValue(0);
 	}
 }
 
@@ -45,7 +43,6 @@ modded class HeatStrokePhase3Mdfr
 	{
 		super.OnDeactivate(player);
 		Print("OnDeactivate HeatStroke LvL" + 3);
-		player.GetTerjeStats().SetHeatStrokeValue(0);
 	}
 }
 
@@ -62,6 +59,5 @@ modded class HeatStrokePhase4Mdfr
 	{
 		super.OnDeactivate(player);
 		Print("OnDeactivate HeatStroke LvL" + 4);
-		player.GetTerjeStats().SetHeatStrokeValue(0);
 	}
 }
