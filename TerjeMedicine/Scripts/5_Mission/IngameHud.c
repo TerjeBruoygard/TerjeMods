@@ -166,7 +166,7 @@ modded class IngameHud
 			outputColor = GetTerjeBadgeColorCritical();
 			return true;
 		}
-		else if (key == TERJE_BADGE_BIOHAZARD || key == TERJE_BADGE_PAIN || key == TERJE_BADGE_OVERDOSE || key == TERJE_BADGE_SEPSIS || key == TERJE_BADGE_INFLUENZA || key == TERJE_BADGE_HEATSTROKE || key == TERJE_BADGE_POISON || key == TERJE_BADGE_RABIES)
+		else if (key == TERJE_BADGE_BIOHAZARD || key == TERJE_BADGE_PAIN || key == TERJE_BADGE_OVERDOSE || key == TERJE_BADGE_SEPSIS || key == TERJE_BADGE_INFLUENZA || key == TERJE_BADGE_POISON || key == TERJE_BADGE_RABIES)
 		{
 			if (value <= 2)
 			{
