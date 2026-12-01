@@ -13,8 +13,11 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 			return;
 		}
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		// Handle tendency and visual stats
-		float currentSleepingValue = player.GetTerjeStats().GetSleepingValue();
+		float currentSleepingValue = stats.GetSleepingValue();
 		if (m_sleepingLastValue < 0)
 		{
 			m_sleepingLastValue = currentSleepingValue;
@@ -44,7 +47,7 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 		
 		// Handle wake-up conditions
 		bool isEnergedMarker = false;
-		int lastSleepingStateInt = player.GetTerjeStats().GetSleepingState();
+		int lastSleepingStateInt = stats.GetSleepingState();
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_SLEEPING_BLOCK_ON_FULL) && sleepLevel == 1 && lastSleepingStateInt <= 0)
 		{
 			isEnergedMarker = true;
@@ -56,13 +59,13 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 		}
 		
 		// Update sleeping tendency
-		player.GetTerjeStats().SetSleepingLevelAndTendency(sleepLevel, sleepTendency);
+		stats.SetSleepingLevelAndTendency(sleepLevel, sleepTendency);
 		m_sleepingLastValue = currentSleepingValue;
 		
 		// Handle energy-drink effects
 		float sleepingIncValue;
 		float sleepingIncTimer;
-		if (player.GetTerjeStats().GetSleepingIncrement(sleepingIncValue, sleepingIncTimer))
+		if (stats.GetSleepingIncrement(sleepingIncValue, sleepingIncTimer))
 		{
 			sleepingIncTimer -= deltaTime;
 			if (sleepingIncTimer <= 0)
@@ -76,10 +79,10 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 				isEnergedMarker = true;
 			}
 			
-			player.GetTerjeStats().SetSleepingIncrement(sleepingIncValue, sleepingIncTimer);
+			stats.SetSleepingIncrement(sleepingIncValue, sleepingIncTimer);
 		}
 		
-		if (player.GetTerjeStats().GetSleepingDecrement(sleepingIncValue, sleepingIncTimer))
+		if (stats.GetSleepingDecrement(sleepingIncValue, sleepingIncTimer))
 		{
 			sleepingIncTimer -= deltaTime;
 			if (sleepingIncTimer <= 0)
@@ -92,7 +95,7 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 				currentSleepingValue -= sleepingIncValue * deltaTime;
 			}
 			
-			player.GetTerjeStats().SetSleepingDecrement(sleepingIncValue, sleepingIncTimer);
+			stats.SetSleepingDecrement(sleepingIncValue, sleepingIncTimer);
 		}
 		
 		// Handle action stats
@@ -176,7 +179,7 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 		}
 		
 		int sleepingStateInt = (int)sleepingState;
-		player.GetTerjeStats().SetSleepingState(sleepingStateInt);
+		stats.SetSleepingState(sleepingStateInt);
 		m_lastSleepingMarker = isSleepingMarker;
 		
 		if (sleepingStateInt > 0 && !isUnconsciousMarker)
@@ -213,7 +216,7 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 			float sleepingIncMind = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_SLEEPING_MIND_INC);
 			if (sleepingIncMind > 0)
 			{
-				player.GetTerjeStats().SetMindValue(player.GetTerjeStats().GetMindValue() + (sleepingIncMind * deltaTime));
+				stats.SetMindValue(stats.GetMindValue() + (sleepingIncMind * deltaTime));
 			}
 		}
 		else
@@ -222,7 +225,7 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 		}
 		
 		currentSleepingValue += sleepingDiff;
-		player.GetTerjeStats().SetSleepingValue(currentSleepingValue);
+		stats.SetSleepingValue(currentSleepingValue);
 		
 		if (!player.GetAllowDamage())
 		{
@@ -248,7 +251,7 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.SLEEPING, sleepingBloodDecCritical * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive() || stats == null)
 			{
 				return;
 			}
@@ -256,7 +259,7 @@ class TerjePlayerModifierSleeping : TerjePlayerModifierBase
 			float sleepingMindDecCritical = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_SLEEPING_MIND_DEC);
 			if (sleepingMindDecCritical > 0)
 			{
-				player.GetTerjeStats().SetMindValue(player.GetTerjeStats().GetMindValue() - (sleepingMindDecCritical * deltaTime));
+				stats.SetMindValue(stats.GetMindValue() - (sleepingMindDecCritical * deltaTime));
 			}
 		}
 	}

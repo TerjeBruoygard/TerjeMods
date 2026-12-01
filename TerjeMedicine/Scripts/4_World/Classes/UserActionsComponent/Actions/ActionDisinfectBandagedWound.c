@@ -32,15 +32,19 @@ class ActionDisinfectBandagedWoundSelf: ActionDisinfectBase
 		PlayerBase target = PlayerBase.Cast(action_data.m_Player);
 		if (action_data.m_MainItem && target)
 		{
-			if (target.GetTerjeStats().GetBandagesDirty() > 0)
+			TerjePlayerStats stats = target.GetTerjeStats();
+			if (stats)
 			{
-				target.GetTerjeStats().SetBandagesDirty(target.GetTerjeStats().GetBandagesDirty() - 1);
-				target.GetTerjeStats().SetBandagesClean(target.GetTerjeStats().GetBandagesClean() + 1);
-			}
-			else if (target.GetTerjeStats().GetSuturesBandagedDirty() > 0)
-			{
-				target.GetTerjeStats().SetSuturesBandagedDirty(target.GetTerjeStats().GetSuturesBandagedDirty() - 1);
-				target.GetTerjeStats().SetSuturesBandagedClean(target.GetTerjeStats().GetSuturesBandagedClean() + 1);
+				if (stats.GetBandagesDirty() > 0)
+				{
+					stats.SetBandagesDirty(stats.GetBandagesDirty() - 1);
+					stats.SetBandagesClean(stats.GetBandagesClean() + 1);
+				}
+				else if (stats.GetSuturesBandagedDirty() > 0)
+				{
+					stats.SetSuturesBandagedDirty(stats.GetSuturesBandagedDirty() - 1);
+					stats.SetSuturesBandagedClean(stats.GetSuturesBandagedClean() + 1);
+				}
 			}
 		}
 		
@@ -88,15 +92,19 @@ class ActionDisinfectBandagedWoundTarget: ActionDisinfectBase
 		{
 			if (CanReceiveAction(action_data.m_Target))
 			{
-				if (target.GetTerjeStats().GetBandagesDirty() > 0)
+				TerjePlayerStats stats = target.GetTerjeStats();
+				if (stats)
 				{
-					target.GetTerjeStats().SetBandagesDirty(target.GetTerjeStats().GetBandagesDirty() - 1);
-					target.GetTerjeStats().SetBandagesClean(target.GetTerjeStats().GetBandagesClean() + 1);
-				}
-				else if (target.GetTerjeStats().GetSuturesBandagedDirty() > 0)
-				{
-					target.GetTerjeStats().SetSuturesBandagedDirty(target.GetTerjeStats().GetSuturesBandagedDirty() - 1);
-					target.GetTerjeStats().SetSuturesBandagedClean(target.GetTerjeStats().GetSuturesBandagedClean() + 1);
+					if (stats.GetBandagesDirty() > 0)
+					{
+						stats.SetBandagesDirty(stats.GetBandagesDirty() - 1);
+						stats.SetBandagesClean(stats.GetBandagesClean() + 1);
+					}
+					else if (stats.GetSuturesBandagedDirty() > 0)
+					{
+						stats.SetSuturesBandagedDirty(stats.GetSuturesBandagedDirty() - 1);
+						stats.SetSuturesBandagedClean(stats.GetSuturesBandagedClean() + 1);
+					}
 				}
 				
 				Apply(action_data);

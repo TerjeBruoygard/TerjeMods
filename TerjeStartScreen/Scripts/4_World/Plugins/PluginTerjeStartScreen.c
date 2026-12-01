@@ -1027,9 +1027,10 @@ class PluginTerjeStartScreen : PluginBase
 		player.m_terjeStartScreenParams = null;
 		player.SetSynchDirty();
 		
-		if (player.GetTerjeStats() != null)
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
-			player.GetTerjeStats().SetStartScreenInProgress(false);
+			stats.SetStartScreenInProgress(false);
 		}
 		
 		if (player.IsAlive())

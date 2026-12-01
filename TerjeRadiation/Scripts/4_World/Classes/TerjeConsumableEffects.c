@@ -4,21 +4,22 @@ modded class TerjeConsumableEffects
 	{
 		super.TerjeApplyPositiveEffects(classname, player, amount, perkPharmacMod);
 		
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
 			int medLevel = GetTerjeGameConfig().ConfigGetInt( classname + " medAntiradLevel" );
 			if (medLevel > 0)
 			{
 				int medActiveLevel = 0;
 				float medActiveTimeSec = 0;
-				player.GetTerjeStats().GetAntirad(medActiveLevel, medActiveTimeSec);
+				stats.GetAntirad(medActiveLevel, medActiveTimeSec);
 				
 				float medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medAntiradTimeSec" );
 				if (medLevel >= medActiveLevel && medTimeSec > 0)
 				{
 					int MaxTimeSec = TerjeGetMaxTimeSec(classname, "Antirad");
 					float ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetAntirad(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetAntirad(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}
 			}
 		}
@@ -28,12 +29,13 @@ modded class TerjeConsumableEffects
 	{
 		super.TerjeApplyNegativeEffects(classname, player, amount);
 		
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
 			float medDmgValue = GetTerjeGameConfig().ConfigGetFloat( classname + " medRadiationIncrement" );
 			if (medDmgValue != 0)
 			{
-				player.GetTerjeStats().SetRadiationValue(player.GetTerjeStats().GetRadiationValue() + (medDmgValue * amount));
+				stats.SetRadiationValue(stats.GetRadiationValue() + (medDmgValue * amount));
 			}
 		}
 	}

@@ -9,15 +9,18 @@ class TerjePlayerModifierContusion : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
-		float healValue = player.GetTerjeStats().GetContusionHealValue();
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
+		float healValue = stats.GetContusionHealValue();
 		if (healValue > 0)
 		{
-			player.GetTerjeStats().SetContusionHealValue(healValue - deltaTime);
+			stats.SetContusionHealValue(healValue - deltaTime);
 		}
 		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_CONTUSION_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetContusionValue(0);
+			stats.SetContusionValue(0);
 			return;
 		}
 		
@@ -26,7 +29,7 @@ class TerjePlayerModifierContusion : TerjePlayerModifierBase
 			return;
 		}
 		
-		float contusionValue = player.GetTerjeStats().GetContusionValue();
+		float contusionValue = stats.GetContusionValue();
 		if (contusionValue > 0)
 		{
 			int contusionIntOrig = (int)contusionValue;
@@ -40,7 +43,7 @@ class TerjePlayerModifierContusion : TerjePlayerModifierBase
 			}
 			
 			contusionValue -= (contusionDecPerSec * contusionHealModifier * deltaTime);
-			player.GetTerjeStats().SetContusionValue(contusionValue);
+			stats.SetContusionValue(contusionValue);
 			
 			if (contusionValue > 1)
 			{

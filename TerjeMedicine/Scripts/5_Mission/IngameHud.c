@@ -176,7 +176,6 @@ modded class IngameHud
 				return true;
 			}
 			
-			// starts red, then goes blinking
 			case TERJE_BADGE_BIOHAZARD:
 			case TERJE_BADGE_PAIN:
 			case TERJE_BADGE_OVERDOSE:

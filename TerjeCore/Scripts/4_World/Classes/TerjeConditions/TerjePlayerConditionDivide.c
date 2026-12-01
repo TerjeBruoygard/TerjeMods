@@ -40,9 +40,10 @@ class TerjePlayerConditionDivide : TerjePlayerConditionBase
 			}
 			else
 			{
-				if (player.GetTerjeStats() != null)
+				TerjePlayerStats stats = player.GetTerjeStats();
+				if (stats)
 				{
-					player.GetTerjeStats().SetUserVariableInt(name, TerjeMathHelper.ClampInt((player.GetTerjeStats().GetUserVariableInt(name)) / valueInt, min, max));
+					stats.SetUserVariableInt(name, TerjeMathHelper.ClampInt((stats.GetUserVariableInt(name)) / valueInt, min, max));
 				}
 			}
 		}

@@ -41,92 +41,99 @@ modded class MissionGameplay
 	{
 		super.OnUpdateTerjeCustomBadges(player, detailedDiseaseHudBadges, detailedHealingHudBadges);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		// Notifiers
 		if (m_Hud.TERJE_NOTIFIER_SLEEPING != -1)
 		{
-			m_Hud.DisplayNotifier(m_Hud.TERJE_NOTIFIER_SLEEPING, player.GetTerjeStats().GetSleepingTendency(), player.GetTerjeStats().GetSleepingLevel());
+			m_Hud.DisplayNotifier(m_Hud.TERJE_NOTIFIER_SLEEPING, stats.GetSleepingTendency(), stats.GetSleepingLevel());
 		}
 		
 		if (m_Hud.TERJE_NOTIFIER_MIND != -1)
 		{
-			m_Hud.DisplayNotifier(m_Hud.TERJE_NOTIFIER_MIND, player.GetTerjeStats().GetMindTendency(), player.GetTerjeStats().GetMindLevel());
+			m_Hud.DisplayNotifier(m_Hud.TERJE_NOTIFIER_MIND, stats.GetMindTendency(), stats.GetMindLevel());
 		}
 		
 		if (m_Hud.TERJE_NOTIFIER_HAND != -1)
 		{
-			m_Hud.DisplayNotifier(m_Hud.TERJE_NOTIFIER_HAND, 0, player.GetTerjeStats().GetHandLevel());
+			m_Hud.DisplayNotifier(m_Hud.TERJE_NOTIFIER_HAND, 0, stats.GetHandLevel());
 		}
 		
 		// Badges (Deseases)
-		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_HEMATOMA, player.GetTerjeStats().GetHematomasCount());
-		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BULLETWOUND, player.GetTerjeStats().GetBulletWounds());
-		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_STUBWOUND, player.GetTerjeStats().GetStubWounds());
-		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_CONTUSION, (int)player.GetTerjeStats().GetContusion());
-		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_VISCERA, (int)player.GetTerjeStats().GetViscera());
+		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_HEMATOMA, stats.GetHematomasCount());
+		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BULLETWOUND, stats.GetBulletWounds());
+		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_STUBWOUND, stats.GetStubWounds());
+		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_CONTUSION, (int)stats.GetContusion());
+		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_VISCERA, (int)stats.GetViscera());
 		
 		if (detailedDiseaseHudBadges)
 		{
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_PAIN, player.GetTerjeStats().GetPainLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_OVERDOSE, player.GetTerjeStats().GetOverdoseLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ZVIRUS, player.GetTerjeStats().GetZVirusLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_SEPSIS, player.GetTerjeStats().GetSepsisLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_INFLUENZA, player.GetTerjeStats().GetInfluenzaLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_HEATSTROKE, player.GetTerjeStats().GetHeatStrokeLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_POISON, player.GetTerjeStats().GetPoisonLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BIOHAZARD, player.GetTerjeStats().GetBiohazardLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_RABIES, player.GetTerjeStats().GetRabiesLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_PAIN, stats.GetPainLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_OVERDOSE, stats.GetOverdoseLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ZVIRUS, stats.GetZVirusLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_SEPSIS, stats.GetSepsisLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_INFLUENZA, stats.GetInfluenzaLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_HEATSTROKE, stats.GetHeatStrokeLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_POISON, stats.GetPoisonLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BIOHAZARD, stats.GetBiohazardLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_RABIES, stats.GetRabiesLevel());
 		}
 		
 		// Badges (Medicine)
 		if (!GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_ENABLE_DETAILED_SANITARY_DISPLAY))
 		{
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_DISINFECTED, (int)player.GetTerjeStats().GetDisinfected());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_DISINFECTED, (int)stats.GetDisinfected());
 		}
-		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BANDAGED_CLEAN, player.GetTerjeStats().GetBandagesClean() + player.GetTerjeStats().GetSuturesBandagedClean());
-		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BANDAGED_DIRTY, player.GetTerjeStats().GetBandagesDirty() + player.GetTerjeStats().GetSuturesBandagedDirty());
-		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_SUTURES_CLEAN, player.GetTerjeStats().GetSuturesClean());
-		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_SUTURES_DIRTY, player.GetTerjeStats().GetSuturesDirty());
+		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BANDAGED_CLEAN, stats.GetBandagesClean() + stats.GetSuturesBandagedClean());
+		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BANDAGED_DIRTY, stats.GetBandagesDirty() + stats.GetSuturesBandagedDirty());
+		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_SUTURES_CLEAN, stats.GetSuturesClean());
+		m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_SUTURES_DIRTY, stats.GetSuturesDirty());
 		
 		if (detailedHealingHudBadges)
 		{
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTIPOISON, player.GetTerjeStats().GetAntipoisonLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_SALVE, (int)player.GetTerjeStats().GetSalve());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_PAINKILLER, player.GetTerjeStats().GetPainkillerLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_HEMOSTATIC, (int)player.GetTerjeStats().GetHemostatic());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BLOODREGEN, (int)player.GetTerjeStats().GetBloodRegen());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTIDEPRESANT, player.GetTerjeStats().GetAntidepresantLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTIBIOTIC, player.GetTerjeStats().GetAntibioticLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTISEPSIS, (int)player.GetTerjeStats().GetAntisepsis());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_Z_ANTIDOT, (int)player.GetTerjeStats().GetZAntidot());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ADRENALIN, (int)player.GetTerjeStats().GetAdrenalin());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_CONTUSSIONHEAL, (int)player.GetTerjeStats().GetContusionHeal());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTIBIOHAZARD, player.GetTerjeStats().GetAntibiohazardLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_VACINA_A, (int)player.GetTerjeStats().GetInfluenzaVacine());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_VACINA_B, (int)player.GetTerjeStats().GetZVirusVacine());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_VACINA_C, (int)player.GetTerjeStats().GetRabiesVacine());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_RABIES_CURE, (int)player.GetTerjeStats().GetRabiesCureLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_GAIN_IMMUNITY, (int)player.GetTerjeStats().GetImmunityGain());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_GAIN_HEALTH, (int)player.GetTerjeStats().GetHealthExtraRegen());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTIPOISON, stats.GetAntipoisonLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_SALVE, (int)stats.GetSalve());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_PAINKILLER, stats.GetPainkillerLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_HEMOSTATIC, (int)stats.GetHemostatic());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BLOODREGEN, (int)stats.GetBloodRegen());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTIDEPRESANT, stats.GetAntidepresantLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTIBIOTIC, stats.GetAntibioticLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTISEPSIS, (int)stats.GetAntisepsis());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_Z_ANTIDOT, (int)stats.GetZAntidot());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ADRENALIN, (int)stats.GetAdrenalin());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_CONTUSSIONHEAL, (int)stats.GetContusionHeal());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ANTIBIOHAZARD, stats.GetAntibiohazardLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_VACINA_A, (int)stats.GetInfluenzaVacine());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_VACINA_B, (int)stats.GetZVirusVacine());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_VACINA_C, (int)stats.GetRabiesVacine());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_RABIES_CURE, (int)stats.GetRabiesCureLevel());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_GAIN_IMMUNITY, (int)stats.GetImmunityGain());
+			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_GAIN_HEALTH, (int)stats.GetHealthExtraRegen());
 		}
 	}
 	
 	override void OnUpdateTerjeCustomGUI(PlayerBase player, float deltaTime)
 	{
 		super.OnUpdateTerjeCustomGUI(player, deltaTime);
+		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		float overdosedEffectMod = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_OVERDOSE_VISUAL_EFFECTS);
-		float overdosedEffectVal = Math.Clamp(((float)player.GetTerjeStats().GetOverdoseLevel() - 0.5) * 0.1, 0, 0.3);
+		float overdosedEffectVal = Math.Clamp(((float)stats.GetOverdoseLevel() - 0.5) * 0.1, 0, 0.3);
 		PPERequester_TerjeMedOverdose.Cast(PPERequesterBank.GetRequester(PPERequesterBank.REQ_TERJEMED_OVERDOSE)).SetOverdosedEffect(overdosedEffectVal, overdosedEffectMod);
 		
 		float painEffectMod = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_VISUAL_EFFECTS);
-		float painEffectVal = Math.Clamp((float)player.GetTerjeStats().GetPainLevel() * 0.1, 0, 0.3);
+		float painEffectVal = Math.Clamp((float)stats.GetPainLevel() * 0.1, 0, 0.3);
 		PPERequester_TerjeMedPain.Cast(PPERequesterBank.GetRequester(PPERequesterBank.REQ_TERJEMED_PAIN)).SetPainEffect(painEffectVal, painEffectMod);
 		
 		float concussionEffectMod = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_CONTUSION_VISUAL_EFFECTS);
-		float concussionEffectVal = Math.Clamp(((int)player.GetTerjeStats().GetContusion()) * 0.1, 0, 0.1);
+		float concussionEffectVal = Math.Clamp(((int)stats.GetContusion()) * 0.1, 0, 0.1);
 		PPERequester_TerjeMedConcussion.Cast(PPERequesterBank.GetRequester(PPERequesterBank.REQ_TERJEMED_CONCUSSION)).SetConcussionEffect(concussionEffectVal, concussionEffectMod);
 		
-		int sleepingLevel = player.GetTerjeStats().GetSleepingLevel() - 4;
-		int sleepingState = player.GetTerjeStats().GetSleepingState();
+		int sleepingLevel = stats.GetSleepingLevel() - 4;
+		int sleepingState = stats.GetSleepingState();
 		float sleepingValue = Math.Max(Math.Clamp(sleepingLevel, 0, 0.6), Math.Clamp(sleepingState, 0, 0.98));
 		PPERequester_TerjeMedSleeping.Cast(PPERequesterBank.GetRequester(PPERequesterBank.REQ_TERJEMED_SLEEPING)).SetSleepingEffect(sleepingValue);
 		
@@ -140,7 +147,7 @@ modded class MissionGameplay
 			PPERequester_TerjeMedPsyonic.Cast(PPERequesterBank.GetRequester(PPERequesterBank.REQ_TERJEMED_PSYONIC)).SetPsyonicEffect(psionicEffectVal * psionicProtection, psionicEffectMod);
 		}
 		
-		int mindStateLevel = player.GetTerjeStats().GetMindLevel();
+		int mindStateLevel = stats.GetMindLevel();
 		if (mindStateLevel >= 4)
 		{
 			float randomCheck = 0.05;

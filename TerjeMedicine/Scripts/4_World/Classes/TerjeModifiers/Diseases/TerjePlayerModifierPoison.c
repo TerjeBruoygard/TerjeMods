@@ -13,23 +13,26 @@ class TerjePlayerModifierPoison : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		int antipoisonLevel = 0;
 		float antipoisonTime = 0;
-		if (player.GetTerjeStats().GetAntipoison(antipoisonLevel, antipoisonTime))
+		if (stats.GetAntipoison(antipoisonLevel, antipoisonTime))
 		{
 			if (antipoisonTime > 0)
 			{
-				player.GetTerjeStats().SetAntipoison(antipoisonLevel, antipoisonTime - deltaTime);
+				stats.SetAntipoison(antipoisonLevel, antipoisonTime - deltaTime);
 			}
 			else if (antipoisonLevel > 0)
 			{
-				player.GetTerjeStats().SetAntipoison(0, 0);
+				stats.SetAntipoison(0, 0);
 			}
 		}
 		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_POSION_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetPoisonValue(0);
+			stats.SetPoisonValue(0);
 			return;
 		}
 		
@@ -65,7 +68,7 @@ class TerjePlayerModifierPoison : TerjePlayerModifierBase
 			}
 		}
 		
-		float poisonValue = player.GetTerjeStats().GetPoisonValue();
+		float poisonValue = stats.GetPoisonValue();
 		int poisonIntOrig = (int)poisonValue;
 		
 		float immunityMod = Math.Clamp(1.0 - GetPlayerImmunity(player), 0.2, 1.0);
@@ -105,7 +108,7 @@ class TerjePlayerModifierPoison : TerjePlayerModifierBase
 				poisonValue -= (antipoisonStrength * poisonDecPerSec * perkPoisonresMod * poisonAntidoteHealMultiplier * deltaTime);	
 			}
 			
-			player.GetTerjeStats().SetPoisonValue(poisonValue);
+			stats.SetPoisonValue(poisonValue);
 			
 			if (poisonLevel == 1)
 			{
@@ -132,7 +135,7 @@ class TerjePlayerModifierPoison : TerjePlayerModifierBase
 				float dmgForce = (poisonValue - 3.0) * poisonCriticalDmgMultiplier;
 				DecreasePlayerHealth(player, TerjeDamageSource.POISON, dmgForce * deltaTime);
 				
-				if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+				if (!player || !player.IsAlive())
 				{
 					return;
 				}

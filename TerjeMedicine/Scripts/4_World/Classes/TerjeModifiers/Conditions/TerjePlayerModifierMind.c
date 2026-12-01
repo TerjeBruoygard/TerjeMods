@@ -11,8 +11,11 @@ class TerjePlayerModifierMind : TerjePlayerModifierBase
 			return;
 		}
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		// Mind visual states
-		float mindCurrentValue = player.GetTerjeStats().GetMindValue(); 
+		float mindCurrentValue = stats.GetMindValue(); 
 		if (m_mindLastValue < 0)
 		{
 			m_mindLastValue = mindCurrentValue;
@@ -40,7 +43,7 @@ class TerjePlayerModifierMind : TerjePlayerModifierBase
 		else if (mindCurrentValue < TerjeMedicineConstants.MIND_LEVEL2) mindLevel = 2;
 		else                                                            mindLevel = 1;
 		
-		player.GetTerjeStats().SetMindLevelAndTendency(mindLevel, mindTendency);
+		stats.SetMindLevelAndTendency(mindLevel, mindTendency);
 		m_mindLastValue = mindCurrentValue;
 		
 		// Mind action states
@@ -50,15 +53,15 @@ class TerjePlayerModifierMind : TerjePlayerModifierBase
 
 		int antidepressLevel = 0;
 		float antidepressTime = 0;
-		if (player.GetTerjeStats().GetAntidepresant(antidepressLevel, antidepressTime))
+		if (stats.GetAntidepresant(antidepressLevel, antidepressTime))
 		{
 			if (antidepressTime > 0)
 			{
-				player.GetTerjeStats().SetAntidepresant(antidepressLevel, antidepressTime - deltaTime);
+				stats.SetAntidepresant(antidepressLevel, antidepressTime - deltaTime);
 			}
 			else if (antidepressLevel > 0)
 			{
-				player.GetTerjeStats().SetAntidepresant(0, 0);
+				stats.SetAntidepresant(0, 0);
 			}
 		}
 		
@@ -89,7 +92,7 @@ class TerjePlayerModifierMind : TerjePlayerModifierBase
 		{
 			float brainTransferAgentsModifier = 0;
 			GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MIND_TRANSFER_AGENTS_MODIFIER, brainTransferAgentsModifier);
-			player.GetTerjeStats().AddMindDegradation(brainTransferAgentsModifier * perkIrmindDecMod, brainAgents * 5);
+			stats.AddMindDegradation(brainTransferAgentsModifier * perkIrmindDecMod, brainAgents * 5);
 			player.RemoveAgent(eAgents.BRAIN);
 		}
 		
@@ -97,7 +100,7 @@ class TerjePlayerModifierMind : TerjePlayerModifierBase
 		
 		float mindDegradationValue = 0;
 		float mindDegradationTime = 0;
-		player.GetTerjeStats().GetMindDegradation(mindDegradationValue, mindDegradationTime);
+		stats.GetMindDegradation(mindDegradationValue, mindDegradationTime);
 		if (player.GetAllowDamage())
 		{
 			if (mindDegradationTime > 0)
@@ -119,8 +122,8 @@ class TerjePlayerModifierMind : TerjePlayerModifierBase
 			mindDegradationTime = 0;
 		}
 		
-		player.GetTerjeStats().SetMindValue(mindCurrentValue);
-		player.GetTerjeStats().SetMindDegradation(mindDegradationValue, mindDegradationTime);
+		stats.SetMindValue(mindCurrentValue);
+		stats.SetMindDegradation(mindDegradationValue, mindDegradationTime);
 		
 		if (!player.GetAllowDamage())
 		{
@@ -132,7 +135,7 @@ class TerjePlayerModifierMind : TerjePlayerModifierBase
 			GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MIND_CRITICAL_DAMAGE, mindCriticalDamage);
 			DecreasePlayerHealth(player, TerjeDamageSource.MIND, mindCriticalDamage * deltaTime);
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}

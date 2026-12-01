@@ -11,29 +11,32 @@ class TerjePlayerModifierInfluenza : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		int antibioticLevel = 0;
 		float antibioticTime = 0;
-		if (player.GetTerjeStats().GetAntibiotic(antibioticLevel, antibioticTime))
+		if (stats.GetAntibiotic(antibioticLevel, antibioticTime))
 		{
 			if (antibioticTime > 0)
 			{
-				player.GetTerjeStats().SetAntibiotic(antibioticLevel, antibioticTime - deltaTime);
+				stats.SetAntibiotic(antibioticLevel, antibioticTime - deltaTime);
 			}
 			else if (antibioticLevel > 0)
 			{
-				player.GetTerjeStats().SetAntibiotic(0, 0);
+				stats.SetAntibiotic(0, 0);
 			}
 		}
 		
-		float vacineTime = player.GetTerjeStats().GetInfluenzaVacineValue();
+		float vacineTime = stats.GetInfluenzaVacineValue();
 		if (vacineTime > 0)
 		{
-			player.GetTerjeStats().SetInfluenzaVacineValue(vacineTime - deltaTime);
+			stats.SetInfluenzaVacineValue(vacineTime - deltaTime);
 		}
 		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_INFLUENZA_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetInfluenzaValue(0);
+			stats.SetInfluenzaValue(0);
 			return;
 		}
 		
@@ -51,7 +54,7 @@ class TerjePlayerModifierInfluenza : TerjePlayerModifierBase
 		GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_INC_PER_SEC, influenzaIncPerSec);
 		
 		float influenzaTemperatureDropModifier = 0;
-		float influenzaValue = player.GetTerjeStats().GetInfluenzaValue();
+		float influenzaValue = stats.GetInfluenzaValue();
 		int influenzaIntOrig = (int)influenzaValue;
 		
 		float vacineModifier = 1.0;
@@ -153,7 +156,7 @@ class TerjePlayerModifierInfluenza : TerjePlayerModifierBase
 				influenzaValue = 0.0;
 			}
 			
-			player.GetTerjeStats().SetInfluenzaValue(influenzaValue);
+			stats.SetInfluenzaValue(influenzaValue);
 			
 			if (influenzaLevel == 1)
 			{
@@ -176,7 +179,7 @@ class TerjePlayerModifierInfluenza : TerjePlayerModifierBase
 				float dmgForce = (influenzaValue - 3.0) * influenzaCriticalDmgMultiplier;
 				DecreasePlayerHealth(player, TerjeDamageSource.INFLUENZA, dmgForce * deltaTime);
 				
-				if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+				if (!player || !player.IsAlive())
 				{
 					return;
 				}

@@ -18,6 +18,9 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			return;
 		}
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		float perkWhealingMod = 1.0;
 		float perkSepsisresMod = 1.0;
 		float perkThkbloodMod = 1.0;
@@ -45,15 +48,15 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 		float hemostaticModifier = 1;
 		float hemostaticValue = 0;
 		float hemostaticTimer = 0;
-		if (player && player.IsAlive() && player.GetTerjeStats().GetHemostatic(hemostaticValue, hemostaticTimer) && hemostaticValue > 0)
+		if (player && player.IsAlive() && stats.GetHemostatic(hemostaticValue, hemostaticTimer) && hemostaticValue > 0)
 		{
 			hemostaticModifier /= (hemostaticValue + 1);
 		}
 		
 		// Wounds
-		int bulletsCount = player.GetTerjeStats().GetBulletWounds();
-		int stubsCount = player.GetTerjeStats().GetStubWounds();
-		bool viscera = player.GetTerjeStats().GetViscera();
+		int bulletsCount = stats.GetBulletWounds();
+		int stubsCount = stats.GetStubWounds();
+		bool viscera = stats.GetViscera();
 		if (viscera && GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_VISCERA_ENABLED))
 		{
 			float visceraHealthLose = 0;
@@ -72,7 +75,7 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.WOUND_VISCERA, visceraBloodLose * perkThkbloodMod * hemostaticModifier * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}
@@ -101,7 +104,7 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.WOUND_STUB, stubsBloodLose * perkThkbloodMod * hemostaticModifier * stubsCount * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}
@@ -123,16 +126,16 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.WOUND_BULLET, bulletsBloodLose * perkThkbloodMod * hemostaticModifier * bulletsCount * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}
 		}
 		
 		// Bandages
-		float bandageHealTimeStat = player.GetTerjeStats().GetBandagesHealtime();
-		int cleanBandages = player.GetTerjeStats().GetBandagesClean();
-		int dirtyBandages = player.GetTerjeStats().GetBandagesDirty();
+		float bandageHealTimeStat = stats.GetBandagesHealtime();
+		int cleanBandages = stats.GetBandagesClean();
+		int dirtyBandages = stats.GetBandagesDirty();
 		if (cleanBandages > 0)
 		{
 			float cleanToDirtyBandageTime = 0;
@@ -151,26 +154,26 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.WOUND_BANDAGED, cleanBandagedBloodLose * perkThkbloodMod * hemostaticModifier * cleanBandages * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}
 			
 			if (cleanToDirtyBandageTime > 0)
 			{
-				float bandagesProgress = player.GetTerjeStats().GetBandagesProgress() + deltaTime;
+				float bandagesProgress = stats.GetBandagesProgress() + deltaTime;
 				if (bandagesProgress > cleanToDirtyBandageTime)
 				{
 					cleanBandages -= 1;
 					dirtyBandages += 1;
 					
-					player.GetTerjeStats().SetBandagesProgress(0);
-					player.GetTerjeStats().SetBandagesClean(cleanBandages);
-					player.GetTerjeStats().SetBandagesDirty(dirtyBandages);
+					stats.SetBandagesProgress(0);
+					stats.SetBandagesClean(cleanBandages);
+					stats.SetBandagesDirty(dirtyBandages);
 				}
 				else
 				{
-					player.GetTerjeStats().SetBandagesProgress(bandagesProgress);
+					stats.SetBandagesProgress(bandagesProgress);
 				}
 			}
 		}
@@ -193,25 +196,25 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.WOUND_BANDAGED, dirtyBandagedBloodLose * perkThkbloodMod * hemostaticModifier * dirtyBandages * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}
 			
-			float dirtyBandageSepsisTimer = player.GetTerjeStats().GetBandagesSepsisTimer();
+			float dirtyBandageSepsisTimer = stats.GetBandagesSepsisTimer();
 			if (dirtyBandageSepsisTimer > GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_DIRTY_BANDAGE_INFECTION_TIMEOUT))
 			{
 				if (TerjeEvent(dirtyBandageInfectionChance * perkSepsisresMod * dirtyBandages * deltaTime))
 				{
-					player.GetTerjeStats().SetSepsisValue(player.GetTerjeStats().GetSepsisValue() + 0.1);
+					stats.SetSepsisValue(stats.GetSepsisValue() + 0.1);
 				}
 			}
 			
-			player.GetTerjeStats().SetBandagesSepsisTimer(dirtyBandageSepsisTimer + deltaTime);
+			stats.SetBandagesSepsisTimer(dirtyBandageSepsisTimer + deltaTime);
 		}
 		else
 		{
-			player.GetTerjeStats().SetBandagesSepsisTimer(0);
+			stats.SetBandagesSepsisTimer(0);
 		}
 		
 		float bandagedWoundsHealTime = 0;
@@ -222,7 +225,7 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			if (bandageHealTimeStat > bandagedWoundsHealTime)
 			{
 				cleanBandages -= 1;
-				player.GetTerjeStats().SetBandagesClean(cleanBandages);
+				stats.SetBandagesClean(cleanBandages);
 			}
 		}
 		else if (dirtyBandages > 0)
@@ -234,7 +237,7 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			if (bandageHealTimeStat > bandagedWoundsHealTime)
 			{
 				dirtyBandages -= 1;
-				player.GetTerjeStats().SetBandagesDirty(dirtyBandages);
+				stats.SetBandagesDirty(dirtyBandages);
 			}
 		}
 		else
@@ -242,13 +245,13 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			bandageHealTimeStat = 0;
 		}
 		
-		player.GetTerjeStats().SetBandagesHealtime(bandageHealTimeStat);
+		stats.SetBandagesHealtime(bandageHealTimeStat);
 		
 		// Sutures
 		bool isSuturesEnabled = GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_SUTURES_ENABLED);
-		float suturesHealTimeStat = player.GetTerjeStats().GetSuturesHealtime();
-		int suturesClean = player.GetTerjeStats().GetSuturesClean();
-		int suturesDirty = player.GetTerjeStats().GetSuturesDirty();
+		float suturesHealTimeStat = stats.GetSuturesHealtime();
+		int suturesClean = stats.GetSuturesClean();
+		int suturesDirty = stats.GetSuturesDirty();
 		if (suturesClean > 0 && isSuturesEnabled)
 		{
 			float cleanToDirtySutureTime = 0;
@@ -267,26 +270,26 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.WOUND_SUTURED, cleanSutureBloodLose * perkThkbloodMod * hemostaticModifier * suturesClean * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}
 			
 			if (cleanToDirtySutureTime > 0)
 			{
-				float saturesProgress = player.GetTerjeStats().GetSuturesProgress() + deltaTime;
+				float saturesProgress = stats.GetSuturesProgress() + deltaTime;
 				if (saturesProgress > cleanToDirtySutureTime)
 				{
 					suturesClean -= 1;
 					suturesDirty += 1;
 					
-					player.GetTerjeStats().SetSuturesProgress(0);
-					player.GetTerjeStats().SetSuturesClean(suturesClean);
-					player.GetTerjeStats().SetSuturesDirty(suturesDirty);
+					stats.SetSuturesProgress(0);
+					stats.SetSuturesClean(suturesClean);
+					stats.SetSuturesDirty(suturesDirty);
 				}
 				else
 				{
-					player.GetTerjeStats().SetSuturesProgress(saturesProgress);
+					stats.SetSuturesProgress(saturesProgress);
 				}
 			}
 		}
@@ -309,25 +312,25 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.WOUND_SUTURED, dirtySutureBloodLose * perkThkbloodMod * hemostaticModifier * suturesDirty * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}
 			
-			float dirtySutureSepsisTimer = player.GetTerjeStats().GetSuturesSepsisTimer();
+			float dirtySutureSepsisTimer = stats.GetSuturesSepsisTimer();
 			if (dirtySutureSepsisTimer > GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_DIRTY_SUTURE_INFECTION_TIMEOUT))
 			{
 				if (TerjeEvent(dirtySutureInfectionChance * perkSepsisresMod * suturesDirty * deltaTime))
 				{
-					player.GetTerjeStats().SetSepsisValue(player.GetTerjeStats().GetSepsisValue() + 0.05);
+					stats.SetSepsisValue(stats.GetSepsisValue() + 0.05);
 				}
 			}
 			
-			player.GetTerjeStats().SetSuturesSepsisTimer(dirtySutureSepsisTimer + deltaTime);
+			stats.SetSuturesSepsisTimer(dirtySutureSepsisTimer + deltaTime);
 		}
 		else
 		{
-			player.GetTerjeStats().SetSuturesSepsisTimer(0);
+			stats.SetSuturesSepsisTimer(0);
 		}
 		
 		float suturedWoundsHealTime = 0;
@@ -338,7 +341,7 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			if (suturesHealTimeStat > suturedWoundsHealTime)
 			{
 				suturesClean -= 1;
-				player.GetTerjeStats().SetSuturesClean(suturesClean);
+				stats.SetSuturesClean(suturesClean);
 			}
 		}
 		else if (suturesDirty > 0 && isSuturesEnabled)
@@ -350,7 +353,7 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			if (suturesHealTimeStat > suturedWoundsHealTime)
 			{
 				suturesDirty -= 1;
-				player.GetTerjeStats().SetSuturesDirty(suturesDirty);
+				stats.SetSuturesDirty(suturesDirty);
 			}
 		}
 		else
@@ -358,12 +361,12 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			suturesHealTimeStat = 0;
 		}
 		
-		player.GetTerjeStats().SetSuturesHealtime(suturesHealTimeStat);
+		stats.SetSuturesHealtime(suturesHealTimeStat);
 		
 		// Bandaged Sutures
-		float suturesBandagedHealTimeStat = player.GetTerjeStats().GetSuturesBandagedHealtime();
-		int suturesBandagedClean = player.GetTerjeStats().GetSuturesBandagedClean();
-		int suturesBandagedDirty = player.GetTerjeStats().GetSuturesBandagedDirty();
+		float suturesBandagedHealTimeStat = stats.GetSuturesBandagedHealtime();
+		int suturesBandagedClean = stats.GetSuturesBandagedClean();
+		int suturesBandagedDirty = stats.GetSuturesBandagedDirty();
 		if (suturesBandagedClean > 0 && isSuturesEnabled)
 		{
 			float cleanToDirtySutureBandagedTime = 0;
@@ -381,26 +384,26 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.WOUND_BANDAGED_SUTURED, cleanSutureBandagedBloodLose * perkThkbloodMod * hemostaticModifier * suturesBandagedClean * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}
 			
 			if (cleanToDirtySutureBandagedTime > 0)
 			{
-				float saturesBandagedProgress = player.GetTerjeStats().GetSuturesBandagedProgress() + deltaTime;
+				float saturesBandagedProgress = stats.GetSuturesBandagedProgress() + deltaTime;
 				if (saturesBandagedProgress > cleanToDirtySutureBandagedTime)
 				{
 					suturesBandagedClean -= 1;
 					suturesBandagedDirty += 1;
 					
-					player.GetTerjeStats().SetSuturesBandagedProgress(0);
-					player.GetTerjeStats().SetSuturesBandagedClean(suturesBandagedClean);
-					player.GetTerjeStats().SetSuturesBandagedDirty(suturesBandagedDirty);
+					stats.SetSuturesBandagedProgress(0);
+					stats.SetSuturesBandagedClean(suturesBandagedClean);
+					stats.SetSuturesBandagedDirty(suturesBandagedDirty);
 				}
 				else
 				{
-					player.GetTerjeStats().SetSuturesBandagedProgress(saturesBandagedProgress);
+					stats.SetSuturesBandagedProgress(saturesBandagedProgress);
 				}
 			}
 		}
@@ -423,25 +426,25 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 				DecreasePlayerBlood(player, TerjeDamageSource.WOUND_BANDAGED_SUTURED, dirtySutureBandagedBloodLose * perkThkbloodMod * hemostaticModifier * suturesBandagedDirty * deltaTime);
 			}
 			
-			if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+			if (!player || !player.IsAlive())
 			{
 				return;
 			}
 			
-			float dirtySutureBandagedSepsisTimer = player.GetTerjeStats().GetSuturesBandagedSepsisTimer();
+			float dirtySutureBandagedSepsisTimer = stats.GetSuturesBandagedSepsisTimer();
 			if (dirtySutureBandagedSepsisTimer > GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_DIRTY_SUTURE_BANDAGED_INFECTION_TIMEOUT))
 			{
 				if (TerjeEvent(dirtySutureBandagedInfectionChance * perkSepsisresMod * suturesBandagedDirty * deltaTime))
 				{
-					player.GetTerjeStats().SetSepsisValue(player.GetTerjeStats().GetSepsisValue() + 0.05);
+					stats.SetSepsisValue(stats.GetSepsisValue() + 0.05);
 				}
 			}
 			
-			player.GetTerjeStats().SetSuturesBandagedSepsisTimer(dirtySutureBandagedSepsisTimer + deltaTime);
+			stats.SetSuturesBandagedSepsisTimer(dirtySutureBandagedSepsisTimer + deltaTime);
 		}
 		else
 		{
-			player.GetTerjeStats().SetSuturesBandagedSepsisTimer(0);
+			stats.SetSuturesBandagedSepsisTimer(0);
 		}
 		
 		float suturedBandagedWoundsHealTime = 0;
@@ -452,7 +455,7 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			if (suturesBandagedHealTimeStat > suturedBandagedWoundsHealTime)
 			{
 				suturesBandagedClean -= 1;
-				player.GetTerjeStats().SetSuturesBandagedClean(suturesBandagedClean);
+				stats.SetSuturesBandagedClean(suturesBandagedClean);
 			}
 		}
 		else if (suturesBandagedDirty > 0 && isSuturesEnabled)
@@ -464,7 +467,7 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			if (suturesBandagedHealTimeStat > suturedBandagedWoundsHealTime)
 			{
 				suturesBandagedDirty -= 1;
-				player.GetTerjeStats().SetSuturesBandagedDirty(suturesBandagedDirty);
+				stats.SetSuturesBandagedDirty(suturesBandagedDirty);
 			}
 		}
 		else
@@ -472,9 +475,9 @@ class TerjePlayerModifierWounds : TerjePlayerModifierBase
 			suturesBandagedHealTimeStat = 0;
 		}
 		
-		player.GetTerjeStats().SetSuturesBandagedHealtime(suturesBandagedHealTimeStat);
+		stats.SetSuturesBandagedHealtime(suturesBandagedHealTimeStat);
 		
-		if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+		if (!player || !player.IsAlive())
 		{
 			return;
 		}
