@@ -26,7 +26,7 @@ modded class IngameHud
 			return oldNotifierWidget.GetUserID();
 		}
 		
-		Widget tendencyRoot = g_Game.GetWorkspace().CreateWidgets("TerjeCore/Layouts/TendencyTemplate.layout", defaultNotifiersPanel);
+		Widget tendencyRoot = g_Game.GetWorkspace().CreateWidgets("TerjeCore/Layouts/TendencyTemplate.layout");
 		Widget notifierWidget = tendencyRoot.FindAnyWidget("TendencyTemplate");
 		
 		notifierWidget.SetName(name);
@@ -37,6 +37,9 @@ modded class IngameHud
 		notifierWidget.FindAnyWidget("TendencyTemplateArrowDown1").SetName(name + "ArrowDown1");
 		notifierWidget.FindAnyWidget("TendencyTemplateArrowDown2").SetName(name + "ArrowDown2");
 		notifierWidget.FindAnyWidget("TendencyTemplateArrowDown3").SetName(name + "ArrowDown3");
+		
+		tendencyRoot.RemoveChild(notifierWidget);
+	//	tendencyRoot.Unlink();
 		
 		int id = 0;
 		foreach (int xid, string xname : m_StatesWidgetNames)
@@ -77,6 +80,7 @@ modded class IngameHud
 		defaultNotifiersPanel.GetSize(x, y);
 		defaultNotifiersPanel.SetSize(x + widgetWidth, y);
 		
+		defaultNotifiersPanel.AddChild(notifierWidget);
 		notifierWidget.SetPos(offsetX + widgetWidth, offsetY);
 		notifierWidget.SetUserID(id);
 		notifierWidget.Show(true);
@@ -108,7 +112,7 @@ modded class IngameHud
 			oldBadgeWidget.Unlink();
 		}
 		
-		Widget badgeRoot = g_Game.GetWorkspace().CreateWidgets("TerjeCore/Layouts/BadgeTemplate.layout", m_Badges);	
+		Widget badgeRoot = g_Game.GetWorkspace().CreateWidgets("TerjeCore/Layouts/BadgeTemplate.layout");	
 		ImageWidget badgeWidget = ImageWidget.Cast(badgeRoot.FindAnyWidget("BadgeTemplate"));
 		TextWidget badgeText = TextWidget.Cast(badgeRoot.FindAnyWidget("BadgeTemplateText"));
 		
@@ -117,6 +121,9 @@ modded class IngameHud
 		badgeText.SetText("");
 		
 		badgeWidget.LoadImageFile(0, iconPath);
+		badgeRoot.RemoveChild(badgeWidget);
+	//	badgeRoot.Unlink();
+		m_Badges.AddChild(badgeWidget);
 		
 		int id = 0;
 		foreach (int xid, string xname : m_BadgesWidgetNames)
