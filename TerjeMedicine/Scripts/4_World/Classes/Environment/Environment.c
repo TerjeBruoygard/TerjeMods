@@ -28,7 +28,7 @@ modded class Environment
 						result = result + (rabiesLevel * rabiesBodyTemperatureModifier);
 					}
 				}
-				
+			}
 		}
 		
 		return result;
