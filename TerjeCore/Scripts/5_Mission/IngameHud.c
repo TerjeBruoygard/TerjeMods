@@ -64,10 +64,7 @@ modded class IngameHud
 			if (childNotifierIter != null && childNotifierIter.IsVisible())
 			{
 				childNotifierIter.GetPos(x, y);
-				if (offsetX < x)
-				{
-					offsetX = x;
-				}
+				if (offsetX < x) offsetX = x;
 			}
 			
 			childNotifierIter = childNotifierIter.GetSibling();
@@ -148,7 +145,7 @@ modded class IngameHud
 		TerjeBadgeType terjeType;
 		if (m_BadgesWidgetTerjeType.Find(key, terjeType) && m_BadgesWidgetNames.Find(key, name))
 		{
-			ref TextWidget badgeText = TextWidget.Cast( m_Badges.FindAnyWidget( name + "_TerjeCounter" ) );
+			TextWidget badgeText = TextWidget.Cast( m_Badges.FindAnyWidget( name + "_TerjeCounter" ) );
 			if (badgeText)
 			{
 				if (terjeType == TerjeBadgeType.DEFAULT)
@@ -180,17 +177,11 @@ modded class IngameHud
 		int overridedBadgeColor;
 		if (GetTerjeSettingBool(TerjeSettingsCollection.CORE_COLORIZED_HUD_BADGES, colorizedHudBadges) && colorizedHudBadges && m_BadgesWidgetNames.Find(key, name) && GetTerjeBadgeColor(key, value, overridedBadgeColor))
 		{
-			ref ImageWidget badgeImageCol = ImageWidget.Cast( m_Badges.FindAnyWidget( name ) );
-			if (badgeImageCol)
-			{
-				badgeImageCol.SetColor(overridedBadgeColor);
-			}
+			ImageWidget badgeImageCol = ImageWidget.Cast( m_Badges.FindAnyWidget( name ) );
+			if (badgeImageCol) badgeImageCol.SetColor(overridedBadgeColor);
 			
-			ref TextWidget badgeTextCol = TextWidget.Cast( m_Badges.FindAnyWidget( name + "_TerjeCounter" ) );
-			if (badgeTextCol)
-			{
-				badgeTextCol.SetColor(overridedBadgeColor);
-			}
+			TextWidget badgeTextCol = TextWidget.Cast( m_Badges.FindAnyWidget( name + "_TerjeCounter" ) );
+			if (badgeTextCol) badgeTextCol.SetColor(overridedBadgeColor);
 		}
 	}
 	
