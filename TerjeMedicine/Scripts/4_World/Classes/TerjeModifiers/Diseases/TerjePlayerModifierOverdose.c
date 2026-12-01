@@ -14,7 +14,10 @@ class TerjePlayerModifierOverdose : TerjePlayerModifierBase
 			return;
 		}
 		
-		float overdoseValue = player.GetTerjeStats().GetOverdoseValue();
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
+		float overdoseValue = stats.GetOverdoseValue();
 		if (overdoseValue > 0)
 		{
 			float perkIntoxicresMod = 1.0;
@@ -30,7 +33,7 @@ class TerjePlayerModifierOverdose : TerjePlayerModifierBase
 			float overdoseDecPerSec = 0;
 			GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_OVERDOSE_DEC_PER_SEC, overdoseDecPerSec);
 			overdoseValue -= (overdoseDecPerSec * perkIntoxicresMod * deltaTime);
-			player.GetTerjeStats().SetOverdoseValue(overdoseValue);
+			stats.SetOverdoseValue(overdoseValue);
 			
 			if (!player.GetAllowDamage())
 			{

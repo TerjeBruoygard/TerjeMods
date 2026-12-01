@@ -14,22 +14,23 @@ modded class BleedingSourcesManagerServer
 	
 	override void RemoveMostSignificantBleedingSource()
 	{
-		if (m_Player.GetTerjeStats())
+		TerjePlayerStats stats = m_Player.GetTerjeStats();
+		if (stats)
 		{
-			if (m_Player.GetTerjeStats().GetStubWounds() > 0)
+			if (stats.GetStubWounds() > 0)
 			{
-				m_Player.GetTerjeStats().SetStubWounds(m_Player.GetTerjeStats().GetStubWounds() - 1);
-				m_Player.GetTerjeStats().SetBandagesClean(m_Player.GetTerjeStats().GetBandagesClean() + 1);
+				stats.SetStubWounds(stats.GetStubWounds() - 1);
+				stats.SetBandagesClean(stats.GetBandagesClean() + 1);
 			}
-			else if (m_Player.GetTerjeStats().GetSuturesClean() > 0)
+			else if (stats.GetSuturesClean() > 0)
 			{
-				m_Player.GetTerjeStats().SetSuturesClean(m_Player.GetTerjeStats().GetSuturesClean() - 1);
-				m_Player.GetTerjeStats().SetSuturesBandagedClean(m_Player.GetTerjeStats().GetSuturesBandagedClean() + 1);
+				stats.SetSuturesClean(stats.GetSuturesClean() - 1);
+				stats.SetSuturesBandagedClean(stats.GetSuturesBandagedClean() + 1);
 			}
-			else if (m_Player.GetTerjeStats().GetSuturesDirty() > 0)
+			else if (stats.GetSuturesDirty() > 0)
 			{
-				m_Player.GetTerjeStats().SetSuturesDirty(m_Player.GetTerjeStats().GetSuturesDirty() - 1);
-				m_Player.GetTerjeStats().SetSuturesBandagedClean(m_Player.GetTerjeStats().GetSuturesBandagedClean() + 1);
+				stats.SetSuturesDirty(stats.GetSuturesDirty() - 1);
+				stats.SetSuturesBandagedClean(stats.GetSuturesBandagedClean() + 1);
 			}
 			else
 			{
@@ -136,10 +137,13 @@ modded class BleedingSourcesManagerServer
 	
 	void TerjeCustomProcessHit(float damage, EntityAI source, int component, string zone, string ammo, vector modelPos)
 	{
-		if ( !m_Player || !m_Player.GetIdentity() || !m_Player.GetTerjeStats() || !m_Player.GetAllowDamage() )
+		if ( !m_Player || !m_Player.GetIdentity() || !m_Player.GetAllowDamage() )
 		{
 			return;
 		}
+		
+		TerjePlayerStats stats = m_Player.GetTerjeStats();
+		if (!stats) return;
 		
 		if (zone == "Brain")
 		{
@@ -175,7 +179,7 @@ modded class BleedingSourcesManagerServer
 		}
 		
 		bool isInKnockout = false;
-		if (m_Player.GetTerjeStats() && m_Player.GetTerjeStats().IsInKnockout())
+		if (stats.IsInKnockout())
 		{
 			isInKnockout = true;
 		}
@@ -231,7 +235,7 @@ modded class BleedingSourcesManagerServer
 				
 				if (TerjeEvent(zombieDammageHematomaChance * perkImpactresMod))
 				{
-					m_Player.GetTerjeStats().SetHematomas(m_Player.GetTerjeStats().GetHematomas() + 1);
+					stats.SetHematomas(stats.GetHematomas() + 1);
 					
 					if (m_Player.IsFaceBlocked(false))
 					{
@@ -240,13 +244,13 @@ modded class BleedingSourcesManagerServer
 					
 					if (TerjeEvent(zombieDammageHematomaVirusChance * perkZmbvirresMod))
 					{
-						m_Player.GetTerjeStats().SetZVirusValue(m_Player.GetTerjeStats().GetZVirusValue() + 0.1);
+						stats.SetZVirusValue(stats.GetZVirusValue() + 0.1);
 					}
 				}
 				
 				if (zone == "Head" && TerjeEvent(zombieDammageContusionChance * perkImpactresMod))
 				{
-					m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
+					stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
 				}
 				
 				if (TerjeEvent(zombieDammageBleedChance * perkDurleathMod))
@@ -255,31 +259,31 @@ modded class BleedingSourcesManagerServer
 					
 					if (TerjeEvent(zombieDammageBleedVirusChance * perkZmbvirresMod))
 					{
-						m_Player.GetTerjeStats().SetZVirusValue(m_Player.GetTerjeStats().GetZVirusValue() + 0.1);
+						stats.SetZVirusValue(stats.GetZVirusValue() + 0.1);
 					}
 				}
 				
 				if (TerjeEvent(zombieDammageStubWoundChance * perkDurleathMod))
 				{
-					m_Player.GetTerjeStats().SetStubWounds(m_Player.GetTerjeStats().GetStubWounds() + 1);
+					stats.SetStubWounds(stats.GetStubWounds() + 1);
 					
 					if (TerjeEvent(zombieDammageStubWoundVirusChance * perkZmbvirresMod))
 					{
-						m_Player.GetTerjeStats().SetZVirusValue(m_Player.GetTerjeStats().GetZVirusValue() + 0.5);
+						stats.SetZVirusValue(stats.GetZVirusValue() + 0.5);
 					}
 				}
 			}
 			
 			if (isInKnockout && playerTakeDammage && (finisherType == 0))
 			{
-				m_Player.GetTerjeStats().IncrementKnockoutFinisher();
+				stats.IncrementKnockoutFinisher();
 			}
 			
 			float mindDegradationValue;
 			float mindDegradationTime;
 			if (GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_ATTACK_MIND_DEGRADATION_VALUE, mindDegradationValue) && GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_ATTACK_MIND_DEGRADATION_TIME, mindDegradationTime))
 			{
-				m_Player.GetTerjeStats().AddMindDegradation(mindDegradationValue, mindDegradationTime);
+				stats.AddMindDegradation(mindDegradationValue, mindDegradationTime);
 			}
 			
 			return;
@@ -293,7 +297,7 @@ modded class BleedingSourcesManagerServer
 			
 			if (!isInKnockout && TerjeOverrideProcessHit_Nonlethal(damage, source, component, zone, ammo, modelPos, playerTakeDammage) && playerTakeDammage)
 			{
-				m_Player.GetTerjeStats().SetHematomas(m_Player.GetTerjeStats().GetHematomas() + 1);
+				stats.SetHematomas(stats.GetHematomas() + 1);
 			}
 			
 			return;
@@ -303,12 +307,12 @@ modded class BleedingSourcesManagerServer
 			playerTakeDammage = true;
 			if (!isInKnockout && TerjeOverrideProcessHit_BearTrap(damage, source, component, zone, ammo, modelPos, playerTakeDammage) && playerTakeDammage)
 			{
-				m_Player.GetTerjeStats().SetStubWounds(m_Player.GetTerjeStats().GetStubWounds() + 1);
+				stats.SetStubWounds(stats.GetStubWounds() + 1);
 				
 				float bearTrapSepsisChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_BEAR_TRAP_SEPSIS_CHANCE);
 				if (TerjeEvent(bearTrapSepsisChance * perkSepsisresMod))
 				{
-					m_Player.GetTerjeStats().SetSepsisValue(m_Player.GetTerjeStats().GetSepsisValue() + 0.1);
+					stats.SetSepsisValue(stats.GetSepsisValue() + 0.1);
 				}
 			}
 		}
@@ -322,12 +326,12 @@ modded class BleedingSourcesManagerServer
 			if (!isInKnockout && TerjeOverrideProcessHit_BarbedWire(damage, source, component, zone, ammo, modelPos, playerTakeDammage) && playerTakeDammage)
 			{
 				AttemptAddBleedingSource(component);
-				m_Player.GetTerjeStats().SetPainValue(m_Player.GetTerjeStats().GetPainValue() + 0.05);
+				stats.SetPainValue(stats.GetPainValue() + 0.05);
 				
 				float barbedWireSepsisChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_BARBED_WIRE_SEPSIS_CHANCE);
 				if (TerjeEvent(barbedWireSepsisChance * perkSepsisresMod))
 				{
-					m_Player.GetTerjeStats().SetSepsisValue(m_Player.GetTerjeStats().GetSepsisValue() + 0.1);
+					stats.SetSepsisValue(stats.GetSepsisValue() + 0.1);
 				}
 			}
 		}
@@ -372,7 +376,7 @@ modded class BleedingSourcesManagerServer
 					}
 					else if (playerTakeDammage && (finisherType == 0))
 					{
-						m_Player.GetTerjeStats().IncrementKnockoutFinisher();
+						stats.IncrementKnockoutFinisher();
 					}
 				}
 				else
@@ -383,7 +387,7 @@ modded class BleedingSourcesManagerServer
 					}
 					else if (playerTakeDammage && ((finisherType == 0) || (finisherType == 1) || ((finisherType == 2) && meleeHeadshot)))
 					{
-						m_Player.GetTerjeStats().IncrementKnockoutFinisher();
+						stats.IncrementKnockoutFinisher();
 					}
 				}
 				
@@ -400,7 +404,7 @@ modded class BleedingSourcesManagerServer
 					{
 						if (meleeHeavyAttack || TerjeEvent(meleeDammageHematomaChance * perkImpactresMod))
 						{
-							m_Player.GetTerjeStats().SetHematomas(m_Player.GetTerjeStats().GetHematomas() + 1);
+							stats.SetHematomas(stats.GetHematomas() + 1);
 						}
 						
 						if (meleeHeadshot)
@@ -409,11 +413,11 @@ modded class BleedingSourcesManagerServer
 							{
 								if (meleeHeavyAttack)
 								{
-									m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
+									stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
 								}
 								else
 								{
-									m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
+									stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
 								}
 							}
 						}
@@ -423,21 +427,21 @@ modded class BleedingSourcesManagerServer
 						bool incrementMeleeSepsis = false;
 						if (source.IsAnimal() || meleeHeavyAttack || TerjeEvent(meleeDammageStubWoundChance * perkDurleathMod))
 						{
-							m_Player.GetTerjeStats().SetStubWounds(m_Player.GetTerjeStats().GetStubWounds() + 1);
+							stats.SetStubWounds(stats.GetStubWounds() + 1);
 							incrementMeleeSepsis = true;
 							
 							if (zone == "Torso" && TerjeEvent(meleeDammageVisceraChance * perkDurleathMod))
 							{
-								m_Player.GetTerjeStats().SetViscera(true);
+								stats.SetViscera(true);
 							}
 							
 							AnimalBase animal = AnimalBase.Cast(source);
 							if (animal && animal.HasTerjeRabies())
 							{
-								float rabiesValue = m_Player.GetTerjeStats().GetRabiesValue();
+								float rabiesValue = stats.GetRabiesValue();
 								if (rabiesValue < 0.75)
 								{
-									m_Player.GetTerjeStats().SetRabiesValue(0.75);
+									stats.SetRabiesValue(0.75);
 								}
 							}
 						}
@@ -449,7 +453,7 @@ modded class BleedingSourcesManagerServer
 						
 						if (incrementMeleeSepsis && TerjeEvent(meleeDammageSepsisChance * perkSepsisresMod))
 						{
-							m_Player.GetTerjeStats().SetSepsisValue(m_Player.GetTerjeStats().GetSepsisValue() + 0.1);
+							stats.SetSepsisValue(stats.GetSepsisValue() + 0.1);
 						}
 					}
 				}
@@ -474,20 +478,20 @@ modded class BleedingSourcesManagerServer
 					{
 						if (TerjeEvent(firearmDammageContusionChance))
 						{
-							m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
+							stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
 						}
 					}
 					else if (zone == "Torso")
 					{
 						if (TerjeEvent(firearmDammageVisceraChance))
 						{
-							m_Player.GetTerjeStats().SetViscera(true);
+							stats.SetViscera(true);
 						}
 					}
 					
 					if (TerjeEvent(firearmDammageSepsisChance * perkSepsisresMod))
 					{
-						m_Player.GetTerjeStats().SetSepsisValue(m_Player.GetTerjeStats().GetSepsisValue() + 0.1);
+						stats.SetSepsisValue(stats.GetSepsisValue() + 0.1);
 					}
 					
 					if (GetTerjeGameConfig().ConfigIsExisting("CfgAmmo " + ammo + " terjeBulletThroughChance"))
@@ -498,23 +502,23 @@ modded class BleedingSourcesManagerServer
 					
 					if (TerjeEvent(firearmBulletThroughChance))
 					{
-						m_Player.GetTerjeStats().SetStubWounds(m_Player.GetTerjeStats().GetStubWounds() + 2);
+						stats.SetStubWounds(stats.GetStubWounds() + 2);
 					}
 					else
 					{
-						m_Player.GetTerjeStats().SetStubWounds(m_Player.GetTerjeStats().GetStubWounds() + 1);
-						m_Player.GetTerjeStats().SetBulletWounds(m_Player.GetTerjeStats().GetBulletWounds() + 1);
+						stats.SetStubWounds(stats.GetStubWounds() + 1);
+						stats.SetBulletWounds(stats.GetBulletWounds() + 1);
 					}
 				}
 				else
 				{
-					m_Player.GetTerjeStats().SetHematomas(m_Player.GetTerjeStats().GetHematomas() + 1);
+					stats.SetHematomas(stats.GetHematomas() + 1);
 					
 					if (firearmHeadshot)
 					{
 						if (TerjeEvent(firearmDammageContusionChance))
 						{
-							m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
+							stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
 						}
 					}
 				}
@@ -522,7 +526,7 @@ modded class BleedingSourcesManagerServer
 			
 			if (isInKnockout && playerTakeDammage && ((finisherType == 0) || (finisherType == 1) || ((finisherType == 2) && firearmHeadshot)))
 			{
-				m_Player.GetTerjeStats().IncrementKnockoutFinisher();
+				stats.IncrementKnockoutFinisher();
 			}
 		}
 		else if (ammoType == "FragGrenade")
@@ -534,11 +538,11 @@ modded class BleedingSourcesManagerServer
 				{
 					if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_FLASHBANG_HEAVY_CONTUSION_CHANCE)))
 					{
-						m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
+						stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
 					}
 					else if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_FLASHBANG_LIGHT_CONTUSION_CHANCE)))
 					{
-						m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
+						stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
 					}
 				}
 			}
@@ -548,7 +552,7 @@ modded class BleedingSourcesManagerServer
 				{
 					if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMMAGE_CONTUSION_CHANCE)))
 					{
-						m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
+						stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
 					}
 					
 					int explosionStubsMaxCount = GetTerjeSettingInt(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMMAGE_STUB_MAX);
@@ -556,7 +560,7 @@ modded class BleedingSourcesManagerServer
 					{
 						if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMMAGE_STUB_CHANCE)))
 						{
-							m_Player.GetTerjeStats().SetStubWounds(m_Player.GetTerjeStats().GetStubWounds() + 1);
+							stats.SetStubWounds(stats.GetStubWounds() + 1);
 						}
 					}
 					
@@ -577,7 +581,7 @@ modded class BleedingSourcesManagerServer
 				
 				if (isInKnockout && playerTakeDammage && (finisherType == 0))
 				{
-					m_Player.GetTerjeStats().IncrementKnockoutFinisher();
+					stats.IncrementKnockoutFinisher();
 				}
 			}
 		}
@@ -716,8 +720,11 @@ modded class BleedingSourcesManagerServer
 				};
 			};
 		*/
-		if (g_Game && source && m_Player && m_Player.GetTerjeStats() != null)
+		if (g_Game && source && m_Player)
 		{
+			TerjePlayerStats stats = m_Player.GetTerjeStats();
+			if (!stats) return true;
+			
 			float value;
 			string configRoot = "CfgVehicles " + source.GetType() + " TerjeCustomInjuries";
 			if (GetTerjeGameConfig().ConfigIsExisting(configRoot))
@@ -750,12 +757,12 @@ modded class BleedingSourcesManagerServer
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " heavyBleedingChance")))
 					{
-						m_Player.GetTerjeStats().SetStubWounds(m_Player.GetTerjeStats().GetStubWounds() + 1);
+						stats.SetStubWounds(stats.GetStubWounds() + 1);
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " internalBleedingChance")))
 					{
-						m_Player.GetTerjeStats().SetViscera(true);
+						stats.SetViscera(true);
 					}
 					
 					value = GetTerjeGameConfig().ConfigGetFloat(configRoot + " hematomaChance");
@@ -773,28 +780,28 @@ modded class BleedingSourcesManagerServer
 						
 						if (TerjeEvent(value * perkImpactresMod))
 						{
-							m_Player.GetTerjeStats().SetHematomas(m_Player.GetTerjeStats().GetHematomas() + 1);
+							stats.SetHematomas(stats.GetHematomas() + 1);
 						}
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " lightContussionChance")))
 					{
-						m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
+						stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " heavyContussionChance")))
 					{
-						m_Player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
+						stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " chemicalPoisonChance")))
 					{
-						m_Player.GetTerjeStats().SetBiohazardValue(m_Player.GetTerjeStats().GetBiohazardValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " chemicalPoisonValue"));
+						stats.SetBiohazardValue(stats.GetBiohazardValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " chemicalPoisonValue"));
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " influenzaInfectionChance")))
 					{
-						m_Player.GetTerjeStats().SetInfluenzaValue(m_Player.GetTerjeStats().GetInfluenzaValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " influenzaInfectionValue"));
+						stats.SetInfluenzaValue(stats.GetInfluenzaValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " influenzaInfectionValue"));
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " radiationChance")))
@@ -817,7 +824,7 @@ modded class BleedingSourcesManagerServer
 						
 						if (TerjeEvent(value * perkZmbvirresMod))
 						{
-							m_Player.GetTerjeStats().SetZVirusValue(m_Player.GetTerjeStats().GetZVirusValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " zombieVirusValue"));
+							stats.SetZVirusValue(stats.GetZVirusValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " zombieVirusValue"));
 						}
 					}
 					
@@ -836,28 +843,28 @@ modded class BleedingSourcesManagerServer
 						
 						if (TerjeEvent(value * perkSepsisresMod))
 						{
-							m_Player.GetTerjeStats().SetSepsisValue(m_Player.GetTerjeStats().GetSepsisValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " sepsisInfectionValue"));
+							stats.SetSepsisValue(stats.GetSepsisValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " sepsisInfectionValue"));
 						}
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " rabiesVirusChance")))
 					{
-						m_Player.GetTerjeStats().SetRabiesValue(m_Player.GetTerjeStats().GetRabiesValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " rabiesVirusValue"));
+						stats.SetRabiesValue(stats.GetRabiesValue() + GetTerjeGameConfig().ConfigGetFloat(configRoot + " rabiesVirusValue"));
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " psiDamageChance")))
 					{
-						m_Player.GetTerjeStats().AddMindDegradation(GetTerjeGameConfig().ConfigGetFloat(configRoot + " psiDamageValue"), GetTerjeGameConfig().ConfigGetFloat(configRoot + " psiDamageTime"));
+						stats.AddMindDegradation(GetTerjeGameConfig().ConfigGetFloat(configRoot + " psiDamageValue"), GetTerjeGameConfig().ConfigGetFloat(configRoot + " psiDamageTime"));
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " sleepDamageChance")))
 					{
-						m_Player.GetTerjeStats().AddSleepingDecrement(GetTerjeGameConfig().ConfigGetFloat(configRoot + " sleepDamageValue"), GetTerjeGameConfig().ConfigGetFloat(configRoot + " sleepDamageTime"));
+						stats.AddSleepingDecrement(GetTerjeGameConfig().ConfigGetFloat(configRoot + " sleepDamageValue"), GetTerjeGameConfig().ConfigGetFloat(configRoot + " sleepDamageTime"));
 					}
 					
 					if (TerjeEvent(GetTerjeGameConfig().ConfigGetFloat(configRoot + " painChance")))
 					{
-						m_Player.GetTerjeStats().SetPainValue(GetTerjeGameConfig().ConfigGetFloat(configRoot + " painValue"));
+						stats.SetPainValue(GetTerjeGameConfig().ConfigGetFloat(configRoot + " painValue"));
 					}
 				}
 				

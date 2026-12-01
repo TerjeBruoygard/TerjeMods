@@ -9,15 +9,18 @@ class TerjePlayerModifierHematomas : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
-		float salveTimer = player.GetTerjeStats().GetSalveValue();
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
+		float salveTimer = stats.GetSalveValue();
 		if (salveTimer > 0)
 		{
-			player.GetTerjeStats().SetSalveValue(salveTimer - deltaTime);
+			stats.SetSalveValue(salveTimer - deltaTime);
 		}
 		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_HEMATOMAS_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetHematomas(0);
+			stats.SetHematomas(0);
 			return;
 		}
 		
@@ -26,7 +29,7 @@ class TerjePlayerModifierHematomas : TerjePlayerModifierBase
 			return;
 		}
 		
-		float hematomas = player.GetTerjeStats().GetHematomas();
+		float hematomas = stats.GetHematomas();
 		if (hematomas > 0)
 		{
 			int hematomasIntOrig = (int)hematomas;
@@ -50,7 +53,7 @@ class TerjePlayerModifierHematomas : TerjePlayerModifierBase
 			}
 			
 			hematomas -= (hematomaHealModifier * deltaTime);
-			player.GetTerjeStats().SetHematomas(hematomas);
+			stats.SetHematomas(hematomas);
 			
 			float hematomasCriticalCount = 1;
 			GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_HEMATOMAS_CRITICAL_COUNT, hematomasCriticalCount);
@@ -61,7 +64,7 @@ class TerjePlayerModifierHematomas : TerjePlayerModifierBase
 				
 				float dmgForce = (hematomas - hematomasCriticalCount) * hematomasCriticalDamage;
 				DecreasePlayerHealth(player, TerjeDamageSource.HEMATOMAS, dmgForce * deltaTime);
-				if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+				if (!player || !player.IsAlive())
 				{
 					return;
 				}

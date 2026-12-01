@@ -11,17 +11,20 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		int antiradLevel = 0;
 		float antiradTime = 0;
-		if (player.GetTerjeStats().GetAntirad(antiradLevel, antiradTime))
+		if (stats.GetAntirad(antiradLevel, antiradTime))
 		{
 			if (antiradTime > 0)
 			{
-				player.GetTerjeStats().SetAntirad(antiradLevel, antiradTime - deltaTime);
+				stats.SetAntirad(antiradLevel, antiradTime - deltaTime);
 			}
 			else if (antiradLevel > 0)
 			{
-				player.GetTerjeStats().SetAntirad(0, 0);
+				stats.SetAntirad(0, 0);
 			}
 		}
 		
@@ -35,8 +38,8 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 			m_immunityInterval -= deltaTime;
 		}
 		
-		float radiationValue = player.GetTerjeStats().GetRadiationValue();
-		float radiationAccumulator = player.GetTerjeStats().GetRadiationAccumulated();
+		float radiationValue = stats.GetRadiationValue();
+		float radiationAccumulator = stats.GetRadiationAccumulated();
 		if (radiationAccumulator > 0)
 		{
 			if (antiradLevel > 0)
@@ -75,7 +78,7 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 				}
 			}
 
-			player.GetTerjeStats().SetRadiationAccumulated(radiationAccumulator);
+			stats.SetRadiationAccumulated(radiationAccumulator);
 		}
 		
 		if (radiationValue > 0)
@@ -109,7 +112,7 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 			}
 			
 			radiationValue -= (radiationDecPerSec * immunityMod * perkRadgenMod * deltaTime);
-			player.GetTerjeStats().SetRadiationValue(radiationValue);
+			stats.SetRadiationValue(radiationValue);
 			
 			if (radiationValue > 1)
 			{
@@ -134,7 +137,7 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 				float dmgForce = (radiationValue - 2.0) * radiationCriticalDmgMultiplier;
 				DecreasePlayerHealth(player, TerjeDamageSource.RADIATION, dmgForce * deltaTime);
 				
-				if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+				if (!player || !player.IsAlive())
 				{
 					return;
 				}

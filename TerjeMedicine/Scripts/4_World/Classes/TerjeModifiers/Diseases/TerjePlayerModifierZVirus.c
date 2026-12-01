@@ -12,21 +12,24 @@ class TerjePlayerModifierZVirus : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
-		float antidotTime = player.GetTerjeStats().GetZAntidotValue();
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
+		float antidotTime = stats.GetZAntidotValue();
 		if (antidotTime > 0)
 		{
-			player.GetTerjeStats().SetZAntidotValue(antidotTime - deltaTime);
+			stats.SetZAntidotValue(antidotTime - deltaTime);
 		}
 		
-		float vacineTime = player.GetTerjeStats().GetZVirusVacineValue();
+		float vacineTime = stats.GetZVirusVacineValue();
 		if (vacineTime > 0)
 		{
-			player.GetTerjeStats().SetZVirusVacineValue(vacineTime - deltaTime);
+			stats.SetZVirusVacineValue(vacineTime - deltaTime);
 		}
 		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_Z_VIRUS_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetZVirusValue(0);
+			stats.SetZVirusValue(0);
 			return;
 		}
 		
@@ -35,7 +38,7 @@ class TerjePlayerModifierZVirus : TerjePlayerModifierBase
 			m_immunityInterval -= deltaTime;
 		}
 	
-		float zombieValue = player.GetTerjeStats().GetZVirusValue();
+		float zombieValue = stats.GetZVirusValue();
 		if (zombieValue > 0)
 		{
 			int zombieIntOrig = (int)zombieValue;
@@ -63,7 +66,7 @@ class TerjePlayerModifierZVirus : TerjePlayerModifierBase
 				zombieValue -= (zombieDecPerSec * deltaTime);
 			}
 			
-			player.GetTerjeStats().SetZVirusValue(zombieValue);
+			stats.SetZVirusValue(zombieValue);
 			
 			if (!player.GetAllowDamage())
 			{
@@ -96,7 +99,7 @@ class TerjePlayerModifierZVirus : TerjePlayerModifierBase
 				float dmgForce = (zombieValue - 3.0) * zombieCriticalDmgMultiplier;
 				DecreasePlayerHealth(player, TerjeDamageSource.ZVIRUS, dmgForce * deltaTime);
 				
-				if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+				if (!player || !player.IsAlive())
 				{
 					return;
 				}

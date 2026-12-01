@@ -107,6 +107,7 @@ modded class ActionBandageBase
 		}
 		
 		float operatorPerkSterilityMod = 1.0;
+		TerjePlayerStats stats = player.GetTerjeStats();
 		if (operator)
 		{
 			float bandagingSepsisChance = 0;
@@ -133,22 +134,22 @@ modded class ActionBandageBase
 				}
 			}
 			
-			if (player && player.GetTerjeStats())
+			if (stats)
 			{
 				if (TerjeEvent(bandagingSepsisChance * operatorPerkSterilityMod * perkSepsisresMod))
 				{
-					player.GetTerjeStats().SetSepsisValue(player.GetTerjeStats().GetSepsisValue() + 0.1);
+					stats.SetSepsisValue(stats.GetSepsisValue() + 0.1);
 				}
 			}
 		}
 		
 		float bandagingSepsisModifier = 1;
 		GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_BANDAGING_SEPSIS_MODIFIER, bandagingSepsisModifier);
-		if (player && player.GetTerjeStats())
+		if (stats)
 		{
 			if (TerjeEvent(item.GetInfectionChance() * operatorPerkSterilityMod * bandagingSepsisModifier * perkSepsisresMod))
 			{
-				player.GetTerjeStats().SetSepsisValue(player.GetTerjeStats().GetSepsisValue() + 0.1);
+				stats.SetSepsisValue(stats.GetSepsisValue() + 0.1);
 			}
 		}
 	}
@@ -171,7 +172,8 @@ modded class ActionBandageBase
 		}
 		
 		float operatorPerkSterilityMod = 1.0;
-		if (operator && operator.GetTerjeStats() && player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (operator && operator.GetTerjeStats() && stats)
 		{
 			float bandagingSepsisChance = 0;
 			ItemBase gloves = operator.GetItemOnSlot("Gloves");
@@ -203,17 +205,17 @@ modded class ActionBandageBase
 			
 			if (TerjeEvent(bandagingSepsisChance * operatorPerkSterilityMod * perkSepsisresMod))
 			{
-				player.GetTerjeStats().SetSepsisValue(player.GetTerjeStats().GetSepsisValue() + 0.25);
+				stats.SetSepsisValue(stats.GetSepsisValue() + 0.25);
 			}
 		}
 		
 		float bandagingSepsisModifier = 1;
 		GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_SURGERY_SEPSIS_MODIFIER, bandagingSepsisModifier);
-		if (player && player.GetTerjeStats())
+		if (stats)
 		{
 			if (TerjeEvent(item.GetInfectionChance() * bandagingSepsisModifier * operatorPerkSterilityMod * perkSepsisresMod))
 			{
-				player.GetTerjeStats().SetSepsisValue(player.GetTerjeStats().GetSepsisValue() + 0.25);
+				stats.SetSepsisValue(stats.GetSepsisValue() + 0.25);
 			}
 		}
 	}
@@ -222,17 +224,18 @@ modded class ActionBandageBase
 	{
 		if (item)
 		{
-			if (player.GetTerjeStats() != null)
+			TerjePlayerStats stats = player.GetTerjeStats();
+			if (stats)
 			{
-				if (player.GetTerjeStats().GetBandagesDirty() > 0)
+				if (stats.GetBandagesDirty() > 0)
 				{
-					player.GetTerjeStats().SetBandagesDirty(player.GetTerjeStats().GetBandagesDirty() - 1);
-					player.GetTerjeStats().SetBandagesClean(player.GetTerjeStats().GetBandagesClean() + 1);
+					stats.SetBandagesDirty(stats.GetBandagesDirty() - 1);
+					stats.SetBandagesClean(stats.GetBandagesClean() + 1);
 				}
-				else if (player.GetTerjeStats().GetSuturesBandagedDirty() > 0)
+				else if (stats.GetSuturesBandagedDirty() > 0)
 				{
-					player.GetTerjeStats().SetSuturesBandagedDirty(player.GetTerjeStats().GetSuturesBandagedDirty() - 1);
-					player.GetTerjeStats().SetSuturesBandagedClean(player.GetTerjeStats().GetSuturesBandagedClean() + 1);
+					stats.SetSuturesBandagedDirty(stats.GetSuturesBandagedDirty() - 1);
+					stats.SetSuturesBandagedClean(stats.GetSuturesBandagedClean() + 1);
 				}
 				
 				PlayerBase operator = PlayerBase.Cast( item.GetHierarchyRootPlayer() ); 

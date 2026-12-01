@@ -9,17 +9,20 @@ class TerjePlayerModifierHemostatic : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		float hemostaticValue = 0;
 		float hemostaticTimer = 0;
-		if (player.GetTerjeStats().GetHemostatic(hemostaticValue, hemostaticTimer))
+		if (stats.GetHemostatic(hemostaticValue, hemostaticTimer))
 		{			
 			if (hemostaticTimer > 0)
 			{
-				player.GetTerjeStats().SetHemostatic(hemostaticValue, hemostaticTimer - deltaTime);
+				stats.SetHemostatic(hemostaticValue, hemostaticTimer - deltaTime);
 			}
 			else if (hemostaticValue > 0)
 			{
-				player.GetTerjeStats().SetHemostatic(0, 0);
+				stats.SetHemostatic(0, 0);
 			}
 		}
 	}

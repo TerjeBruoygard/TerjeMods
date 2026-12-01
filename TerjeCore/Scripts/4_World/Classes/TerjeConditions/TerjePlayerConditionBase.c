@@ -28,9 +28,11 @@ class TerjePlayerConditionBase
 			else if (prefix == "%")
 			{
 				value = value.Substring(1, value.Length() - 1);
-				if (player.GetTerjeStats() != null)
+				
+				TerjePlayerStats stats = player.GetTerjeStats();
+				if (stats)
 				{
-					return player.GetTerjeStats().GetUserVariableInt(value);
+					return stats.GetUserVariableInt(value);
 				}
 				
 				return 0;
@@ -54,9 +56,10 @@ class TerjePlayerConditionBase
 	{
 		if (alias == "lifetime")
 		{
-			if (player.GetTerjeStats() != null)
+			TerjePlayerStats stats = player.GetTerjeStats();
+			if (stats)
 			{
-				return player.GetTerjeStats().GetLifetime();
+				return stats.GetLifetime();
 			}
 		}
 		

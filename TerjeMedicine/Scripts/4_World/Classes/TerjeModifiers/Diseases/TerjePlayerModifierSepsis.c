@@ -11,15 +11,18 @@ class TerjePlayerModifierSepsis : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
-		float antisepsisTime = player.GetTerjeStats().GetAntisepsisValue();
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
+		float antisepsisTime = stats.GetAntisepsisValue();
 		if (antisepsisTime > 0)
 		{	
-			player.GetTerjeStats().SetAntisepsisValue(antisepsisTime - deltaTime);
+			stats.SetAntisepsisValue(antisepsisTime - deltaTime);
 		}
 		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_SEPSIS_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetSepsisValue(0);
+			stats.SetSepsisValue(0);
 			return;
 		}
 		
@@ -33,7 +36,7 @@ class TerjePlayerModifierSepsis : TerjePlayerModifierBase
 			m_immunityInterval -= deltaTime;
 		}
 
-		float sepsisValue = player.GetTerjeStats().GetSepsisValue();
+		float sepsisValue = stats.GetSepsisValue();
 		if (sepsisValue > 0)
 		{
 			int sepsisIntOrig = (int)sepsisValue;
@@ -48,7 +51,7 @@ class TerjePlayerModifierSepsis : TerjePlayerModifierBase
 				sepsisValue -= (sepsisDecPerSec * deltaTime);	
 			}
 			
-			player.GetTerjeStats().SetSepsisValue(sepsisValue);
+			stats.SetSepsisValue(sepsisValue);
 			
 			if (sepsisValue > 1)
 			{
@@ -73,7 +76,7 @@ class TerjePlayerModifierSepsis : TerjePlayerModifierBase
 				float dmgForce = (sepsisValue - 3.0) * sepsisCriticalDmgMultiplier;
 				DecreasePlayerHealth(player, TerjeDamageSource.SEPSIS, dmgForce * deltaTime);
 				
-				if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+				if (!player || !player.IsAlive())
 				{
 					return;
 				}

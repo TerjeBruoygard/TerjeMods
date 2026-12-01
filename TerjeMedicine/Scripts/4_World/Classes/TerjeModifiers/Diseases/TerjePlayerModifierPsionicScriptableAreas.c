@@ -16,6 +16,9 @@ class TerjePlayerModifierPsionicScriptableAreas : TerjePlayerModifierBase
 			return;
 		}
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		PluginTerjeScriptableAreas plugin = GetTerjeScriptableAreas();
 		if (!plugin)
 		{
@@ -45,7 +48,7 @@ class TerjePlayerModifierPsionicScriptableAreas : TerjePlayerModifierBase
 		{
 			float psionicGlobalModifier = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PSIONIC_AREAS_POWER_MOD);
 			float protectionMod = 1.0 - GetTerjeScriptableAreas().CalculatePlayerBodyProtection(player, "psionic", psionicEffectPower);
-			player.GetTerjeStats().AddMindDegradation(psionicEffectPower * psionicGlobalModifier * protectionMod, deltaTime);
+			stats.AddMindDegradation(psionicEffectPower * psionicGlobalModifier * protectionMod, deltaTime);
 		}
 	}
 }

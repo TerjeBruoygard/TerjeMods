@@ -11,29 +11,32 @@ class TerjePlayerModifierRabies : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		int antibioticLevel = 0;
 		float antibioticTime = 0;
-		if (player.GetTerjeStats().GetRabiesCure(antibioticLevel, antibioticTime))
+		if (stats.GetRabiesCure(antibioticLevel, antibioticTime))
 		{
 			if (antibioticTime > 0)
 			{
-				player.GetTerjeStats().SetRabiesCure(antibioticLevel, antibioticTime - deltaTime);
+				stats.SetRabiesCure(antibioticLevel, antibioticTime - deltaTime);
 			}
 			else if (antibioticLevel > 0)
 			{
-				player.GetTerjeStats().SetRabiesCure(0, 0);
+				stats.SetRabiesCure(0, 0);
 			}
 		}
 		
-		float vacineTime = player.GetTerjeStats().GetRabiesVacineValue();
+		float vacineTime = stats.GetRabiesVacineValue();
 		if (vacineTime > 0)
 		{
-			player.GetTerjeStats().SetRabiesVacineValue(vacineTime - deltaTime);
+			stats.SetRabiesVacineValue(vacineTime - deltaTime);
 		}
 		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_RABIES_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetRabiesValue(0);
+			stats.SetRabiesValue(0);
 			return;
 		}
 		
@@ -47,7 +50,7 @@ class TerjePlayerModifierRabies : TerjePlayerModifierBase
 			m_immunityInterval -= deltaTime;
 		}
 		
-		float rabiesValue = player.GetTerjeStats().GetRabiesValue();
+		float rabiesValue = stats.GetRabiesValue();
 		int rabiesIntOrig = (int)rabiesValue;
 		
 		float vacineModifier = 1.0;
@@ -89,7 +92,7 @@ class TerjePlayerModifierRabies : TerjePlayerModifierBase
 				rabiesValue = 0;
 			}
 			
-			player.GetTerjeStats().SetRabiesValue(rabiesValue);
+			stats.SetRabiesValue(rabiesValue);
 			
 			if (rabiesLevel >= 1)
 			{
@@ -114,7 +117,7 @@ class TerjePlayerModifierRabies : TerjePlayerModifierBase
 				float dmgForce = (rabiesValue - 3.0) * rabiesCriticalDmgMultiplier;
 				DecreasePlayerHealth(player, TerjeDamageSource.RABIES, dmgForce * deltaTime);
 				
-				if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+				if (!player || !player.IsAlive())
 				{
 					return;
 				}

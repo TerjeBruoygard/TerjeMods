@@ -33,9 +33,10 @@ class TerjePlayerConditionMultiply : TerjePlayerConditionBase
 			}
 			else
 			{
-				if (player.GetTerjeStats() != null)
+				TerjePlayerStats stats = player.GetTerjeStats();
+				if (stats)
 				{
-					player.GetTerjeStats().SetUserVariableInt(name, TerjeMathHelper.ClampInt((player.GetTerjeStats().GetUserVariableInt(name)) * (EvaluateValueParameter(player, value)), min, max));
+					stats.SetUserVariableInt(name, TerjeMathHelper.ClampInt((stats.GetUserVariableInt(name)) * (EvaluateValueParameter(player, value)), min, max));
 				}
 			}
 		}

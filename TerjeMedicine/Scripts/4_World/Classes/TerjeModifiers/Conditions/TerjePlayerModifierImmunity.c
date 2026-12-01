@@ -11,10 +11,13 @@ class TerjePlayerModifierImmunity : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		float gainForce;
 		float gainTime;
-		float immunity = player.GetTerjeStats().GetInternalImmunity();
-		player.GetTerjeStats().GetImmunityGainValue(gainForce, gainTime);
+		float immunity = stats.GetInternalImmunity();
+		stats.GetImmunityGainValue(gainForce, gainTime);
 		
 		if (gainForce > 0)
 		{
@@ -41,13 +44,13 @@ class TerjePlayerModifierImmunity : TerjePlayerModifierBase
 				gainForce = 0;
 			}
 			
-			player.GetTerjeStats().SetImmunityGainValue(gainForce, gainTime);
+			stats.SetImmunityGainValue(gainForce, gainTime);
 		}
 		else
 		{
 			immunity -= GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INTIMM_LOSE_MOD) * 0.001;
 		}
 		
-		player.GetTerjeStats().SetInternalImmunity(immunity);
+		stats.SetInternalImmunity(immunity);
 	}
 }

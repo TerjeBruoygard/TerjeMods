@@ -24,22 +24,20 @@ class TerjePlayerModifierComa : TerjePlayerModifierBase
 			return;
 		}
 		
-		if (player.GetTerjeStats() == null)
-		{
-			return;
-		}
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
 		
 		bool criticalState = IsPlayerStateCritical(player);
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_ENABLE_KNOCKOUT_TO_COMA))
 		{
-			float knockoutDelay = player.GetTerjeStats().GetKnockoutDelay();
+			float knockoutDelay = stats.GetKnockoutDelay();
 			if (knockoutDelay >= 0)
 			{
-				player.GetTerjeStats().SetKnockoutDelay(knockoutDelay - deltaTime);
+				stats.SetKnockoutDelay(knockoutDelay - deltaTime);
 			}
 			
 			float knockoutTimerMax = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_KNOCKOUT_TIME_MAX);
-			float knockoutTimer = player.GetTerjeStats().GetKnockoutTimer();
+			float knockoutTimer = stats.GetKnockoutTimer();
 			if (knockoutTimer < 0)
 			{
 				if (knockoutDelay < 0)
@@ -51,10 +49,10 @@ class TerjePlayerModifierComa : TerjePlayerModifierBase
 					
 					if (criticalState)
 					{
-						player.GetTerjeStats().SetKnockoutTimer(deltaTime);
-						player.GetTerjeStats().SetAdrenalinValue(0);
-						player.GetTerjeStats().SetHealthExtraRegenTimer(0);
-						player.GetTerjeStats().ResetKnockoutFinisher();
+						stats.SetKnockoutTimer(deltaTime);
+						stats.SetAdrenalinValue(0);
+						stats.SetHealthExtraRegenTimer(0);
+						stats.ResetKnockoutFinisher();
 					}
 				}
 				
@@ -70,32 +68,32 @@ class TerjePlayerModifierComa : TerjePlayerModifierBase
 					player.SetTerjeIndestructible(false);
 				}
 				
-				player.GetTerjeStats().SetKnockoutTimer(-1);
+				stats.SetKnockoutTimer(-1);
 				SetPlayerHealth(player, TerjeDamageSource.COMA, 0);
 				return;
 			}
 			else if (criticalState)
 			{
 				SetPlayerShock(player, TerjeDamageSource.COMA, 0);
-				player.GetTerjeStats().SetKnockoutTimer(knockoutTimer + deltaTime);
+				stats.SetKnockoutTimer(knockoutTimer + deltaTime);
 				
 				if (knockoutTimer >= GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_KNOCKOUT_TIME_SAFE))
 				{
-					if (player.GetTerjeStats().GetKnockoutFinisher() >= GetTerjeSettingInt(TerjeSettingsCollection.MEDICINE_KNOCKOUT_FINISHER_COUNT))
+					if (stats.GetKnockoutFinisher() >= GetTerjeSettingInt(TerjeSettingsCollection.MEDICINE_KNOCKOUT_FINISHER_COUNT))
 					{
 						if (player.GetTerjeIndestructible())
 						{
 							player.SetTerjeIndestructible(false);
 						}
 						
-						player.GetTerjeStats().SetKnockoutTimer(-1);
+						stats.SetKnockoutTimer(-1);
 						SetPlayerHealth(player, TerjeDamageSource.COMA, 0);
 						return;
 					}
 				}
 				else
 				{
-					player.GetTerjeStats().ResetKnockoutFinisher();
+					stats.ResetKnockoutFinisher();
 				}
 			}
 			else
@@ -106,12 +104,12 @@ class TerjePlayerModifierComa : TerjePlayerModifierBase
 					player.SetTerjeIndestructible(false);
 				}
 				
-				player.GetTerjeStats().SetKnockoutTimer(-1);
-				player.GetTerjeStats().SetKnockoutDelay(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_KNOCKOUT_TIME_COOLDOWN));
-				player.GetTerjeStats().ResetKnockoutFinisher();
+				stats.SetKnockoutTimer(-1);
+				stats.SetKnockoutDelay(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_KNOCKOUT_TIME_COOLDOWN));
+				stats.ResetKnockoutFinisher();
 			}
 		}
-		else if (criticalState && (player.GetTerjeStats().GetAdrenalinValue() <= 0))
+		else if (criticalState && (stats.GetAdrenalinValue() <= 0))
 		{
 			SetPlayerShock(player, TerjeDamageSource.COMA, 0);
 		}

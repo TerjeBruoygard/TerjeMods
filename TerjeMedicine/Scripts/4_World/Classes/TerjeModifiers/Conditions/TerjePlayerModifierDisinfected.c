@@ -12,7 +12,10 @@ class TerjePlayerModifierDisinfected : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
-		float m_disinfectedHands = player.GetTerjeStats().GetDisinfectedHands();
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
+		float m_disinfectedHands = stats.GetDisinfectedHands();
 		if (m_disinfectedHands > 0)
 		{
 			if (player.HasBloodyHands())
@@ -20,7 +23,7 @@ class TerjePlayerModifierDisinfected : TerjePlayerModifierBase
 				m_disinfectedHands = 0;
 			}
 			
-			player.GetTerjeStats().SetDisinfectedHands(m_disinfectedHands - deltaTime);
+			stats.SetDisinfectedHands(m_disinfectedHands - deltaTime);
 		}
 		
 		bool disinfectedIndicator = false;
@@ -78,6 +81,6 @@ class TerjePlayerModifierDisinfected : TerjePlayerModifierBase
 			disinfectedIndicator = true;
 		}
 		
-		player.GetTerjeStats().SetDisinfected(disinfectedIndicator);
+		stats.SetDisinfected(disinfectedIndicator);
 	}
 }

@@ -9,17 +9,20 @@ class TerjePlayerModifierAdrenalin : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_ADRENALIN_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetAdrenalinValue(0);
+			stats.SetAdrenalinValue(0);
 			return;
 		}
 		
-		float adrenalineTimer = player.GetTerjeStats().GetAdrenalinValue();
+		float adrenalineTimer = stats.GetAdrenalinValue();
 		if (adrenalineTimer > 0)
 		{
 			bool reviveFromKnockout = false;
-			if (player.GetTerjeStats().IsInKnockout())
+			if (stats.IsInKnockout())
 			{
 				if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_KNOCKOUT_REVIVE_BY_ADR))
 				{
@@ -31,7 +34,7 @@ class TerjePlayerModifierAdrenalin : TerjePlayerModifierBase
 				}
 			}
 			
-			player.GetTerjeStats().SetAdrenalinValue(adrenalineTimer - deltaTime);
+			stats.SetAdrenalinValue(adrenalineTimer - deltaTime);
 			
 			if (!player.GetModifiersManager().IsModifierActive(eModifiers.MDF_EPINEPHRINE))
 			{
