@@ -156,38 +156,52 @@ modded class IngameHud
 		{
 			return true;
 		}
-		else if (key == TERJE_BADGE_CONTUSION || key == TERJE_BADGE_BANDAGED_DIRTY || key == TERJE_BADGE_SUTURES_DIRTY)
+		
+		switch (key)
 		{
-			outputColor = GetTerjeBadgeColorWarning();
-			return true;
-		}
-		else if (key == TERJE_BADGE_BULLETWOUND || key == TERJE_BADGE_VISCERA || key == TERJE_BADGE_STUBWOUND || key == TERJE_BADGE_ZVIRUS)
-		{
-			outputColor = GetTerjeBadgeColorCritical();
-			return true;
-		}
-		else if (key == TERJE_BADGE_BIOHAZARD || key == TERJE_BADGE_PAIN || key == TERJE_BADGE_OVERDOSE || key == TERJE_BADGE_SEPSIS || key == TERJE_BADGE_INFLUENZA || key == TERJE_BADGE_HEATSTROKE || key == TERJE_BADGE_POISON || key == TERJE_BADGE_RABIES)
-		{
-			if (value <= 2)
+			case TERJE_BADGE_CONTUSION:
+			case TERJE_BADGE_BANDAGED_DIRTY:
+			case TERJE_BADGE_SUTURES_DIRTY:
 			{
 				outputColor = GetTerjeBadgeColorWarning();
 				return true;
 			}
-			else
+			
+			case TERJE_BADGE_BULLETWOUND:
+			case TERJE_BADGE_VISCERA:
+			case TERJE_BADGE_STUBWOUND:
+			case TERJE_BADGE_ZVIRUS:
 			{
 				outputColor = GetTerjeBadgeColorCritical();
 				return true;
 			}
-		}
-		else if (key == TERJE_BADGE_HEMATOMA)
-		{
-			if (value <= 8)
+			
+			// starts red, then goes blinking
+			case TERJE_BADGE_BIOHAZARD:
+			case TERJE_BADGE_PAIN:
+			case TERJE_BADGE_OVERDOSE:
+			case TERJE_BADGE_SEPSIS:
+			case TERJE_BADGE_INFLUENZA:
+			case TERJE_BADGE_HEATSTROKE:
+			case TERJE_BADGE_POISON:
+			case TERJE_BADGE_RABIES:
 			{
-				outputColor = GetTerjeBadgeColorWarning();
+				if (value <= 2)
+				{
+					outputColor = GetTerjeBadgeColorWarning();
+					return true;
+				}
+				outputColor = GetTerjeBadgeColorCritical();
 				return true;
 			}
-			else
+			
+			case TERJE_BADGE_HEMATOMA:
 			{
+				if (value <= 8)
+				{
+					outputColor = GetTerjeBadgeColorWarning();
+					return true;
+				}
 				outputColor = GetTerjeBadgeColorCritical();
 				return true;
 			}

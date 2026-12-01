@@ -16,15 +16,16 @@ modded class IngameHud
 		{
 			return true;
 		}
-		else if (key == TERJE_BADGE_RADIATION)
+		
+		switch (key)
 		{
-			if (value <= 2)
+			case TERJE_BADGE_RADIATION:
 			{
-				outputColor = GetTerjeBadgeColorWarning();
-				return true;
-			}
-			else
-			{
+				if (value <= 2)
+				{
+					outputColor = GetTerjeBadgeColorWarning();
+					return true;
+				}
 				outputColor = GetTerjeBadgeColorCritical();
 				return true;
 			}

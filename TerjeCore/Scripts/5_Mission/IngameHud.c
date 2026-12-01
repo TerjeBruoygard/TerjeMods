@@ -187,15 +187,22 @@ modded class IngameHud
 	
 	bool GetTerjeBadgeColor( int key, int value, out int outputColor )
 	{
-		if (key == NTFKEY_FRACTURE || key == NTFKEY_BLEEDISH)
+		switch (key)
 		{
-			outputColor = GetTerjeBadgeColorCritical();
-			return true;
-		}
-		else if (key == NTFKEY_SICK || key == NTFKEY_POISONED || key == NTFKEY_LEGS)
-		{
-			outputColor = GetTerjeBadgeColorWarning();
-			return true;
+			case NTFKEY_FRACTURE:
+			case NTFKEY_BLEEDISH:
+			{
+				outputColor = GetTerjeBadgeColorCritical();
+				return true;
+			}
+			
+			case NTFKEY_SICK:
+			case NTFKEY_POISONED:
+			case NTFKEY_LEGS:
+			{
+				outputColor = GetTerjeBadgeColorWarning();
+				return true;
+			}
 		}
 		
 		outputColor = GetTerjeBadgeColorDefault();
