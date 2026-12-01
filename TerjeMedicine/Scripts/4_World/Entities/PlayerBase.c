@@ -55,10 +55,7 @@ modded class PlayerBase
 		}
 		
 		TerjePlayerStats stats = GetTerjeStats();
-		if (!stats)
-		{
-			return false;
-		}
+		if (!stats) return false;
 		
 		if (stats.GetAntipoisonLevel())    return true;
 		if (stats.GetSalve())              return true;
@@ -208,7 +205,7 @@ modded class PlayerBase
 			return true;
 		}
 		
-		TerjePlayerStats stats = m_Player.GetTerjeStats();
+		TerjePlayerStats stats = GetTerjeStats();
 		if (!stats) return false;
 		
 		if (stats.GetHematomasCount() >= TerjeMedicineConstants.HEMATOMAS_BAD_COUNT) 
