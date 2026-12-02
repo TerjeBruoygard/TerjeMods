@@ -32,6 +32,7 @@ modded class PlayerBase
 		modifiers.Insert(new TerjePlayerModifierZVirus());
 		modifiers.Insert(new TerjePlayerModifierPoison());
 		modifiers.Insert(new TerjePlayerModifierInfluenza());
+		modifiers.Insert(new TerjePlayerModifierHeatStroke());
 		modifiers.Insert(new TerjePlayerModifierOverdose());
 		modifiers.Insert(new TerjePlayerModifierContusion());
 		modifiers.Insert(new TerjePlayerModifierHemostatic());
@@ -93,6 +94,7 @@ modded class PlayerBase
 		if (stats.GetSepsisLevel())     return true;
 		if (stats.GetRabiesLevel())     return true;
 		if (stats.GetInfluenzaLevel())  return true;
+		if (stats.GetHeatStrokeLevel()) return true;
 		if (stats.GetPoisonLevel())     return true;
 		if (stats.GetBiohazardLevel())  return true;
 		
