@@ -44,7 +44,7 @@ modded class ActionDisinfectTarget
 	override void OnFinishProgressServer( ActionData action_data )
 	{
 		PlayerBase target = PlayerBase.Cast(action_data.m_Target.GetObject());		
-		if( target )
+		if( target && target.GetTerjeStats())
 		{
 			target.SetBloodyHands(false);
 			
