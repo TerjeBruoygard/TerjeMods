@@ -156,7 +156,7 @@ modded class IngameHud
 		{
 			return true;
 		}
-		
+    
 		switch (key)
 		{
 			case TERJE_BADGE_CONTUSION:
