@@ -483,6 +483,8 @@ modded class PlayerBase
 	
 	override void EOnPostFrame( IEntity other, int extra )
 	{
+		super.EOnPostFrame( other, extra );
+		
 		if (g_Game && g_Game.IsClient())
 		{
 			if (IsTerjeLocalControlledPlayer())
