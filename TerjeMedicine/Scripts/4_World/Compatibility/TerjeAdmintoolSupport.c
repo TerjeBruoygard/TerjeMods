@@ -32,29 +32,30 @@ modded class TerjeAdmintoolSupport
 	{
 		super.OnHeal(player);
 		
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
-			player.GetTerjeStats().SetBandagesClean(0);
-			player.GetTerjeStats().SetBandagesDirty(0);
-			player.GetTerjeStats().SetSuturesBandagedClean(0);
-			player.GetTerjeStats().SetSuturesBandagedDirty(0);
-			player.GetTerjeStats().SetSuturesClean(0);
-			player.GetTerjeStats().SetSuturesDirty(0);
-			player.GetTerjeStats().SetHematomas(0);
-			player.GetTerjeStats().SetBulletWounds(0);
-			player.GetTerjeStats().SetStubWounds(0);
-			player.GetTerjeStats().SetContusionValue(0);
-			player.GetTerjeStats().SetZVirusValue(0);
-			player.GetTerjeStats().SetViscera(false);
-			player.GetTerjeStats().SetPainValue(0);
-			player.GetTerjeStats().SetInfluenzaValue(0);
-			player.GetTerjeStats().SetSepsisValue(0);
-			player.GetTerjeStats().SetOverdoseValue(0);
-			player.GetTerjeStats().SetPoisonValue(0);
-			player.GetTerjeStats().SetBiohazardValue(0);
-			player.GetTerjeStats().SetRabiesValue(0);
-			player.GetTerjeStats().SetMindValue(TerjeMedicineConstants.MIND_MAX_VALUE);
-			player.GetTerjeStats().SetSleepingValue(TerjeMedicineConstants.SLEEPING_MAX_VALUE);
+			stats.SetBandagesClean(0);
+			stats.SetBandagesDirty(0);
+			stats.SetSuturesBandagedClean(0);
+			stats.SetSuturesBandagedDirty(0);
+			stats.SetSuturesClean(0);
+			stats.SetSuturesDirty(0);
+			stats.SetHematomas(0);
+			stats.SetBulletWounds(0);
+			stats.SetStubWounds(0);
+			stats.SetContusionValue(0);
+			stats.SetZVirusValue(0);
+			stats.SetViscera(false);
+			stats.SetPainValue(0);
+			stats.SetInfluenzaValue(0);
+			stats.SetSepsisValue(0);
+			stats.SetOverdoseValue(0);
+			stats.SetPoisonValue(0);
+			stats.SetBiohazardValue(0);
+			stats.SetRabiesValue(0);
+			stats.SetMindValue(TerjeMedicineConstants.MIND_MAX_VALUE);
+			stats.SetSleepingValue(TerjeMedicineConstants.SLEEPING_MAX_VALUE);
 		}
 	}
 }

@@ -9,17 +9,20 @@ class TerjePlayerModifierBloodRegen : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		float bloodRegenValue = 0;
 		float bloodRegenTimer = 0;
-		if (player.GetTerjeStats().GetBloodRegen(bloodRegenValue, bloodRegenTimer))
+		if (stats.GetBloodRegen(bloodRegenValue, bloodRegenTimer))
 		{
 			if (bloodRegenTimer > 0)
 			{
-				player.GetTerjeStats().SetBloodRegen(bloodRegenValue, bloodRegenTimer - deltaTime);
+				stats.SetBloodRegen(bloodRegenValue, bloodRegenTimer - deltaTime);
 			}
 			else if (bloodRegenValue > 0)
 			{
-				player.GetTerjeStats().SetBloodRegen(0, 0);
+				stats.SetBloodRegen(0, 0);
 			}
 		}
 		

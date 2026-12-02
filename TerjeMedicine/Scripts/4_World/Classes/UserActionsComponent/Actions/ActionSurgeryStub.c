@@ -38,12 +38,16 @@ class ActionSurgeryStubSelf : ActionBandageSelf
 		super.OnStartAnimationLoopServer(action_data);
 		
 		PlayerBase target = PlayerBase.Cast(action_data.m_Player);
-		if (target && target.GetTerjeStats())
+		if (target)
 		{
-			float pain = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_STUBS_FORCE_SURGERY_PAIN);
-			if (target.GetTerjeStats().GetPainValue() < pain)
+			TerjePlayerStats stats = target.GetTerjeStats();
+			if (stats)
 			{
-				target.GetTerjeStats().SetPainValue(pain);
+				float pain = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_STUBS_FORCE_SURGERY_PAIN);
+				if (stats.GetPainValue() < pain)
+				{
+					stats.SetPainValue(pain);
+				}
 			}
 		}
 	}
@@ -91,12 +95,16 @@ class ActionSurgeryStubTarget : ActionBandageTarget
 		super.OnStartAnimationLoopServer(action_data);
 		
 		PlayerBase target = PlayerBase.Cast(action_data.m_Target.GetObject());
-		if (target && target.GetTerjeStats())
+		if (target)
 		{
-			float pain = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_STUBS_FORCE_SURGERY_PAIN);
-			if (target.GetTerjeStats().GetPainValue() < pain)
+			TerjePlayerStats stats = target.GetTerjeStats();
+			if (stats)
 			{
-				target.GetTerjeStats().SetPainValue(pain);
+				float pain = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_STUBS_FORCE_SURGERY_PAIN);
+				if (stats.GetPainValue() < pain)
+				{
+					stats.SetPainValue(pain);
+				}
 			}
 		}
 	}

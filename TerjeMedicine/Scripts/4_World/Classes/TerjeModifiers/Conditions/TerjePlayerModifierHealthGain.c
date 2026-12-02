@@ -9,7 +9,10 @@ class TerjePlayerModifierHealthGain : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
-		float healthGainTimer = player.GetTerjeStats().GetHealthExtraRegenTimer();
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
+		float healthGainTimer = stats.GetHealthExtraRegenTimer();
 		if (healthGainTimer > 0)
 		{
 			float gainPower = Math.Clamp(1.0 - GetPlayerHealth01(player), 0, 1);
@@ -19,7 +22,7 @@ class TerjePlayerModifierHealthGain : TerjePlayerModifierBase
 				AddPlayerHealth(player, gainPerSec * gainPower * deltaTime);
 			}
 			
-			player.GetTerjeStats().SetHealthExtraRegenTimer(healthGainTimer - deltaTime);
+			stats.SetHealthExtraRegenTimer(healthGainTimer - deltaTime);
 		}
 	}
 }

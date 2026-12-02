@@ -8,6 +8,11 @@ class TerjePlayerModifierLifetime : TerjePlayerModifierBase
 	override void OnServerFixedTick(PlayerBase player, float deltaTime)
 	{
 		super.OnServerFixedTick(player, deltaTime);
-		player.OnTerjeCharacterLifetimeUpdated(player.GetTerjeStats().IncrementLifetime());
+		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
+		{
+			player.OnTerjeCharacterLifetimeUpdated(stats.IncrementLifetime());
+		}
 	}
 }

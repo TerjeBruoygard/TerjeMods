@@ -9,6 +9,9 @@ class TerjePlayerModifierHand : TerjePlayerModifierBase
 			return;
 		}
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		int handLevel;
 		ItemBase gloves;
 		if (ItemBase.CastTo(gloves, player.GetItemOnSlot("Gloves")))
@@ -19,7 +22,7 @@ class TerjePlayerModifierHand : TerjePlayerModifierBase
 			}
 			else handLevel = 3;
 		}
-		else if (player.GetTerjeStats().GetDisinfected())
+		else if (stats.GetDisinfected())
 		{
 			handLevel = 1;
 		}
@@ -29,6 +32,6 @@ class TerjePlayerModifierHand : TerjePlayerModifierBase
 		}
 		else handLevel = 2;
 		
-		player.GetTerjeStats().SetHandLevel(handLevel);
+		stats.SetHandLevel(handLevel);
 	}
 }

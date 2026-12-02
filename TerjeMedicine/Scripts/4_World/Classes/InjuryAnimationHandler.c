@@ -80,15 +80,9 @@ modded class InjuryAnimationHandler
 	private eInjuryHandlerLevels CalculateSleepingState()
 	{
 		int sleepLevel = m_Player.GetTerjeStats().GetSleepingLevel();
-		if (sleepLevel == 5)
-		{
-			return eInjuryHandlerLevels.RUINED;
-		}
 		
-		if (sleepLevel == 4)
-		{
-			return eInjuryHandlerLevels.DAMAGED;
-		}
+		if (sleepLevel == 5) return eInjuryHandlerLevels.RUINED;
+		if (sleepLevel == 4) return eInjuryHandlerLevels.DAMAGED;
 		
 		return eInjuryHandlerLevels.PRISTINE;
 	}
@@ -96,15 +90,9 @@ modded class InjuryAnimationHandler
 	private eInjuryHandlerLevels CalculateMindState()
 	{
 		int mindLevel = m_Player.GetTerjeStats().GetMindLevel();
-		if (mindLevel == 5)
-		{
-			return eInjuryHandlerLevels.DAMAGED;
-		}
 		
-		if (mindLevel == 4)
-		{
-			return eInjuryHandlerLevels.WORN;
-		}
+		if (mindLevel == 5) return eInjuryHandlerLevels.DAMAGED;
+		if (mindLevel == 4) return eInjuryHandlerLevels.WORN;
 		
 		return eInjuryHandlerLevels.PRISTINE;
 	}
@@ -112,40 +100,21 @@ modded class InjuryAnimationHandler
 	private eInjuryHandlerLevels CalculatePainState()
 	{
 		int painLevel = m_Player.GetTerjeStats().GetPainLevel();
-		if (painLevel == 1)
-		{
-			return eInjuryHandlerLevels.WORN;
-		}
 		
-		if (painLevel == 2)
-		{
-			return eInjuryHandlerLevels.BADLY_DAMAGED;
-		}
-		
-		if (painLevel == 3)
-		{
-			return eInjuryHandlerLevels.RUINED;
-		}
+		if (painLevel == 1) return eInjuryHandlerLevels.WORN;
+		if (painLevel == 2) return eInjuryHandlerLevels.BADLY_DAMAGED;
+		if (painLevel == 3) return eInjuryHandlerLevels.RUINED;
 		
 		return eInjuryHandlerLevels.PRISTINE;
 	}
 	
 	private eInjuryHandlerLevels CalculateOverdoseState()
 	{
-		if (m_Player.GetTerjeStats().GetOverdoseLevel() == 3)
-		{
-			return eInjuryHandlerLevels.RUINED;
-		}
+		int overdoseLevel = m_Player.GetTerjeStats().GetOverdoseLevel();
 		
-		if (m_Player.GetTerjeStats().GetOverdoseLevel() == 2)
-		{
-			return eInjuryHandlerLevels.BADLY_DAMAGED;
-		}
-		
-		if (m_Player.GetTerjeStats().GetOverdoseLevel() == 1)
-		{
-			return eInjuryHandlerLevels.WORN;
-		}
+		if (overdoseLevel == 3) return eInjuryHandlerLevels.RUINED;
+		if (overdoseLevel == 2) return eInjuryHandlerLevels.BADLY_DAMAGED;
+		if (overdoseLevel == 1) return eInjuryHandlerLevels.WORN;
 		
 		return eInjuryHandlerLevels.PRISTINE;
 	}
@@ -169,20 +138,9 @@ modded class InjuryAnimationHandler
 	{
 		int sepLevel = m_Player.GetTerjeStats().GetSepsisLevel();
 		
-		if (sepLevel == 1)
-		{
-			return eInjuryHandlerLevels.WORN;
-		}
-		
-		if (sepLevel == 2)
-		{
-			return eInjuryHandlerLevels.DAMAGED;
-		}
-		
-		if (sepLevel == 3)
-		{
-			return eInjuryHandlerLevels.BADLY_DAMAGED;
-		}
+		if (sepLevel == 1) return eInjuryHandlerLevels.WORN;
+		if (sepLevel == 2) return eInjuryHandlerLevels.DAMAGED;
+		if (sepLevel == 3) return eInjuryHandlerLevels.BADLY_DAMAGED;
 		
 		return eInjuryHandlerLevels.PRISTINE;
 	}
@@ -190,20 +148,10 @@ modded class InjuryAnimationHandler
 	private eInjuryHandlerLevels CalculateVirusZState()
 	{
 		int zvirusLevel = m_Player.GetTerjeStats().GetZVirusLevel();
-		if (zvirusLevel == 1)
-		{
-			return eInjuryHandlerLevels.DAMAGED;
-		}
 		
-		if (zvirusLevel == 2)
-		{
-			return eInjuryHandlerLevels.BADLY_DAMAGED;
-		}
-		
-		if (zvirusLevel == 3)
-		{
-			return eInjuryHandlerLevels.RUINED;
-		}
+		if (zvirusLevel == 1) return eInjuryHandlerLevels.DAMAGED;
+		if (zvirusLevel == 2) return eInjuryHandlerLevels.BADLY_DAMAGED;
+		if (zvirusLevel == 3) return eInjuryHandlerLevels.RUINED;
 		
 		return eInjuryHandlerLevels.PRISTINE;
 	}
@@ -221,15 +169,16 @@ modded class InjuryAnimationHandler
 	private eInjuryHandlerLevels CalculateHematomasState()
 	{
 		int hematomasCount = m_Player.GetTerjeStats().GetHematomasCount();
+		
 		if (hematomasCount >= TerjeMedicineConstants.HEMATOMAS_CRITICAL_COUNT)
 		{
 			return eInjuryHandlerLevels.BADLY_DAMAGED;
 		}
-		else if (hematomasCount >= TerjeMedicineConstants.HEMATOMAS_BAD_COUNT)
+		if (hematomasCount >= TerjeMedicineConstants.HEMATOMAS_BAD_COUNT)
 		{
 			return eInjuryHandlerLevels.DAMAGED;
 		}
-		else if (hematomasCount >= TerjeMedicineConstants.HEMATOMAS_PAIN_COUNT)
+		if (hematomasCount >= TerjeMedicineConstants.HEMATOMAS_PAIN_COUNT)
 		{
 			return eInjuryHandlerLevels.WORN;
 		}
@@ -240,15 +189,9 @@ modded class InjuryAnimationHandler
 	private eInjuryHandlerLevels CalculateInfluenzaState()
 	{
 		int level = m_Player.GetTerjeStats().GetInfluenzaLevel();
-		if (level == 2)
-		{
-			return eInjuryHandlerLevels.WORN;
-		}
 		
-		if (level == 3)
-		{
-			return eInjuryHandlerLevels.DAMAGED;
-		}
+		if (level == 2) return eInjuryHandlerLevels.WORN;
+		if (level == 3) return eInjuryHandlerLevels.DAMAGED;
 		
 		return eInjuryHandlerLevels.PRISTINE;
 	}
@@ -256,20 +199,10 @@ modded class InjuryAnimationHandler
 	private eInjuryHandlerLevels CalculateRabiesState()
 	{
 		int level = m_Player.GetTerjeStats().GetRabiesLevel();
-		if (level == 1)
-		{
-			return eInjuryHandlerLevels.WORN;
-		}
 		
-		if (level == 2)
-		{
-			return eInjuryHandlerLevels.DAMAGED;
-		}
-		
-		if (level == 3)
-		{
-			return eInjuryHandlerLevels.RUINED;
-		}
+		if (level == 1) return eInjuryHandlerLevels.WORN;
+		if (level == 2) return eInjuryHandlerLevels.DAMAGED;
+		if (level == 3) return eInjuryHandlerLevels.RUINED;
 		
 		return eInjuryHandlerLevels.PRISTINE;
 	}

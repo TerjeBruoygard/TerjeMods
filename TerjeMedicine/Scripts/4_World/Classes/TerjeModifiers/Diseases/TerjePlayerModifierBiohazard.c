@@ -20,23 +20,26 @@ class TerjePlayerModifierBiohazard : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		int antibiohazardLevel = 0;
 		float antibiohazardTime = 0;
-		if (player.GetTerjeStats().GetAntibiohazard(antibiohazardLevel, antibiohazardTime))
+		if (stats.GetAntibiohazard(antibiohazardLevel, antibiohazardTime))
 		{
 			if (antibiohazardTime > 0)
 			{
-				player.GetTerjeStats().SetAntibiohazard(antibiohazardLevel, antibiohazardTime - deltaTime);
+				stats.SetAntibiohazard(antibiohazardLevel, antibiohazardTime - deltaTime);
 			}
 			else if (antibiohazardLevel > 0)
 			{
-				player.GetTerjeStats().SetAntibiohazard(0, 0);
+				stats.SetAntibiohazard(0, 0);
 			}
 		}
 		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_BIOHAZARD_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetBiohazardValue(0);
+			stats.SetBiohazardValue(0);
 			return;
 		}
 		
@@ -55,7 +58,7 @@ class TerjePlayerModifierBiohazard : TerjePlayerModifierBase
 			m_biohazardImmunityInterval -= deltaTime;
 		}
 		
-		float biohazardValue = player.GetTerjeStats().GetBiohazardValue();
+		float biohazardValue = stats.GetBiohazardValue();
 		int biohazardIntOrig = (int)biohazardValue;
 		int biohazardVanillaAgents = player.GetSingleAgentCount(eAgents.CHEMICAL_POISON);
 		if (biohazardVanillaAgents > 0)
@@ -99,7 +102,7 @@ class TerjePlayerModifierBiohazard : TerjePlayerModifierBase
 				biohazardValue -= (perkResistMod * antibiohazardLevel * biohazardDecPerSec * biohazardAntidoteHealMultiplier * deltaTime);	
 			}
 			
-			player.GetTerjeStats().SetBiohazardValue(biohazardValue);
+			stats.SetBiohazardValue(biohazardValue);
 			
 			if (biohazardLevel >= 1)
 			{
@@ -168,7 +171,7 @@ class TerjePlayerModifierBiohazard : TerjePlayerModifierBase
 				float dmgForce = (biohazardValue - 3.0) * biohazardCriticalDmgMultiplier;
 				DecreasePlayerHealth(player, TerjeDamageSource.BIOHAZARD, dmgForce * deltaTime);
 				
-				if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+				if (!player || !player.IsAlive())
 				{
 					return;
 				}

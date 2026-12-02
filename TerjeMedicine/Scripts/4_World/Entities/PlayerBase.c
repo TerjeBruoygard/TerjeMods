@@ -53,27 +53,28 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		if (GetTerjeStats() != null)
-		{
-			if (GetTerjeStats().GetAntipoisonLevel())    return true;
-			if (GetTerjeStats().GetSalve())              return true;
-			if (GetTerjeStats().GetHealthExtraRegen())   return true;
-			if (GetTerjeStats().GetPainkillerLevel())    return true;
-			if (GetTerjeStats().GetHemostatic())         return true;
-			if (GetTerjeStats().GetBloodRegen())         return true;
-			if (GetTerjeStats().GetAntidepresantLevel()) return true;
-			if (GetTerjeStats().GetAntibioticLevel())    return true;
-			if (GetTerjeStats().GetAntisepsis())         return true;
-			if (GetTerjeStats().GetZAntidot())           return true;
-			if (GetTerjeStats().GetAdrenalin())          return true;
-			if (GetTerjeStats().GetContusionHeal())      return true;
-			if (GetTerjeStats().GetAntibiohazardLevel()) return true;
-			if (GetTerjeStats().GetInfluenzaVacine())    return true;
-			if (GetTerjeStats().GetZVirusVacine())       return true;
-			if (GetTerjeStats().GetRabiesVacine())       return true;
-			if (GetTerjeStats().GetRabiesCureLevel())    return true;
-			if (GetTerjeStats().GetImmunityGain())       return true;
-		}
+		
+		TerjePlayerStats stats = GetTerjeStats();
+		if (!stats) return false;
+		
+		if (stats.GetAntipoisonLevel())    return true;
+		if (stats.GetSalve())              return true;
+		if (stats.GetHealthExtraRegen())   return true;
+		if (stats.GetPainkillerLevel())    return true;
+		if (stats.GetHemostatic())         return true;
+		if (stats.GetBloodRegen())         return true;
+		if (stats.GetAntidepresantLevel()) return true;
+		if (stats.GetAntibioticLevel())    return true;
+		if (stats.GetAntisepsis())         return true;
+		if (stats.GetZAntidot())           return true;
+		if (stats.GetAdrenalin())          return true;
+		if (stats.GetContusionHeal())      return true;
+		if (stats.GetAntibiohazardLevel()) return true;
+		if (stats.GetInfluenzaVacine())    return true;
+		if (stats.GetZVirusVacine())       return true;
+		if (stats.GetRabiesVacine())       return true;
+		if (stats.GetRabiesCureLevel())    return true;
+		if (stats.GetImmunityGain())       return true;
 		
 		return false;
 	}
@@ -84,15 +85,16 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		if (GetTerjeStats() != null)
-		{
-			if (GetTerjeStats().GetZVirusLevel())     return true;
-			if (GetTerjeStats().GetSepsisLevel())     return true;
-			if (GetTerjeStats().GetRabiesLevel())     return true;
-			if (GetTerjeStats().GetInfluenzaLevel())  return true;
-			if (GetTerjeStats().GetPoisonLevel())     return true;
-			if (GetTerjeStats().GetBiohazardLevel())  return true;
-		}
+		
+		TerjePlayerStats stats = GetTerjeStats();
+		if (!stats) return false;
+		
+		if (stats.GetZVirusLevel())     return true;
+		if (stats.GetSepsisLevel())     return true;
+		if (stats.GetRabiesLevel())     return true;
+		if (stats.GetInfluenzaLevel())  return true;
+		if (stats.GetPoisonLevel())     return true;
+		if (stats.GetBiohazardLevel())  return true;
 		
 		return false;
 	}
@@ -203,58 +205,23 @@ modded class PlayerBase
 			return true;
 		}
 		
-		if (GetTerjeStats() != null)
+		TerjePlayerStats stats = GetTerjeStats();
+		if (!stats) return false;
+		
+		if (stats.GetHematomasCount() >= TerjeMedicineConstants.HEMATOMAS_BAD_COUNT) 
 		{
-			if (GetTerjeStats().GetHematomasCount() >= TerjeMedicineConstants.HEMATOMAS_BAD_COUNT) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetBulletWounds() > 3) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetStubWounds() > 3) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetViscera()) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetPainLevel() > 1) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetSepsisLevel() > 1) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetZVirusLevel() > 1) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetInfluenzaLevel() > 2) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetOverdoseLevel() > 2) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetMindLevel() > 3) 
-			{
-				return true;
-			}
+			return true;
 		}
+		if (stats.GetViscera())              return true;
+		if (stats.GetBulletWounds() > 3)     return true;
+		if (stats.GetStubWounds() > 3)       return true;
+		if (stats.GetPainLevel() > 1)        return true;
+		if (stats.GetSepsisLevel() > 1)      return true;
+		if (stats.GetZVirusLevel() > 1)      return true;
+		if (stats.GetInfluenzaLevel() > 2)   return true;
+		if (stats.GetHeatStrokeLevel() > 2)  return true;
+		if (stats.GetOverdoseLevel() > 2)    return true;
+		if (stats.GetMindLevel() > 3)        return true;
 		
 		return false;
 	}

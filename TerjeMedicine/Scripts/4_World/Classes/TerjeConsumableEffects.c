@@ -13,12 +13,13 @@ modded class TerjeConsumableEffects
 		int MaxTimeSec;
 		float ActiveTimeSec;
 		
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
 			medValue = GetTerjeGameConfig().ConfigGetFloat( classname + " overdosedIncrement" );
 			if (medValue < 0)
 			{
-				player.GetTerjeStats().SetOverdoseValue( Math.Clamp(player.GetTerjeStats().GetOverdoseValue() + (medValue * amount), 0, player.GetTerjeStats().GetOverdoseValue()));
+				stats.SetOverdoseValue( Math.Clamp(stats.GetOverdoseValue() + (medValue * amount), 0, stats.GetOverdoseValue()));
 			}
 			
 			medLevel = GetTerjeGameConfig().ConfigGetInt( classname + " medPainkillerLevel" );
@@ -28,14 +29,14 @@ modded class TerjeConsumableEffects
 				
 				medActiveLevel = 0;
 				medActiveTimeSec = 0;
-				player.GetTerjeStats().GetPainkiller(medActiveLevel, medActiveTimeSec);
+				stats.GetPainkiller(medActiveLevel, medActiveTimeSec);
 				
 				medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medPainkillerTimeSec" );
 				if (medLevel >= medActiveLevel && medTimeSec > 0)
 				{
 					MaxTimeSec = TerjeGetMaxTimeSec(classname, "Painkiller");
 					ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetPainkiller(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetPainkiller(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}
 			}
 			
@@ -46,14 +47,14 @@ modded class TerjeConsumableEffects
 				
 				medActiveLevel = 0;
 				medActiveTimeSec = 0;
-				player.GetTerjeStats().GetAntibiotic(medActiveLevel, medActiveTimeSec);
+				stats.GetAntibiotic(medActiveLevel, medActiveTimeSec);
 				
 				medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medAntibioticTimeSec" );
 				if (medLevel >= medActiveLevel && medTimeSec > 0)
 				{
 					MaxTimeSec = TerjeGetMaxTimeSec(classname, "Antibiotic");
 					ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetAntibiotic(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetAntibiotic(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}
 			}
 			
@@ -64,14 +65,14 @@ modded class TerjeConsumableEffects
 				
 				medActiveLevel = 0;
 				medActiveTimeSec = 0;
-				player.GetTerjeStats().GetRabiesCure(medActiveLevel, medActiveTimeSec);
+				stats.GetRabiesCure(medActiveLevel, medActiveTimeSec);
 				
 				medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medRabiesAntibioticTimeSec" );
 				if (medLevel >= medActiveLevel && medTimeSec > 0)
 				{
 					MaxTimeSec = TerjeGetMaxTimeSec(classname, "RabiesAntibiotic");
 					ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetRabiesCure(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetRabiesCure(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}
 			}
 			
@@ -80,14 +81,14 @@ modded class TerjeConsumableEffects
 			{
 				medActiveLevel = 0;
 				medActiveTimeSec = 0;
-				player.GetTerjeStats().GetAntipoison(medActiveLevel, medActiveTimeSec);
+				stats.GetAntipoison(medActiveLevel, medActiveTimeSec);
 				
 				medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medAntipoisonTimeSec" );
 				if (medLevel >= medActiveLevel && medTimeSec > 0)
 				{
 					MaxTimeSec = TerjeGetMaxTimeSec(classname, "Antipoison");
 					ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetAntipoison(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetAntipoison(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}
 			}
 			
@@ -96,14 +97,14 @@ modded class TerjeConsumableEffects
 			{
 				medActiveLevel = 0;
 				medActiveTimeSec = 0;
-				player.GetTerjeStats().GetAntibiohazard(medActiveLevel, medActiveTimeSec);
+				stats.GetAntibiohazard(medActiveLevel, medActiveTimeSec);
 				
 				medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medAntibiohazardTimeSec" );
 				if (medLevel >= medActiveLevel && medTimeSec > 0)
 				{
 					MaxTimeSec = TerjeGetMaxTimeSec(classname, "Antibiohazard");
 					ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetAntibiohazard(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetAntibiohazard(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}
 			}
 			
@@ -112,14 +113,14 @@ modded class TerjeConsumableEffects
 			{
 				medActiveLevel = 0;
 				medActiveTimeSec = 0;
-				player.GetTerjeStats().GetAntidepresant(medActiveLevel, medActiveTimeSec);
+				stats.GetAntidepresant(medActiveLevel, medActiveTimeSec);
 				
 				medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medAntidepresantTimeSec" );
 				if (medLevel >= medActiveLevel && medTimeSec > 0)
 				{
 					MaxTimeSec = TerjeGetMaxTimeSec(classname, "Antidepresant");
 					ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetAntidepresant(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetAntidepresant(medLevel, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}
 			}
 			
@@ -128,14 +129,14 @@ modded class TerjeConsumableEffects
 			{
 				medActiveLevel = 0;
 				medActiveTimeSec = 0;
-				player.GetTerjeStats().GetHemostatic(medActiveLevel, medActiveTimeSec);
+				stats.GetHemostatic(medActiveLevel, medActiveTimeSec);
 				
 				medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medBloodHemostaticTimeSec" );
 				if (medValue >= medActiveLevel && medTimeSec > 0)
 				{
 					MaxTimeSec = TerjeGetMaxTimeSec(classname, "BloodHemostatic");
 					ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetHemostatic(medValue, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetHemostatic(medValue, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}
 			}
 			
@@ -144,14 +145,14 @@ modded class TerjeConsumableEffects
 			{
 				medActiveLevel = 0;
 				medActiveTimeSec = 0;
-				player.GetTerjeStats().GetBloodRegen(medActiveLevel, medActiveTimeSec);
+				stats.GetBloodRegen(medActiveLevel, medActiveTimeSec);
 				
 				medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medBloodRegenTimeSec" );
 				if (medValue >= medActiveLevel && medTimeSec > 0)
 				{
 					MaxTimeSec = TerjeGetMaxTimeSec(classname, "BloodRegen");
 					ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetBloodRegen(medValue, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetBloodRegen(medValue, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}	
 			}
 			
@@ -160,14 +161,14 @@ modded class TerjeConsumableEffects
 			{
 				medActiveValue = 0;
 				medActiveTimeSec = 0;
-				player.GetTerjeStats().GetImmunityGainValue(medActiveValue, medActiveTimeSec);
+				stats.GetImmunityGainValue(medActiveValue, medActiveTimeSec);
 				
 				medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medImmunityGainTimeSec" );
 				if (medValue >= medActiveValue && medTimeSec > 0)
 				{
 					MaxTimeSec = TerjeGetMaxTimeSec(classname, "ImmunityGain");
 					ActiveTimeSec = TerjeGetActiveTimeSec(medActiveTimeSec, medTimeSec, amount, perkPharmacMod);
-					player.GetTerjeStats().SetImmunityGainValue(medValue, Math.Min(MaxTimeSec, ActiveTimeSec));
+					stats.SetImmunityGainValue(medValue, Math.Min(MaxTimeSec, ActiveTimeSec));
 				}
 			}
 			
@@ -177,7 +178,7 @@ modded class TerjeConsumableEffects
 				medValue = GetTerjeGameConfig().ConfigGetFloat( classname + " medMindDegradationForce" );
 				if (medValue > 0)
 				{
-					player.GetTerjeStats().AddMindDegradation(medValue, medTimeSec * amount);
+					stats.AddMindDegradation(medValue, medTimeSec * amount);
 				}
 			}
 			
@@ -187,11 +188,11 @@ modded class TerjeConsumableEffects
 				medValue = GetTerjeGameConfig().ConfigGetFloat( classname + " medSleepingIncrementValue" );
 				if (medValue > 0)
 				{
-					player.GetTerjeStats().AddSleepingIncrement(medValue, medTimeSec * amount);
+					stats.AddSleepingIncrement(medValue, medTimeSec * amount);
 				}
 				else if (medValue < 0)
 				{
-					player.GetTerjeStats().AddSleepingDecrement(Math.AbsFloat(medValue), medTimeSec * amount);
+					stats.AddSleepingDecrement(Math.AbsFloat(medValue), medTimeSec * amount);
 				}
 			}
 			
@@ -199,48 +200,48 @@ modded class TerjeConsumableEffects
 			if (medTimeSec > 0)
 			{
 				MaxTimeSec = TerjeGetMaxTimeSec(classname, "Healthgain");
-				ActiveTimeSec = TerjeGetActiveTimeSec(player.GetTerjeStats().GetHealthExtraRegenTimer(), medTimeSec, amount, perkPharmacMod);
-				player.GetTerjeStats().SetHealthExtraRegenTimer(Math.Min(MaxTimeSec, ActiveTimeSec));
+				ActiveTimeSec = TerjeGetActiveTimeSec(stats.GetHealthExtraRegenTimer(), medTimeSec, amount, perkPharmacMod);
+				stats.SetHealthExtraRegenTimer(Math.Min(MaxTimeSec, ActiveTimeSec));
 			}
 			
 			medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medZAntidotTimeSec" );
 			if (medTimeSec > 0)
 			{
 				MaxTimeSec = TerjeGetMaxTimeSec(classname, "ZAntidot");
-				ActiveTimeSec = TerjeGetActiveTimeSec(player.GetTerjeStats().GetZAntidotValue(), medTimeSec, amount, perkPharmacMod);
-				player.GetTerjeStats().SetZAntidotValue(Math.Min(MaxTimeSec, ActiveTimeSec));
+				ActiveTimeSec = TerjeGetActiveTimeSec(stats.GetZAntidotValue(), medTimeSec, amount, perkPharmacMod);
+				stats.SetZAntidotValue(Math.Min(MaxTimeSec, ActiveTimeSec));
 			}
 			
 			medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medAntisepsisTimeSec" );
 			if (medTimeSec > 0)
 			{
 				MaxTimeSec = TerjeGetMaxTimeSec(classname, "Antisepsis");
-				ActiveTimeSec = TerjeGetActiveTimeSec(player.GetTerjeStats().GetAntisepsisValue(), medTimeSec, amount, perkPharmacMod);
-				player.GetTerjeStats().SetAntisepsisValue(Math.Min(MaxTimeSec, ActiveTimeSec));
+				ActiveTimeSec = TerjeGetActiveTimeSec(stats.GetAntisepsisValue(), medTimeSec, amount, perkPharmacMod);
+				stats.SetAntisepsisValue(Math.Min(MaxTimeSec, ActiveTimeSec));
 			}
 			
 			medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medConcussionHealTimeSec" );
 			if (medTimeSec > 0)
 			{
 				MaxTimeSec = TerjeGetMaxTimeSec(classname, "ConcussionHeal");
-				ActiveTimeSec = TerjeGetActiveTimeSec(player.GetTerjeStats().GetContusionHealValue(), medTimeSec, amount, perkPharmacMod);
-				player.GetTerjeStats().SetContusionHealValue(Math.Min(MaxTimeSec, ActiveTimeSec));
+				ActiveTimeSec = TerjeGetActiveTimeSec(stats.GetContusionHealValue(), medTimeSec, amount, perkPharmacMod);
+				stats.SetContusionHealValue(Math.Min(MaxTimeSec, ActiveTimeSec));
 			}
 			
 			medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medHematomaHealTimeSec" );
 			if (medTimeSec > 0)
 			{
 				MaxTimeSec = TerjeGetMaxTimeSec(classname, "HematomaHeal");
-				ActiveTimeSec = TerjeGetActiveTimeSec(player.GetTerjeStats().GetSalveValue(), medTimeSec, amount, perkPharmacMod);
-				player.GetTerjeStats().SetSalveValue(Math.Min(MaxTimeSec, ActiveTimeSec));
+				ActiveTimeSec = TerjeGetActiveTimeSec(stats.GetSalveValue(), medTimeSec, amount, perkPharmacMod);
+				stats.SetSalveValue(Math.Min(MaxTimeSec, ActiveTimeSec));
 			}
 			
 			medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medAdrenalinTimeSec" );
 			if (medTimeSec > 0)
 			{
 				MaxTimeSec = TerjeGetMaxTimeSec(classname, "Adrenalin");
-				ActiveTimeSec = TerjeGetActiveTimeSec(player.GetTerjeStats().GetAdrenalinValue(), medTimeSec, amount, perkPharmacMod);
-				player.GetTerjeStats().SetAdrenalinValue(Math.Min(MaxTimeSec, ActiveTimeSec));
+				ActiveTimeSec = TerjeGetActiveTimeSec(stats.GetAdrenalinValue(), medTimeSec, amount, perkPharmacMod);
+				stats.SetAdrenalinValue(Math.Min(MaxTimeSec, ActiveTimeSec));
 				
 				player.GetStaminaHandler().SetStamina(player.GetStaminaHandler().GetStaminaMax());
 			}
@@ -248,19 +249,19 @@ modded class TerjeConsumableEffects
 			medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medInfluenzaVacineTimeSec" );
 			if (medTimeSec > 0)
 			{
-				player.GetTerjeStats().SetInfluenzaVacineValue(medTimeSec * amount * perkPharmacMod);
+				stats.SetInfluenzaVacineValue(medTimeSec * amount * perkPharmacMod);
 			}
 			
 			medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medZVirusVacineTimeSec" );
 			if (medTimeSec > 0)
 			{
-				player.GetTerjeStats().SetZVirusVacineValue(medTimeSec * amount * perkPharmacMod);
+				stats.SetZVirusVacineValue(medTimeSec * amount * perkPharmacMod);
 			}
 			
 			medTimeSec = GetTerjeGameConfig().ConfigGetFloat( classname + " medRabiesVacineTimeSec" );
 			if (medTimeSec > 0)
 			{
-				player.GetTerjeStats().SetRabiesVacineValue(medTimeSec * amount * perkPharmacMod);
+				stats.SetRabiesVacineValue(medTimeSec * amount * perkPharmacMod);
 			}
 		}
 		super.TerjeApplyPositiveEffects(classname, player, amount, perkPharmacMod);
@@ -270,84 +271,85 @@ modded class TerjeConsumableEffects
 	{
 		float medDmgValue;
 		
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medContussionLight");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
+				stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medContussionHeavy");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
+				stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_HEAVY);
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat( classname + " overdosedIncrement" );
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetOverdoseValue(player.GetTerjeStats().GetOverdoseValue() + (medDmgValue * amount));
+				stats.SetOverdoseValue(stats.GetOverdoseValue() + (medDmgValue * amount));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat( classname + " biohazardIncrement" );
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetBiohazardValue(player.GetTerjeStats().GetBiohazardValue() + (medDmgValue * amount));
+				stats.SetBiohazardValue(stats.GetBiohazardValue() + (medDmgValue * amount));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medHematomasIncrement");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetHematomas(player.GetTerjeStats().GetHematomas() + (medDmgValue * amount));
+				stats.SetHematomas(stats.GetHematomas() + (medDmgValue * amount));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medFoodPoisonIncrement");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetPoisonValue(player.GetTerjeStats().GetPoisonValue() + (medDmgValue * amount));
+				stats.SetPoisonValue(stats.GetPoisonValue() + (medDmgValue * amount));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medInfluenzaInfectionIncrement");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetInfluenzaValue(player.GetTerjeStats().GetInfluenzaValue() + (medDmgValue * amount));
+				stats.SetInfluenzaValue(stats.GetInfluenzaValue() + (medDmgValue * amount));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medZombieVirusIncrement");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetZVirusValue(player.GetTerjeStats().GetZVirusValue() + (medDmgValue * amount));
+				stats.SetZVirusValue(stats.GetZVirusValue() + (medDmgValue * amount));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medSepsisInfectionIncrement");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetSepsisValue(player.GetTerjeStats().GetSepsisValue() + (medDmgValue * amount));
+				stats.SetSepsisValue(stats.GetSepsisValue() + (medDmgValue * amount));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medRabiesVirusIncrement");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetRabiesValue(player.GetTerjeStats().GetRabiesValue() + (medDmgValue * amount));
+				stats.SetRabiesValue(stats.GetRabiesValue() + (medDmgValue * amount));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medPsiDamageValue");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().AddMindDegradation(medDmgValue, GetTerjeGameConfig().ConfigGetFloat(classname + " medPsiDamageTimeSec"));
+				stats.AddMindDegradation(medDmgValue, GetTerjeGameConfig().ConfigGetFloat(classname + " medPsiDamageTimeSec"));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medSleepDamageValue");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().AddSleepingDecrement(medDmgValue, GetTerjeGameConfig().ConfigGetFloat(classname + " medSleepDamageTimeSec"));
+				stats.AddSleepingDecrement(medDmgValue, GetTerjeGameConfig().ConfigGetFloat(classname + " medSleepDamageTimeSec"));
 			}
 			
 			medDmgValue = GetTerjeGameConfig().ConfigGetFloat(classname + " medPainSet");
 			if (medDmgValue > 0)
 			{
-				player.GetTerjeStats().SetPainValue(medDmgValue);
+				stats.SetPainValue(medDmgValue);
 			}
 		}
 		super.TerjeApplyNegativeEffects(classname, player, amount);
