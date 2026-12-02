@@ -12,7 +12,7 @@ modded class DayZPlayerMeleeFightLogic_LightHeavy
 			m_Player.DepleteStaminaEx(EStaminaModifiers.MELEE_EVADE);
 			
 			float successBlockPerkModifier;
-			m_Player.GetTerjeSkills().GetPerkValue("strng", "mrevasion", successBlockPerkModifier)
+			m_Player.GetTerjeSkills().GetPerkValue("strng", "mrevasion", successBlockPerkModifier);
 			if (TerjeEvent(successBlockPerkModifier))
 			{
 				return 2;
