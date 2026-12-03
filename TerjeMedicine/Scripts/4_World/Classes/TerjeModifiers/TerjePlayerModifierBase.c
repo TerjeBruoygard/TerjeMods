@@ -2,7 +2,7 @@ modded class TerjePlayerModifierBase
 {
 	override float GetPlayerImmunity(PlayerBase player)
 	{
-		float immunity = 0;
+		float immunity = super.GetPlayerImmunity(player);
 		if (player.GetTerjeStats())
 		{
 			immunity = player.GetTerjeStats().GetInternalImmunity();
