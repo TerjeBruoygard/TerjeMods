@@ -48,7 +48,7 @@ class TerjePlayerModifierImmunity : TerjePlayerModifierBase
 		}
 		else
 		{
-			immunity -= GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INTIMM_LOSE_MOD) * 0.001;
+			immunity -= GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INTIMM_LOSE_MOD) * deltaTime * 0.001;
 		}
 		
 		stats.SetInternalImmunity(immunity);
