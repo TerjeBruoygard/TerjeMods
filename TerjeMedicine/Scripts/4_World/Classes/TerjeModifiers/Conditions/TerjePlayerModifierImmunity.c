@@ -17,6 +17,7 @@ class TerjePlayerModifierImmunity : TerjePlayerModifierBase
 		float gainForce;
 		float gainTime;
 		float immunity = stats.GetInternalImmunity();
+		float maxImmunity = Math.Clamp(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INTIMM_MAX), 0, 1);
 		stats.GetImmunityGainValue(gainForce, gainTime);
 		
 		if (gainForce > 0)
@@ -48,9 +49,9 @@ class TerjePlayerModifierImmunity : TerjePlayerModifierBase
 		}
 		else
 		{
-			immunity -= GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INTIMM_LOSE_MOD) * 0.001;
+			immunity -= GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INTIMM_LOSE_MOD) * deltaTime * 0.001;
 		}
 		
-		stats.SetInternalImmunity(immunity);
+		stats.SetInternalImmunity(Math.Clamp(immunity, 0, maxImmunity));
 	}
 }
