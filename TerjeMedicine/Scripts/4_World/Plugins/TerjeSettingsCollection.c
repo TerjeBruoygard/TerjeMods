@@ -285,6 +285,7 @@ modded class TerjeSettingsCollection
 	static int MEDICINE_BANDAGE_TIME_MOD;
 	static int MEDICINE_INTIMM_GAIN_MOD;
 	static int MEDICINE_INTIMM_LOSE_MOD;
+	static int MEDICINE_INTIMM_MAX;
 	static int MEDICINE_ENABLE_MEDICAL_COMA;
 	static int MEDICINE_ENABLE_KNOCKOUT_TO_COMA;
 	static int MEDICINE_KNOCKOUT_TIME_MAX;
@@ -652,6 +653,7 @@ modded class TerjeSettingsCollection
 		RegisterRegion("Medicine", "Immunity internal (used when TerjeSkills is not installed)");
 		MEDICINE_INTIMM_GAIN_MOD = RegisterSettingFloat("Medicine.MedicineInternalImmunityGainMod", "Medicine", "Sets the modifier at which the internal immunity will increase under the immunomodulatory meds.", 0.25, true);
 		MEDICINE_INTIMM_LOSE_MOD = RegisterSettingFloat("Medicine.MedicineInternalImmunityLoseMod", "Medicine", "Sets the modifier at which the internal immunity will lose under a time.", 0.001, true);
+		MEDICINE_INTIMM_MAX = RegisterSettingFloat("Medicine.MedicineInternalImmunityMax", "Medicine", "Sets the modifier at which the internal immunity will max out.", 0.25, true);
 		
 		RegisterRegion("Medicine", "Coma and knockout settings");
 		MEDICINE_ENABLE_MEDICAL_COMA = RegisterSettingBool("Medicine.EnableMedicalComa", "Medicine", "When health or blood is critically low, the player falls into a coma. He can survive and out it only if another player can raise his blood and health indicators above the critical level.", true, true);
