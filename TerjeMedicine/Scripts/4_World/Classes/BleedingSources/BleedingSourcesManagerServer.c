@@ -190,8 +190,8 @@ modded class BleedingSourcesManagerServer
 		string ammoType = GetTerjeGameConfig().ConfigGetTextOut( "CfgAmmo " + ammo + " DamageApplied type" );
 		if (source && source.IsZombie())
 		{
-			bool zombieDammageNoStamina = GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMMAGE_NO_STAMINA);
-			float zombieDammagePlayerInBlock = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMMAGE_PLAYER_IN_BLOCK);
+			bool zombieDammageNoStamina = GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMAGE_NO_STAMINA);
+			float zombieDammagePlayerInBlock = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMAGE_PLAYER_IN_BLOCK);
 			if (m_Player.IsStayingInBlock())
 			{
 				if (TerjeEventInverse(zombieDammagePlayerInBlock))
@@ -215,13 +215,13 @@ modded class BleedingSourcesManagerServer
 			
 			if (!isInKnockout && TerjeOverrideProcessHit_Zombie(damage, source, component, zone, ammo, modelPos, playerTakeDammage) && playerTakeDammage)
 			{
-				float zombieDammageHematomaChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMMAGE_HEMATOMA_CHANCE);
-				float zombieDammageBleedChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMMAGE_BLEED_CHANCE);
-				float zombieDammageContusionChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMMAGE_CONTUSION_CHANCE);
-				float zombieDammageStubWoundChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMMAGE_STUB_WOUND_CHANCE);
-				float zombieDammageHematomaVirusChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMMAGE_HEMATOMA_VIRUS_CHANCE);
-				float zombieDammageBleedVirusChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMMAGE_BLEED_VIRUS_CHANCE);
-				float zombieDammageStubWoundVirusChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMMAGE_STUB_WOUND_VIRUS_CHANCE);
+				float zombieDammageHematomaChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMAGE_HEMATOMA_CHANCE);
+				float zombieDammageBleedChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMAGE_BLEED_CHANCE);
+				float zombieDammageContusionChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMAGE_CONTUSION_CHANCE);
+				float zombieDammageStubWoundChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMAGE_STUB_WOUND_CHANCE);
+				float zombieDammageHematomaVirusChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMAGE_HEMATOMA_VIRUS_CHANCE);
+				float zombieDammageBleedVirusChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMAGE_BLEED_VIRUS_CHANCE);
+				float zombieDammageStubWoundVirusChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_ZOMBIE_DAMAGE_STUB_WOUND_VIRUS_CHANCE);
 				
 				float perkZmbvirresMod = 1.0;
 				if (m_Player.GetTerjeSkills())
@@ -337,8 +337,8 @@ modded class BleedingSourcesManagerServer
 		}
 		else if (ammoType == "Melee")
 		{
-			bool meleeDammageNoStamina = GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_MELEE_DAMMAGE_NO_STAMINA);
-			float meleeDammagePlayerInBlock = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMMAGE_PLAYER_IN_BLOCK);
+			bool meleeDammageNoStamina = GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_MELEE_DAMAGE_NO_STAMINA);
+			float meleeDammagePlayerInBlock = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMAGE_PLAYER_IN_BLOCK);
 			float bleedThreshold = GetTerjeGameConfig().ConfigGetFloat( "CfgAmmo " + ammo + " DamageApplied bleedThreshold" );
 			float bleedIntensity = GetTerjeGameConfig().ConfigGetFloat( "CfgAmmo " + ammo + " DamageApplied Blood damage" );
 			bleedThreshold = Math.Clamp(bleedThreshold, 0, bleedIntensity * 0.01);
@@ -393,11 +393,11 @@ modded class BleedingSourcesManagerServer
 				
 				if (executeMeleeWounds && playerTakeDammage)
 				{
-					float meleeDammageContusionChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMMAGE_CONTUSION_CHANCE);
-					float meleeDammageStubWoundChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMMAGE_STUB_WOUND_CHANCE);
-					float meleeDammageVisceraChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMMAGE_VISCERA_CHANCE);
-					float meleeDammageSepsisChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMMAGE_SEPSIS_CHANCE);
-					float meleeDammageHematomaChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMMAGE_HEMATOMA_CHANCE);
+					float meleeDammageContusionChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMAGE_CONTUSION_CHANCE);
+					float meleeDammageStubWoundChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMAGE_STUB_WOUND_CHANCE);
+					float meleeDammageVisceraChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMAGE_VISCERA_CHANCE);
+					float meleeDammageSepsisChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMAGE_SEPSIS_CHANCE);
+					float meleeDammageHematomaChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_MELEE_DAMAGE_HEMATOMA_CHANCE);
 					bool meleeHeavyAttack = ammo.Contains("Heavy");
 
 					if (bleedThreshold < 0.5)
@@ -461,10 +461,10 @@ modded class BleedingSourcesManagerServer
 		}
 		else if (ammoType == "Projectile")
 		{
-			float firearmDammageVisceraChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_FIREARM_DAMMAGE_VISCERA_CHANCE);
-			float firearmDammageContusionChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_FIREARM_DAMMAGE_CONTUSION_CHANCE);
+			float firearmDammageVisceraChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_FIREARM_DAMAGE_VISCERA_CHANCE);
+			float firearmDammageContusionChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_FIREARM_DAMAGE_CONTUSION_CHANCE);
 			float firearmBulletThroughChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_FIREARM_BULLET_THROUGH_CHANCE);
-			float firearmDammageSepsisChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_FIREARM_DAMMAGE_SEPSIS_CHANCE);
+			float firearmDammageSepsisChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_FIREARM_DAMAGE_SEPSIS_CHANCE);
 			float penetrationCalcModifier = TerjeBallisticCalculatorProcess(source, ammo);
 			float firearmProtectionValue = TerjeCalculateZoneProtection(zone, "firearm");
 			bool firearmHeadshot = (zone == "Head" || zone == "Brain");
@@ -550,21 +550,21 @@ modded class BleedingSourcesManagerServer
 			{
 				if (!isInKnockout && TerjeOverrideProcessHit_FragGrenade(damage, source, component, zone, ammo, modelPos, playerTakeDammage) && playerTakeDammage)
 				{
-					if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMMAGE_CONTUSION_CHANCE)))
+					if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMAGE_CONTUSION_CHANCE)))
 					{
 						stats.SetContusionValue(TerjeMedicineConstants.CONTUSION_LIGHT);
 					}
 					
-					int explosionStubsMaxCount = GetTerjeSettingInt(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMMAGE_STUB_MAX);
+					int explosionStubsMaxCount = GetTerjeSettingInt(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMAGE_STUB_MAX);
 					for (int stubId = 0; stubId < explosionStubsMaxCount; stubId++)
 					{
-						if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMMAGE_STUB_CHANCE)))
+						if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMAGE_STUB_CHANCE)))
 						{
 							stats.SetStubWounds(stats.GetStubWounds() + 1);
 						}
 					}
 					
-					int explosionScratchMaxCount = GetTerjeSettingInt(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMMAGE_SCRATCH_MAX);
+					int explosionScratchMaxCount = GetTerjeSettingInt(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMAGE_SCRATCH_MAX);
 					if (explosionScratchMaxCount > GetRegisteredSourcesCount())
 					{
 						explosionScratchMaxCount = GetRegisteredSourcesCount();
@@ -572,7 +572,7 @@ modded class BleedingSourcesManagerServer
 					
 					for (int scratchBit = 0; scratchBit < explosionScratchMaxCount; scratchBit++)
 					{
-						if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMMAGE_SCRATCH_CHANCE)))
+						if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_EXPLOSION_DAMAGE_SCRATCH_CHANCE)))
 						{
 							AttemptAddBleedingSourceDirectly(scratchBit);
 						}
