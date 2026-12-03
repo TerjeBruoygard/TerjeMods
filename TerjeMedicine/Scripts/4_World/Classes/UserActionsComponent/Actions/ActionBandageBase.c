@@ -70,7 +70,7 @@ modded class ActionBandageBase
 {
 	override void ApplyBandage(ItemBase item, PlayerBase player)
 	{
-		if (item && !player.TerjeIsNPC())
+		if (item && !player.TerjeIsNPC() && player.IsBleeding())
 		{
 			item.ApplyTerjeConsumableEffects(player, 1);
 			CheckInfectionBandaging(item, player);

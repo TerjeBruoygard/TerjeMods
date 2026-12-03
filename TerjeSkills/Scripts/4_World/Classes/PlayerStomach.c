@@ -94,7 +94,7 @@ modded class PlayerStomach
 					float metabolismConsumeWaterExpMod;
 					if (GetTerjeSettingFloat(TerjeSettingsCollection.SKILLS_METABOLISM_CONSUME_WATER_EXP_MOD, metabolismConsumeWaterExpMod))
 					{
-						m_terjeMetabolismSkillExpBuffer += water * metabolismConsumeFoodExpMod * 0.002;
+						m_terjeMetabolismSkillExpBuffer += water * metabolismConsumeFoodExpMod * 0.0002;
 					}
 				}
 			}

@@ -381,7 +381,10 @@ modded class PlayerBase
 			float survSkillMod;
 			if (g_Game.IsDedicatedServer() && GetTerjeSkills() != null && GetTerjeSkills().GetSkillModifierValue("surv", "survzmbmod", survSkillMod))
 			{
-				float actualDmg = damageResult.GetDamage("", "Health") * Math.Clamp(Math.AbsFloat(survSkillMod), 0, 1);
+				float actualDmg = damageResult.GetDamage("", "Health");
+				if (actualDmg != actualDmg) return; //protection against NaN
+				
+				actualDmg *= Math.Clamp(Math.AbsFloat(survSkillMod), 0, 1);
 				if (actualDmg > 0)
 				{
 					AddHealth("", "Health", actualDmg);

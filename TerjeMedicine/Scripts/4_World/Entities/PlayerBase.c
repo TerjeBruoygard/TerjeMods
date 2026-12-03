@@ -356,15 +356,15 @@ modded class PlayerBase
 		super.SetActionsRemoteTarget(InputActionMap);
 	}
 	
-	override bool Consume(ItemBase source, float amount, EConsumeType consume_type)
+	override bool Consume(PlayerConsumeData data)
 	{
-		if (super.Consume(source, amount, consume_type))
+		if (super.Consume(data))
 		{	
 			if (g_Game && g_Game.IsDedicatedServer() && HasBloodyHands() && !GetItemOnSlot("Gloves"))
 			{
 				if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_CHANCE)))
 				{
-					InsertAgent(eAgents.FOOD_POISON, amount * GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_AMOUNT));
+					InsertAgent(eAgents.FOOD_POISON, data.m_Amount * GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_AMOUNT));
 				}
 			}
 			
