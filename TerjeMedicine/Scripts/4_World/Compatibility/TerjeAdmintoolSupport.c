@@ -19,6 +19,7 @@ modded class TerjeAdmintoolSupport
 		RegisterPlayerStat(new TerjeAdmintoolSupport_PlayerStat_Sepsis("terjeSepsis", "Sepsis", "set:TerjeMedicine_icon image:tm_sepsis", 0, TerjeMedicineConstants.SEPSIS_MAX_VALUE));
 		RegisterPlayerStat(new TerjeAdmintoolSupport_PlayerStat_Pain("terjePain", "Pain", "set:TerjeMedicine_icon image:tm_pain", 0, TerjeMedicineConstants.PAIN_MAX_VALUE));
 		RegisterPlayerStat(new TerjeAdmintoolSupport_PlayerStat_Influenza("terjeInfluenza", "Influenza", "set:TerjeMedicine_icon image:tm_influenza", 0, TerjeMedicineConstants.INFLUENZA_MAX_VALUE));
+		RegisterPlayerStat(new TerjeAdmintoolSupport_PlayerStat_HeatStroke("terjeHeatStroke", "HeatStroke", "set:TerjeMedicine_icon image:tm_heatstroke", 0, TerjeMedicineConstants.HEATSTROKE_MAX_VALUE));
 		RegisterPlayerStat(new TerjeAdmintoolSupport_PlayerStat_Overdose("terjeOverdose", "Overdose", "set:TerjeMedicine_icon image:tm_overdosed", 0, TerjeMedicineConstants.OVERDOSE_MAX_VALUE));
 		RegisterPlayerStat(new TerjeAdmintoolSupport_PlayerStat_Poison("terjePoison", "Poison", "set:TerjeMedicine_icon image:tm_poison", 0, TerjeMedicineConstants.POISON_MAX_VALUE));
 		RegisterPlayerStat(new TerjeAdmintoolSupport_PlayerStat_Biohazard("terjeBiohazard", "Biohazard", "set:TerjeMedicine_icon image:tm_biohazard", 0, TerjeMedicineConstants.BIOHAZARD_MAX_VALUE));
@@ -49,6 +50,7 @@ modded class TerjeAdmintoolSupport
 			stats.SetViscera(false);
 			stats.SetPainValue(0);
 			stats.SetInfluenzaValue(0);
+			stats.SetHeatStrokeValue(0);
 			stats.SetSepsisValue(0);
 			stats.SetOverdoseValue(0);
 			stats.SetPoisonValue(0);
@@ -401,6 +403,29 @@ class TerjeAdmintoolSupport_PlayerStat_Influenza : TerjeAdmintoolSupport_PlayerS
 		if (player.GetTerjeStats())
 		{
 			player.GetTerjeStats().SetInfluenzaValue(value);
+		}
+	}
+}
+
+class TerjeAdmintoolSupport_PlayerStat_HeatStroke : TerjeAdmintoolSupport_PlayerStat
+{
+	override float GetValue(PlayerBase player)
+	{
+		if (player.GetTerjeStats())
+		{
+			return player.GetTerjeStats().GetHeatStrokeValue();
+		}
+		else
+		{
+			return GetMin();
+		}
+	}
+	
+	override void SetValue(PlayerBase player, float value)
+	{
+		if (player.GetTerjeStats())
+		{
+			player.GetTerjeStats().SetHeatStrokeValue(value);
 		}
 	}
 }
