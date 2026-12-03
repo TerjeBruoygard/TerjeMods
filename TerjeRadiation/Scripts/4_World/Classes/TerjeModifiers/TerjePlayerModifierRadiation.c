@@ -83,15 +83,9 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 		
 		if (radiationValue > 0)
 		{
-			float immunityMod = 1.0;
 			float perkRadgenMod = 1.0;
 			if (player.GetTerjeSkills())
 			{
-				float resdiseasesmod;
-				if (player.GetTerjeSkills().GetSkillModifierValue("immunity", "resdiseasesmod", resdiseasesmod))
-				{
-					immunityMod += resdiseasesmod;
-				}
 				float radregen;
 				if (player.GetTerjeSkills().GetPerkValue("immunity", "radregen", radregen))
 				{
@@ -111,7 +105,7 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 				GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_COMMON_DEC_PER_SEC, radiationDecPerSec);	
 			}
 			
-			radiationValue -= (radiationDecPerSec * immunityMod * perkRadgenMod * deltaTime);
+			radiationValue -= (radiationDecPerSec * perkRadgenMod * deltaTime);
 			stats.SetRadiationValue(radiationValue);
 			
 			if (radiationValue > 1)
