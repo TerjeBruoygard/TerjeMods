@@ -5,7 +5,7 @@ modded class TerjePlayerModifierBase
 		float immunity = super.GetPlayerImmunity(player);
 		if (player.GetTerjeStats())
 		{
-			immunity = player.GetTerjeStats().GetInternalImmunity();
+			immunity += player.GetTerjeStats().GetInternalImmunity();
 		}
 		if (player.GetTerjeSkills())
 		{
