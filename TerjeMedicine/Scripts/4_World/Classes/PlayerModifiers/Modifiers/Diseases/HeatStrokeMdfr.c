@@ -1,63 +1,74 @@
+modded class HeatStrokeMdfr
+{
+	override protected bool ActivateCondition(PlayerBase player)
+	{
+		return false;
+	}
+	override protected bool DeactivateCondition(PlayerBase player)
+	{
+		return false;
+	}
+	override protected void OnActivate(PlayerBase player);
+	override protected void OnDeactivate(PlayerBase player);
+	override void OnTick(PlayerBase player, float deltaT);
+}
+
 modded class HeatStrokePhase1Mdfr
 {
-	override protected void OnActivate(PlayerBase player)
+	override protected bool ActivateCondition(PlayerBase player)
 	{
-		super.OnActivate(player);
-		Print("OnActivate HeatStroke LvL" + 1);
-		player.GetTerjeStats().SetHeatStrokeValue(1);
+		return false;
 	}
-	
-	override protected void OnDeactivate(PlayerBase player)
+	override protected bool DeactivateCondition(PlayerBase player)
 	{
-		super.OnDeactivate(player);
-		Print("OnDeactivate HeatStroke LvL" + 1);
+		return false;
 	}
+	override protected void OnActivate(PlayerBase player);
+	override protected void OnDeactivate(PlayerBase player);
+	override void OnTick(PlayerBase player, float deltaT);
 }
 
 modded class HeatStrokePhase2Mdfr
 {
-	override protected void OnActivate(PlayerBase player)
+	override protected bool ActivateCondition(PlayerBase player)
 	{
-		super.OnActivate(player);
-		Print("OnActivate HeatStroke LvL" + 2);
-		player.GetTerjeStats().SetHeatStrokeValue(2);
+		return false;
 	}
-	
-	override protected void OnDeactivate(PlayerBase player)
+	override protected bool DeactivateCondition(PlayerBase player)
 	{
-		super.OnDeactivate(player);
-		Print("OnDeactivate HeatStroke LvL" + 2);
+		return false;
 	}
+	override protected void OnActivate(PlayerBase player);
+	override protected void OnDeactivate(PlayerBase player);
+	override void OnTick(PlayerBase player, float deltaT);
 }
 
 modded class HeatStrokePhase3Mdfr
 {
-	override protected void OnActivate(PlayerBase player)
+	override protected bool ActivateCondition(PlayerBase player)
 	{
-		super.OnActivate(player);
-		Print("OnActivate HeatStroke LvL" + 3);
-		player.GetTerjeStats().SetHeatStrokeValue(3);
+		return false;
 	}
-	
-	override protected void OnDeactivate(PlayerBase player)
+	override protected bool DeactivateCondition(PlayerBase player)
 	{
-		super.OnDeactivate(player);
-		Print("OnDeactivate HeatStroke LvL" + 3);
+		return false;
 	}
+	override protected void OnActivate(PlayerBase player);
+	override protected void OnDeactivate(PlayerBase player);
+	override void OnTick(PlayerBase player, float deltaT);
 }
 
 modded class HeatStrokePhase4Mdfr
 {
-	override protected void OnActivate(PlayerBase player)
+	override protected bool ActivateCondition(PlayerBase player)
 	{
-		super.OnActivate(player);
-		Print("OnActivate HeatStroke LvL" + 4);
-		player.GetTerjeStats().SetHeatStrokeValue(4);
+		return false;
 	}
-	
-	override protected void OnDeactivate(PlayerBase player)
+	override protected bool DeactivateCondition(PlayerBase player)
 	{
-		super.OnDeactivate(player);
-		Print("OnDeactivate HeatStroke LvL" + 4);
+		return false;
 	}
+	override protected void OnActivate(PlayerBase player);
+	override protected void OnDeactivate(PlayerBase player);
+	override void OnTick(PlayerBase player, float deltaT);
 }
