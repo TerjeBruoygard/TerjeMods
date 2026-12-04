@@ -57,6 +57,12 @@ Visiting them requires careful preparation and the use of protective equipment.
 4. **Objects and clothing also become contaminated**:
    - All items in the radiation zone, including vehicles, accumulate radiation.
    - Items worn by the character also become radioactive.
+5. **The character's body itself becomes contaminated**:
+   - Inside a zone (and under radioactive rain) the skin accumulates radioactive contamination, reduced by the worn protective suit.
+   - Anti-radiation medicine does **not** remove it: the contaminated body keeps feeding the rad-buffer after leaving the zone, until it is washed off or decays naturally (much slower than on items).
+   - A contaminated character also registers on dosimeters and irradiates nearby survivors, like any other contaminated object.
+   - Death clears it: a fresh character always spawns clean.
+   - Server settings: `Radiation.DoPlayersAccumulate`, `Radiation.PlayersAccumulatePowerMod`, `Radiation.PlayerBodyLosePerSec`.
 
 ## 🩸 Consequences of Exposure:
 - A person **does not die directly from radiation**, but:
@@ -70,6 +76,8 @@ After leaving the radiation zone, contaminated items and belongings can be decon
 - **Special chemical agents**.
 
 To prevent contamination, **use protective containers** that keep items inside clean.
+
+The character's **body** is decontaminated the same way: a working **decontamination shower (rad tent)** washes the character and everything worn, and on servers with `Radiation.ActionDecontaminatePlayers` enabled another survivor can wash the character using a canister with a decontamination agent or soapy water.
 
 ## 📟 Zone Detection
 

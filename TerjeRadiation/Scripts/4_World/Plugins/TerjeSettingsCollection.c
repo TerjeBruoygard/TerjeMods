@@ -23,6 +23,9 @@ modded class TerjeSettingsCollection
 	static int RADIATION_DO_VEHICLES_ACCUMULATE;
 	static int RADIATION_DO_ANIMALS_ACCUMULATE;
 	static int RADIATION_DO_ZOMBIES_ACCUMULATE;
+	static int RADIATION_DO_PLAYERS_ACCUMULATE;
+	static int RADIATION_PLAYERS_ACCUMULATE_POWER_MOD;
+	static int RADIATION_PLAYERS_LOSE_PER_SEC;
 	static int RADIATION_TRANSFER_WITH_PARENT;
 	static int RADIATION_ITEM_LOSE_PER_SEC;
 	static int RADIATION_TRANSFER_THRESHOLD;
@@ -71,6 +74,9 @@ modded class TerjeSettingsCollection
 		RADIATION_DO_VEHICLES_ACCUMULATE = RegisterSettingBool("Radiation.DoVehiclesAccumulate", "Radiation", "Determines whether radiation will accumulate by vehicles inside the radioactive area. Default values is true.", true, true);
 		RADIATION_DO_ANIMALS_ACCUMULATE = RegisterSettingBool("Radiation.DoAnimalsAccumulate", "Radiation", "Determines whether radiation will accumulate by animals inside the radioactive area. Default values is true.", true, true);
 		RADIATION_DO_ZOMBIES_ACCUMULATE = RegisterSettingBool("Radiation.DoZombiesAccumulate", "Radiation", "Determines whether radiation will accumulate by zombies inside the radioactive area. Default values is true.", true, true);
+		RADIATION_DO_PLAYERS_ACCUMULATE = RegisterSettingBool("Radiation.DoPlayersAccumulate", "Radiation", "Determines whether radioactive contamination will accumulate on the player body inside the radioactive area, making the player itself a radiation source until decontaminated (shower, washing) or until it decays naturally. Antirad meds do not remove it. Default values is true.", true, true);
+		RADIATION_PLAYERS_ACCUMULATE_POWER_MOD = RegisterSettingFloat("Radiation.PlayersAccumulatePowerMod", "Radiation", "Power modifier for the radioactive contamination accumulation on the player body. Applied on top of AreasPowerMod. Worn radiation protection reduces the accumulation.", 1.0, true);
+		RADIATION_PLAYERS_LOSE_PER_SEC = RegisterSettingFloat("Radiation.PlayerBodyLosePerSec", "Radiation", "How many rentgens of radioactive contamination accumulated on the player body will be lost per second naturally.", 0.05, true);
 		RADIATION_TRANSFER_WITH_PARENT = RegisterSettingBool("Radiation.TransferWithParent", "Radiation", "Determines whether radiation can be transfered between object to its parent. Default values is true.", true, true);
 		RADIATION_ITEM_LOSE_PER_SEC = RegisterSettingFloat("Radiation.ItemLosePerSec", "Radiation", "How many rentgens of radiation accumulated in the item will it lose per second.", 0.1, true);
 		RADIATION_TRANSFER_THRESHOLD = RegisterSettingFloat("Radiation.TransferThreshold", "Radiation", "Determines what maximum percentage of radiation can be transferred between parent object and child object. A value of 0.25 specifies that one object can contaminate another object on contact by no more than 25% of its radiation. Applies to all objects including players, loot and vehicles.", 0.25, true);

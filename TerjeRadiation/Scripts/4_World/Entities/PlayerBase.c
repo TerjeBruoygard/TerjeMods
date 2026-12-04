@@ -80,8 +80,13 @@ modded class PlayerBase
 			if (rAmount != 0)
 			{
 				GetTerjeStats().SetRadiationAccumulated(GetTerjeStats().GetRadiationAccumulated() + rAmount);
+				if (rAmount < 0)
+				{
+					// Cleaning (decontamination shower, washing) removes the radioactive contamination from the body as well.
+					GetTerjeStats().SetRadiationBody(GetTerjeStats().GetRadiationBody() + rAmount);
+				}
 			}
-			
+
 			return true;
 		}
 		
@@ -104,13 +109,26 @@ modded class PlayerBase
 		
 		return super.GetTerjeRadiation();
 	}
-	
+
+	float GetTerjeRadiationBody()
+	{
+		// Radioactive contamination accumulated on the player body. On the client it is folded
+		// into the synchronized radiation value, so it is only read separately on the server.
+		if (g_Game.IsDedicatedServer() && IsAlive() && GetTerjeStats() != null)
+		{
+			return GetTerjeStats().GetRadiationBody();
+		}
+
+		return 0;
+	}
+
 	override float GetTerjeRadiationAdvanced(bool body, bool itemInHands, bool equipment)
 	{
 		float result = 0;
 		if (body)
 		{
 			result = Math.Max(result, GetTerjeRadiation());
+			result = Math.Max(result, GetTerjeRadiationBody());
 		}
 		
 		if (itemInHands)
@@ -175,7 +193,7 @@ modded class PlayerBase
 	{
 		if (g_Game.IsDedicatedServer() && IsAlive() && GetTerjeStats() != null)
 		{
-			int newValue = (int)Math.Round(GetTerjeStats().GetRadiationAccumulated() / TerjeRadiationConstants.RADIATION_PLAYER_ACCUMULATOR_SYNCH_DIVIDER);
+			int newValue = (int)Math.Round(Math.Max(GetTerjeStats().GetRadiationAccumulated(), GetTerjeStats().GetRadiationBody()) / TerjeRadiationConstants.RADIATION_PLAYER_ACCUMULATOR_SYNCH_DIVIDER);
 			if (m_terjeRadiationSynch != newValue)
 			{
 				m_terjeRadiationSynch = newValue;
