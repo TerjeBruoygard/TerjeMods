@@ -31,7 +31,11 @@ class TerjePlayerModifierRadioactiveScriptableAreas : TerjePlayerModifierBase
 				environmentRadiation = rainRadiation;
 			}
 		}
-		
+
+		// Ambient radiation from zones and radioactive rain, before the boost from nearby radioactive
+		// entities: only the ambient part contaminates the player body.
+		float ambientRadiation = environmentRadiation;
+
 		float nearestRadiationRadius = GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_NEAREST_TRANSFER_RADIUS);
 		if (nearestRadiationRadius > 0)
 		{
@@ -56,7 +60,12 @@ class TerjePlayerModifierRadioactiveScriptableAreas : TerjePlayerModifierBase
 			
 			ConsumeGasMaskFilterQuantity(player, environmentRadiation, deltaTime);
 		}
-		
+
+		if (GetTerjeSettingBool(TerjeSettingsCollection.RADIATION_DO_PLAYERS_ACCUMULATE))
+		{
+			ProcessTerjeBodyContamination(player, ambientRadiation, deltaTime);
+		}
+
 		if (GetTerjeSettingBool(TerjeSettingsCollection.RADIATION_TRANSFER_WITH_PARENT))
 		{
 			float transferThreshold = GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_TRANSFER_THRESHOLD);
@@ -81,6 +90,50 @@ class TerjePlayerModifierRadioactiveScriptableAreas : TerjePlayerModifierBase
 		}
 	}
 	
+	// The player body accumulates radioactive contamination from the environment the same way items do.
+	// It is not reduced by antirad meds and keeps irradiating the player after leaving the zone,
+	// until it is washed off (decontamination shower or washing action) or decays naturally.
+	void ProcessTerjeBodyContamination(PlayerBase player, float ambientRadiation, float deltaTime)
+	{
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+
+		float bodyRadiation = stats.GetRadiationBody();
+		if (ambientRadiation > 0)
+		{
+			float areasPowerMod = GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_AREAS_POWER_MOD);
+			float bodyPowerMod = GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_PLAYERS_ACCUMULATE_POWER_MOD);
+			float bodyProtection = Math.Clamp(player.GetTerjeRadiationProtection(ambientRadiation), 0, 1);
+			float bodyAmount = ambientRadiation * areasPowerMod * bodyPowerMod * (1.0 - bodyProtection);
+			float maxBodyRadLimit = ambientRadiation * areasPowerMod * GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_ZONE_POWER_TO_RAD_LIMIT);
+			if (bodyAmount > 0 && bodyRadiation < maxBodyRadLimit)
+			{
+				bodyRadiation += Math.Clamp(bodyAmount * deltaTime, 0, maxBodyRadLimit - bodyRadiation);
+			}
+		}
+
+		bodyRadiation -= GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_PLAYERS_LOSE_PER_SEC) * deltaTime;
+		if (bodyRadiation < 0)
+		{
+			bodyRadiation = 0;
+		}
+
+		stats.SetRadiationBody(bodyRadiation);
+
+		// The contaminated body irradiates the player the same way a contaminated worn item does.
+		// Worn protection is ignored here: the contamination is on the body itself.
+		if (bodyRadiation > 0)
+		{
+			float bodyTransferThreshold = GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_TRANSFER_THRESHOLD);
+			float playerAccumulated = player.GetTerjeRadiation();
+			if (bodyRadiation * bodyTransferThreshold > playerAccumulated)
+			{
+				float bodyTransferAmount = Math.Clamp(GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_TRANSFER_PER_SECOND) * deltaTime, 0, (bodyRadiation * bodyTransferThreshold) - playerAccumulated);
+				player.AddTerjeRadiationAdvanced(bodyTransferAmount, bodyRadiation, true);
+			}
+		}
+	}
+
 	void TransferRadiationWithEntity(PlayerBase player, EntityAI entity, float playerRadiation, float transferThreshold, float transferAmount)
 	{
 		if (!player) return;
