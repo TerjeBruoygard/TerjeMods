@@ -863,6 +863,14 @@ class PluginTerjeStartScreen : PluginBase
 		if (!player)
 			return;
 		
+		// Only from the overview page, and only when that page offers the deletion
+		if (!player.m_terjeStartScreenParams)
+			return;
+		
+		TerjeStartScreenContextOverview overview = TerjeStartScreenContextOverview.Cast(player.m_terjeStartScreenParams.GetActualContext());
+		if (!overview || !GetTerjeSettingBool(TerjeSettingsCollection.STARTSCREEN_OVERVIEW_PAGE_DEL))
+			return;
+		
 		player.m_terjeStartScreenParams = null;
 		player.SetTerjeServerStartScreenImmunity(false);
 		player.SetTerjeMaintenanceMode(true);
@@ -884,6 +892,10 @@ class PluginTerjeStartScreen : PluginBase
 			return;
 		
 		if (!loadoutContext.m_inputLoadouts)
+			return;
+		
+		// The items of the last request are not given yet
+		if (player.m_terjeLoadoutProcessing)
 			return;
 		
 		TerjeXmlObject clientLoadout();
@@ -913,10 +925,66 @@ class PluginTerjeStartScreen : PluginBase
 		if (!serverItems)
 			return;
 		
-		clientItems.DeepCopy(serverItems, true, false);
+		// Only the selections come from the client. Its XML was copied over the server's, so
+		// quantity, count, ammo, liquid, health... were whatever the client sent.
+		CopyClientLoadoutSelections(clientItems, serverItems);
+		loadoutContext.m_equippedLoadout = serverLoadout;
 		StartLoadoutItemsEquip(player, sender, serverItems);
 	}
 	
+	// Copies the player's selections to the server's loadout, only where the menu shows a choice.
+	// Both trees are the same here (CompareClientAndServerLoadoutObjects).
+	private void CopyClientLoadoutSelections(TerjeXmlObject clientItems, TerjeXmlObject serverItems)
+	{
+		for (int i = 0; i < serverItems.GetChildrenCount(); i++)
+		{
+			TerjeXmlObject clientSelector = clientItems.GetChild(i);
+			TerjeXmlObject serverSelector = serverItems.GetChild(i);
+			if ((clientSelector == null) || (serverSelector == null))
+			{
+				continue;
+			}
+			
+			if ((serverSelector.GetName() != "Selector") || (!serverSelector.EqualAttribute("$visible", "1")))
+			{
+				continue;
+			}
+			
+			bool multiple = serverSelector.EqualAttribute("type", "MULTIPLE");
+			bool hasSelection = false;
+			for (int k = 0; k < serverSelector.GetChildrenCount(); k++)
+			{
+				TerjeXmlObject clientChild = clientSelector.GetChild(k);
+				TerjeXmlObject serverChild = serverSelector.GetChild(k);
+				if ((clientChild == null) || (serverChild == null))
+				{
+					continue;
+				}
+				
+				bool selected = clientChild.EqualAttribute("$selected", "1");
+				if ((!serverChild.EqualAttribute("$visible", "1")) || (serverChild.EqualAttribute("$valid", "0")))
+				{
+					selected = false;
+				}
+				
+				if (hasSelection && (!multiple))
+				{
+					selected = false;
+				}
+				
+				if (selected)
+				{
+					hasSelection = true;
+					serverChild.SetAttribute("$selected", "1");
+				}
+				else
+				{
+					serverChild.SetAttribute("$selected", "0");
+				}
+			}
+		}
+	}
+ 	
 	private bool CompareClientAndServerLoadoutObjects(TerjeXmlObject clientLoadout, TerjeXmlObject serverLoadout)
 	{
 		if (clientLoadout.GetName() != serverLoadout.GetName())
@@ -995,6 +1063,18 @@ class PluginTerjeStartScreen : PluginBase
 		
 		if (!context.Deserialize(ctx))
 			return;
+		
+		// A choice the player's own menu does not allow is not applied, the same page is sent again
+		if (!context.ValidateClientChoice(player))
+		{
+			TerjeLog_Warning("Refused start screen page '" + context.GetPageName() + "' from " + sender.GetName() + " (" + sender.GetId() + "). Possible hacker.");
+			
+			TerjeStreamRpc refusedStream;
+			GetTerjeRPC().StreamToClient("startscreen.apply.callback", sender, refusedStream);
+			player.m_terjeStartScreenParams.Serialize(refusedStream);
+			refusedStream.Flush();
+			return;
+		}
 		
 		player.m_terjeStartScreenParams.ApplyServerContext(player);
 		

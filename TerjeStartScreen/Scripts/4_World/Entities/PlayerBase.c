@@ -178,6 +178,12 @@ modded class PlayerBase
 			}
 			else if (id == "tss.name.res")
 			{
+				// Server -> client only
+				if (g_Game.IsDedicatedServer())
+				{
+					return;
+				}
+					
 				Param1<string> payload;
 				if (!ctx.Read(payload))
 					return;
@@ -186,6 +192,12 @@ modded class PlayerBase
 			}
 			else if (id == "startscreen.pbeard.sync")
 			{
+				// Server -> client only
+				if (g_Game.IsDedicatedServer())
+				{
+					return;
+				}
+					
 				Param2<int, int> payload2;
 				if (!ctx.Read(payload2))
 					return;

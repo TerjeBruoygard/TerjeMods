@@ -111,6 +111,12 @@ modded class PlayerBase
 		{
 			if (g_Game.IsDedicatedServer())
 			{
+				// Only the player, or an admin
+				if (!TerjeSkillsCanEditPerks(sender, id, false))
+				{
+					return;
+				}
+				
 				Param2<string, string> perkUpgradeParams;
 				if (!ctx.Read(perkUpgradeParams))
 				{
@@ -124,6 +130,12 @@ modded class PlayerBase
 		{
 			if (g_Game.IsDedicatedServer())
 			{
+				// Only the player, or an admin
+				if (!TerjeSkillsCanEditPerks(sender, id, false))
+				{
+					return;
+				}
+				
 				Param1<string> perkResetParams;
 				if (!ctx.Read(perkResetParams))
 				{
@@ -138,6 +150,12 @@ modded class PlayerBase
 		{
 			if (g_Game.IsDedicatedServer())
 			{
+				// Only the player, or an admin
+				if (!TerjeSkillsCanEditPerks(sender, id, false))
+				{
+					return;
+				}
+				
 				Param2<string, string> perkDecParams;
 				if (!ctx.Read(perkDecParams))
 				{
@@ -175,6 +193,47 @@ modded class PlayerBase
 				GetTerjeSkills().SetPerkLevel(perkDecParams.param1, perkDecParams.param2, newlevel);
 			}
 		}
+	}
+	
+	// The server accepted the perk requests from any client for any player,
+	// so a modified client could reset another player's skill (they lose XP), spend their points,
+	// or take its own stages back for free. Now: the player for apply/reset, admins for everything.
+	bool TerjeSkillsCanEditPerks(PlayerIdentity sender, string requestId, bool adminOnly)
+	{
+		if (TerjeSkillsPerkAdmins.IsPerkAdmin(sender))
+		{
+			return true;
+		}
+		
+		PlayerIdentity identity = GetIdentity();
+		bool ownRequest = false;
+		if (sender && identity)
+		{
+			if (sender.GetId() == identity.GetId())
+			{
+				ownRequest = true;
+			}
+		}
+		
+		if (ownRequest && !adminOnly)
+		{
+			return true;
+		}
+		
+		string senderName = "<none>";
+		if (sender)
+		{
+			senderName = sender.GetName() + " (" + sender.GetId() + ")";
+		}
+		
+		string targetName = "<no identity>";
+		if (identity)
+		{
+			targetName = identity.GetName() + " (" + identity.GetId() + ")";
+		}
+		
+		TerjeLog_Warning("Refused perk request " + requestId + " from " + senderName + " for " + targetName);
+		return false;
 	}
 	
 	override void OnTerjePlayerKilledEvent()
@@ -439,14 +498,22 @@ modded class PlayerBase
 		}
 		else
 		{
+			// The 7 bits of a perk hold its level as a binary number: 0 = no perk, 1..127 = perk level.
+			// (They used to hold one bit per level, so a perk with more than 7 levels did nothing from level 8.)
+			int perkLevel = 0;
 			for (int index = 0; index < 7; index++)
 			{
 				bool bitValue = TerjeBitmaskHelper.GetBit(m_terjeSkillsStealthMask, bitIndex + index);
-				if (bitValue && index < perk.GetStagesCount())
-				{
-					result = perk.GetValue(index);
-					return true;
+				if (bitValue)
+ 				{
+					perkLevel = perkLevel | (1 << index);
 				}
+			}
+			
+			if (perkLevel > 0 && perkLevel <= perk.GetStagesCount())
+			{
+				result = perk.GetValue(perkLevel - 1);
+				return true;
 			}
 		}
 		
@@ -462,9 +529,20 @@ modded class PlayerBase
 			perkLevel = GetTerjeSkills().GetPerkLevel("stlth", perkId);
 		}
 		
+		// Store the level as a binary number in the perk's 7 bits (0..127), see GetTerjeSkillsStealthPerkValueFromBitmask.
+		if (perkLevel < 0)
+		{
+			perkLevel = 0;
+		}
+		else if (perkLevel > 127)
+		{
+			perkLevel = 127;
+		}
+		
 		for (int index = 0; index < 7; index++)
 		{
-			bool bitValue = (perkLevel == (index + 1));
+			int levelBit = (perkLevel >> index) & 1;
+			bool bitValue = (levelBit == 1);
 			bitmask = TerjeBitmaskHelper.SetBit(bitmask, offset + index, bitValue);
 		}
 		

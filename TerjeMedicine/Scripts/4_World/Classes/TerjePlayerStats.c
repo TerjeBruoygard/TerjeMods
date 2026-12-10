@@ -28,8 +28,6 @@ modded class TerjePlayerStats
 	private int m_TerjeMed_PainValue;
 	private int m_TerjeMed_InfluenzaLevel;
 	private int m_TerjeMed_InfluenzaValue;
-	private int m_TerjeMed_HeatStrokeLevel;
-	private int m_TerjeMed_HeatStrokeValue;
 	private int m_TerjeMed_OverdoseLevel;
 	private int m_TerjeMed_OverdoseValue;
 	private int m_TerjeMed_PoisonLevel;
@@ -400,27 +398,6 @@ modded class TerjePlayerStats
 		value = Math.Clamp(value, 0, TerjeMedicineConstants.INFLUENZA_MAX_VALUE);
 		SetFloatValue(this.m_TerjeMed_InfluenzaValue, value);
 		SetIntValue(this.m_TerjeMed_InfluenzaLevel, TerjeMathHelper.ClampInt((int)value, 0, 3));
-	}
-	
-	// HeatStroke level
-	int GetHeatStrokeLevel()
-	{
-		return TerjeMathHelper.ClampInt(GetIntValue(this.m_TerjeMed_HeatStrokeLevel), 0, 3);
-	}
-	float GetHeatStrokeValue()
-	{
-		return Math.Clamp(GetFloatValue(this.m_TerjeMed_HeatStrokeValue), 0, TerjeMedicineConstants.HEATSTROKE_MAX_VALUE);
-	}
-	void SetHeatStrokeValue(float value)
-	{
-		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_HEATSTROKE_ENABLED) == false)
-		{
-			value = 0;
-		}
-		
-		value = Math.Clamp(value, 0, TerjeMedicineConstants.HEATSTROKE_MAX_VALUE);
-		SetFloatValue(this.m_TerjeMed_HeatStrokeValue, value);
-		SetIntValue(this.m_TerjeMed_HeatStrokeLevel, TerjeMathHelper.ClampInt((int)value, 0, 3));
 	}
 	
 	// Sepsis level
