@@ -498,14 +498,22 @@ modded class PlayerBase
 		}
 		else
 		{
+			// The 7 bits of a perk hold its level as a binary number: 0 = no perk, 1..127 = perk level.
+			// (They used to hold one bit per level, so a perk with more than 7 levels did nothing from level 8.)
+			int perkLevel = 0;
 			for (int index = 0; index < 7; index++)
 			{
 				bool bitValue = TerjeBitmaskHelper.GetBit(m_terjeSkillsStealthMask, bitIndex + index);
-				if (bitValue && index < perk.GetStagesCount())
-				{
-					result = perk.GetValue(index);
-					return true;
+				if (bitValue)
+ 				{
+					perkLevel = perkLevel | (1 << index);
 				}
+			}
+			
+			if (perkLevel > 0 && perkLevel <= perk.GetStagesCount())
+			{
+				result = perk.GetValue(perkLevel - 1);
+				return true;
 			}
 		}
 		
@@ -521,9 +529,20 @@ modded class PlayerBase
 			perkLevel = GetTerjeSkills().GetPerkLevel("stlth", perkId);
 		}
 		
+		// Store the level as a binary number in the perk's 7 bits (0..127), see GetTerjeSkillsStealthPerkValueFromBitmask.
+		if (perkLevel < 0)
+		{
+			perkLevel = 0;
+		}
+		else if (perkLevel > 127)
+		{
+			perkLevel = 127;
+		}
+		
 		for (int index = 0; index < 7; index++)
 		{
-			bool bitValue = (perkLevel == (index + 1));
+			int levelBit = (perkLevel >> index) & 1;
+			bool bitValue = (levelBit == 1);
 			bitmask = TerjeBitmaskHelper.SetBit(bitmask, offset + index, bitValue);
 		}
 		
