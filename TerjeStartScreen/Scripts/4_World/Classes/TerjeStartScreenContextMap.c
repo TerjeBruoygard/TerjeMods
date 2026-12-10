@@ -27,8 +27,15 @@ class TerjeStartScreenContextMap : TerjeStartScreenContextBase
 		if (!super.Deserialize(ctx))
 			return false;
 		
-		if (!m_inputRespawns.Unbinarize(ctx))
+		// The server keeps the respawns it built for this player
+		ref TerjeXmlObject inputRespawns = new TerjeXmlObject;
+		if (!inputRespawns.Unbinarize(ctx))
 			return false;
+		
+		if (!GetGame().IsDedicatedServer())
+		{
+			m_inputRespawns = inputRespawns;
+		}
 		
 		if (!ctx.Read(m_outputSelectedRespawnId))
 			return false;
@@ -36,6 +43,24 @@ class TerjeStartScreenContextMap : TerjeStartScreenContextBase
 		return true;
 	}
 	
+	// This player may use this respawn (its conditions were met when the page was built)
+	protected bool IsValidRespawn(string respawnId)
+	{
+		TerjeXmlObject respawnXml = m_inputRespawns.GetChildByAttrPair("Respawn", "id", respawnId);
+		return (respawnXml != null) && respawnXml.EqualAttribute("$valid", "1");
+	}
+	
+	override bool ValidateClientChoice(PlayerBase player)
+	{
+		// With no respawn to choose the menu goes on by itself (with nothing or with an old choice): Apply ignores it.
+		if ((m_outputSelectedRespawnId == string.Empty) || (m_inputRespawns.GetChildByAttrPair("Respawn", "$valid", "1") == null))
+		{
+			return true;
+		}
+		
+		return IsValidRespawn(m_outputSelectedRespawnId);
+	}
+ 	
 	override void Build(PlayerBase player)
 	{
 		super.Build(player);
@@ -47,6 +72,10 @@ class TerjeStartScreenContextMap : TerjeStartScreenContextBase
 		super.Apply(player);
 		
 		if (!player || !player.GetTerjeProfile())
+			return;
+		
+		// The conditions were not checked on the server
+		if (!IsValidRespawn(m_outputSelectedRespawnId))
 			return;
 		
 		TerjeXmlObject respawnXml = GetPluginTerjeStartScreen().GetRespawnById(m_outputSelectedRespawnId);

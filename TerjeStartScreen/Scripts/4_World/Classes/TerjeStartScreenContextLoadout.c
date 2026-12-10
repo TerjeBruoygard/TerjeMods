@@ -3,6 +3,9 @@ class TerjeStartScreenContextLoadout : TerjeStartScreenContextBase
 	ref TerjeXmlObject m_inputLoadouts = new TerjeXmlObject;
 	ref TerjeXmlObject m_outputSelectedLoadout = new TerjeXmlObject;
 	
+	// Server only, the entry of m_inputLoadouts whose items the player has now
+	ref TerjeXmlObject m_equippedLoadout = null;
+	
 	override string GetPageName()
 	{
 		return "loadout";
@@ -27,13 +30,28 @@ class TerjeStartScreenContextLoadout : TerjeStartScreenContextBase
 		if (!super.Deserialize(ctx))
 			return false;
 		
-		if (!m_inputLoadouts.Unbinarize(ctx))
+		// The server keeps the loadouts it built for this player. A client could replace the list
+		// and then equip any item from it.
+		ref TerjeXmlObject inputLoadouts = new TerjeXmlObject;
+		if (!inputLoadouts.Unbinarize(ctx))
 			return false;
+		
+		if (!GetGame().IsDedicatedServer())
+		{
+			m_inputLoadouts = inputLoadouts;
+		}
 		
 		if (!m_outputSelectedLoadout.Unbinarize(ctx))
 			return false;
 		
 		return true;
+	}
+	
+	// A loadout whose conditions are not met can be looked at (the menu equips it as a preview),
+	// not kept
+	override bool ValidateClientChoice(PlayerBase player)
+	{
+		return (m_equippedLoadout == null) || m_equippedLoadout.EqualAttribute("$valid", "1");
 	}
 	
 	override void Build(PlayerBase player)
@@ -52,14 +70,16 @@ class TerjeStartScreenContextLoadout : TerjeStartScreenContextBase
 		if (player.GetTerjeProfile() == null)
 			return;
 		
-		if (!m_outputSelectedLoadout)
+		// The loadout the player was given, from the server's list. Selector handlers and conditions
+		// came from the client's XML.
+		if (!m_equippedLoadout)
 			return;
 		
 		string loadoutId;
-		if (!m_outputSelectedLoadout.FindAttribute("id", loadoutId))
+		if (!m_equippedLoadout.FindAttribute("id", loadoutId))
 			return;
 		
-		TerjeXmlObject itemsXml = m_outputSelectedLoadout.GetChildByNodeName("Items");
+		TerjeXmlObject itemsXml = m_equippedLoadout.GetChildByNodeName("Items");
 		if (itemsXml != null)
 		{
 			string loadoutSelections = string.Empty;
@@ -100,7 +120,7 @@ class TerjeStartScreenContextLoadout : TerjeStartScreenContextBase
 			player.GetTerjeProfile().SetLastLoadout(loadoutId, loadoutSelections);
 		}
 		
-		TerjeXmlObject conditionsXml = m_outputSelectedLoadout.GetChildByNodeName("Conditions");
+		TerjeXmlObject conditionsXml = m_equippedLoadout.GetChildByNodeName("Conditions");
 		if (conditionsXml != null)
 		{
 			TerjePlayerConditions playerConds = TerjePlayerConditions.GetInstance();

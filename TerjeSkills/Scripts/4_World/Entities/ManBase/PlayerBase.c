@@ -111,6 +111,12 @@ modded class PlayerBase
 		{
 			if (g_Game.IsDedicatedServer())
 			{
+				// Only the player, or an admin
+				if (!TerjeSkillsCanEditPerks(sender, id, false))
+				{
+					return;
+				}
+				
 				Param2<string, string> perkUpgradeParams;
 				if (!ctx.Read(perkUpgradeParams))
 				{
@@ -124,6 +130,12 @@ modded class PlayerBase
 		{
 			if (g_Game.IsDedicatedServer())
 			{
+				// Only the player, or an admin
+				if (!TerjeSkillsCanEditPerks(sender, id, false))
+				{
+					return;
+				}
+				
 				Param1<string> perkResetParams;
 				if (!ctx.Read(perkResetParams))
 				{
@@ -138,6 +150,12 @@ modded class PlayerBase
 		{
 			if (g_Game.IsDedicatedServer())
 			{
+				// Only the player, or an admin
+				if (!TerjeSkillsCanEditPerks(sender, id, false))
+				{
+					return;
+				}
+				
 				Param2<string, string> perkDecParams;
 				if (!ctx.Read(perkDecParams))
 				{
@@ -175,6 +193,47 @@ modded class PlayerBase
 				GetTerjeSkills().SetPerkLevel(perkDecParams.param1, perkDecParams.param2, newlevel);
 			}
 		}
+	}
+	
+	// The server accepted the perk requests from any client for any player,
+	// so a modified client could reset another player's skill (they lose XP), spend their points,
+	// or take its own stages back for free. Now: the player for apply/reset, admins for everything.
+	bool TerjeSkillsCanEditPerks(PlayerIdentity sender, string requestId, bool adminOnly)
+	{
+		if (TerjeSkillsPerkAdmins.IsPerkAdmin(sender))
+		{
+			return true;
+		}
+		
+		PlayerIdentity identity = GetIdentity();
+		bool ownRequest = false;
+		if (sender && identity)
+		{
+			if (sender.GetId() == identity.GetId())
+			{
+				ownRequest = true;
+			}
+		}
+		
+		if (ownRequest && !adminOnly)
+		{
+			return true;
+		}
+		
+		string senderName = "<none>";
+		if (sender)
+		{
+			senderName = sender.GetName() + " (" + sender.GetId() + ")";
+		}
+		
+		string targetName = "<no identity>";
+		if (identity)
+		{
+			targetName = identity.GetName() + " (" + identity.GetId() + ")";
+		}
+		
+		TerjeLog_Warning("Refused perk request " + requestId + " from " + senderName + " for " + targetName);
+		return false;
 	}
 	
 	override void OnTerjePlayerKilledEvent()
