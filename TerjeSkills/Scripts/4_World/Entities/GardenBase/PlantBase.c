@@ -104,7 +104,14 @@ modded class PlantBase
 		}
 		
 		quantityMult = Math.Clamp(quantityMult, 0, 1.0);
-		item.SetQuantity(Math.Round(item.GetQuantityMax() * quantityMult));
+		float rawQuantity = item.GetQuantityMax() * quantityMult;
+		float quantity = Math.Round(rawQuantity);
+		if (rawQuantity > 0 && quantity < 1)
+		{
+			quantity = 1;
+		}
+		
+		item.SetQuantity(quantity);
 	}
 	
 	protected void TerjeApplyFreshHarvestPerk(PlayerBase player, ItemBase item)

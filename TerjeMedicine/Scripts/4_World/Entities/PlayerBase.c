@@ -221,7 +221,6 @@ modded class PlayerBase
 		if (stats.GetSepsisLevel() > 1)      return true;
 		if (stats.GetZVirusLevel() > 1)      return true;
 		if (stats.GetInfluenzaLevel() > 2)   return true;
-		if (stats.GetHeatStrokeLevel() > 2)  return true;
 		if (stats.GetOverdoseLevel() > 2)    return true;
 		if (stats.GetMindLevel() > 3)        return true;
 		
@@ -521,6 +520,22 @@ modded class PlayerBase
 		{
 			if (g_Game.IsDedicatedServer())
 			{
+				// Only the player's own client, in the state in which it asks for this (MissionGameplay.c)
+				if (!sender || !GetIdentity() || sender.GetId() != GetIdentity().GetId())
+				{
+					return;
+				}
+				
+				if (!GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_MIND_USE_RANDOM_GESTURES))
+				{
+					return;
+				}
+				
+				if (!GetTerjeStats() || GetTerjeStats().GetMindLevel() < 4)
+				{
+					return;
+				}
+				
 				Weapon_Base weapon;
 				if (Weapon_Base.CastTo(weapon, GetItemInHands()))
 				{
@@ -534,6 +549,12 @@ modded class PlayerBase
 		}
 		else if (id == "tm.body.drag")
 		{
+			// Server -> client only, the server moves the body itself
+			if (g_Game.IsDedicatedServer())
+			{
+				return;
+			}
+			
 			Param2<vector, vector> dragPayload;
 			if (!ctx.Read(dragPayload))
 				return;
