@@ -74,7 +74,6 @@ modded class MissionGameplay
 			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_ZVIRUS, stats.GetZVirusLevel());
 			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_SEPSIS, stats.GetSepsisLevel());
 			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_INFLUENZA, stats.GetInfluenzaLevel());
-			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_HEATSTROKE, stats.GetHeatStrokeLevel());
 			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_POISON, stats.GetPoisonLevel());
 			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_BIOHAZARD, stats.GetBiohazardLevel());
 			m_Hud.DisplayBadge(m_Hud.TERJE_BADGE_RABIES, stats.GetRabiesLevel());
