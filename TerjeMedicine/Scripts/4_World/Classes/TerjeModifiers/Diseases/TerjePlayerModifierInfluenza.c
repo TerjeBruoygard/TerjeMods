@@ -34,6 +34,9 @@ class TerjePlayerModifierInfluenza : TerjePlayerModifierBase
 			stats.SetInfluenzaVacineValue(vacineTime - deltaTime);
 		}
 		
+		// Taken every tick, so nothing stale is left for later (influenza off, god mode).
+		float contagionChance = player.TakeTerjeInfluenzaExposure();
+
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_INFLUENZA_ENABLED) == false)
 		{
 			stats.SetInfluenzaValue(0);
@@ -113,6 +116,18 @@ class TerjePlayerModifierInfluenza : TerjePlayerModifierBase
 			player.RemoveAgent(eAgents.INFLUENZA);
 		}
 		
+		// Caught from another player (PlayerBase: a cough or sneeze nearby, eating or drinking after them).
+		// A catch starts the illness at once instead of adding agents the immunity would clear again.
+		if (contagionChance > 0 && vacineTime < 1)
+		{
+			float contagionInfectValue = 0;
+			GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_INFECT_VALUE, contagionInfectValue);
+			if (influenzaValue < contagionInfectValue && TerjeEvent(contagionChance * immunityMod * perkColdresMod))
+			{
+				influenzaValue = contagionInfectValue;
+			}
+		}
+ 		
 		if (influenzaValue > 0)
 		{
 			float influenzaDecPerSec = 1;

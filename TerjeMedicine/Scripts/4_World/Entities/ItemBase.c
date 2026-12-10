@@ -256,4 +256,70 @@ modded class ItemBase
 		
 		return super.TerjeOverrideDescriptionByConsumableEffects();
 	}
+	
+	// Influenza an infected player left on food or drink (PlayerBase.OnTerjeInfluenzaConsume) fades after
+	// Medicine.InfluenzaItemMarkMinutes. Item agents are bits with no age, so the item keeps the time it was
+	// last marked. Every reader goes through GetAgents (eating, drinking, pouring, test kits). The time is not
+	// saved: a mark loaded from storage has none and is dropped on its first read, so a restart clears it.
+	// A flag rather than a "-1 = no time" value: a time early after a server start can be anything.
+	protected bool m_terjeInfluenzaMarkStamped = false;
+	protected float m_terjeInfluenzaMarkTime = 0;
+
+	override int GetAgents()
+	{
+		int agents = super.GetAgents();
+		if ((agents & eAgents.INFLUENZA) && g_Game && g_Game.IsDedicatedServer() && IsTerjeInfluenzaMarkFaded())
+		{
+			RemoveAgent(eAgents.INFLUENZA);
+			agents = super.GetAgents();
+		}
+
+		return agents;
+	}
+
+	override void InsertAgent(int agent, float count = 1)
+	{
+		super.InsertAgent(agent, count);
+
+		if ((agent & eAgents.INFLUENZA) && count >= 1)
+		{
+			StampTerjeInfluenzaMark();
+		}
+	}
+
+	// Pouring carries the agents along; the influenza starts its time again in the new container.
+	override void TransferAgents(int agents)
+	{
+		super.TransferAgents(agents);
+
+		if (agents & eAgents.INFLUENZA)
+		{
+			StampTerjeInfluenzaMark();
+		}
+	}
+
+	protected void StampTerjeInfluenzaMark()
+	{
+		if (g_Game)
+		{
+			m_terjeInfluenzaMarkTime = g_Game.GetTime() * 0.001;
+			m_terjeInfluenzaMarkStamped = true;
+		}
+	}
+
+	protected bool IsTerjeInfluenzaMarkFaded()
+	{
+		float minutes = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_ITEM_MARK_MINUTES);
+		if (minutes <= 0)
+		{
+			return false;
+		}
+
+		if (!m_terjeInfluenzaMarkStamped)
+		{
+			return true;
+		}
+
+		return (g_Game.GetTime() * 0.001) - m_terjeInfluenzaMarkTime > minutes * 60.0;
+	}
 }
