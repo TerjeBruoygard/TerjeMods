@@ -221,6 +221,7 @@ modded class PlayerBase
 		if (stats.GetSepsisLevel() > 1)      return true;
 		if (stats.GetZVirusLevel() > 1)      return true;
 		if (stats.GetInfluenzaLevel() > 2)   return true;
+		if (stats.GetHeatStrokeLevel() > 2)  return true;
 		if (stats.GetOverdoseLevel() > 2)    return true;
 		if (stats.GetMindLevel() > 3)        return true;
 		
