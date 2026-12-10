@@ -142,9 +142,6 @@ modded class TerjePlayerStats
 		m_TerjeMed_InfluenzaLevel = RegisterRecordInt("tm.inf_l", 0, false); // Influenza level
 		m_TerjeMed_InfluenzaValue = RegisterRecordFloat("tm.inf_v", 0, true); // Influenza value
 		
-		m_TerjeMed_HeatStrokeLevel = RegisterRecordInt("tm.hs_l", 0, false); // HeatStroke level
-		m_TerjeMed_HeatStrokeValue = RegisterRecordFloat("tm.hs_v", 0, true); // HeatStroke value
-		
 		m_TerjeMed_OverdoseLevel = RegisterRecordInt("tm.ovd_l", 0, false); // Overdose level
 		m_TerjeMed_OverdoseValue = RegisterRecordFloat("tm.ovd_v", 0, true); // Overdose value
 		
