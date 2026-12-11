@@ -44,7 +44,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 	private ref SymptomBase m_FaintSymptom;
 	
 	private float m_heatStrokeIncPerSec = 0.1;
-	private float m_heatStrokeDecPerSec = 0.1;
+	private float m_heatStrokeDecPerSec = -0.1;
 	
 	override void OnServerFixedTick(PlayerBase player, float deltaTime)
 	{
@@ -71,7 +71,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 	{
 		sicknessValue = sicknessValueIn;
 		
-		float tempModifier = m_heatStrokeDecPerSec * -1;
+		float tempModifier = m_heatStrokeDecPerSec;
 		if (thermalBias > HEATSTROKE_STAGE4_THRESHOLD && sicknessValue <= 4.5)
 		{
 			tempModifier = m_heatStrokeIncPerSec;
