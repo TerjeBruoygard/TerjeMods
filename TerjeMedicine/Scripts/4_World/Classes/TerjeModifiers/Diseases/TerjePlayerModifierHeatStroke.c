@@ -95,6 +95,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		}
 		
 		sicknessValue += (tempModifier * deltaTime);
+		sicknessValue = Math.Clamp(sicknessValue, 0, 5);
 	}
 	
 	void IZ_HeatStrokeStart(int heatStrokeStage, PlayerBase player)
@@ -111,14 +112,12 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 			player.GetSymptomManager().QueueUpSecondarySymptom(SymptomIDs.SYMPTOM_FEVERBLUR);
 			player.GetStaminaHandler().ActivateRecoveryModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
 			player.GetStaminaHandler().ActivateDepletionModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
-			player.IncreaseDiseaseCount();
 		}
 		else if (m_LastHeatStrokeStage >= 2 && heatStrokeStage < 2)
 		{
 			player.GetSymptomManager().RemoveSecondarySymptom(SymptomIDs.SYMPTOM_FEVERBLUR);
 			player.GetStaminaHandler().DeactivateRecoveryModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
 			player.GetStaminaHandler().DeactivateDepletionModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
-			player.DecreaseDiseaseCount();
 		}
 		
 		// Stage 3 has its own temporary exhaustion state.
