@@ -44,7 +44,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 	private ref SymptomBase m_FaintSymptom;
 	
 	private float m_heatStrokeIncPerSec = 0.1;
-	private float m_heatStrokeDecPerSec = 0.5;
+	private float m_heatStrokeDecPerSec = 0.1;
 	
 	override void OnServerFixedTick(PlayerBase player, float deltaTime)
 	{
