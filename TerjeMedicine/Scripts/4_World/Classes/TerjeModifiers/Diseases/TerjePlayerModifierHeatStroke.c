@@ -29,8 +29,6 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 	private static const float HEALTH_DAMAGE_MIN = 0.01;
 	private static const float HEALTH_DAMAGE_MAX = 0.15;
 	
-	private int m_LastHeatStrokeStage = -1;
-	
 	private float m_VomitExhaustionTimer;
 	private bool m_VomitExhaustionActive;
 	
@@ -42,6 +40,8 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 	private float m_UnconsciousnessInactiveTimer;
 	private float m_NextUnconsciousnessEvent;
 	private ref SymptomBase m_FaintSymptom;
+	
+	private int m_lastSicknessLevel = -1;
 	
 	private float m_heatStrokeIncPerSec = 0.1;
 	private float m_heatStrokeDecPerSec = -0.1;
@@ -85,7 +85,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 			tempModifier = m_heatStrokeIncPerSec;
 		}
 		// Preserve the original stage-2 deactivation buffer (0.02).
-		else if (m_LastHeatStrokeStage >= 2 && thermalBias >= (HEATSTROKE_STAGE2_THRESHOLD - HEATSTROKE_STAGE2_DEACTIVATION_BUFFER) && sicknessValue <= 2.5)
+		else if (m_lastSicknessLevel >= 2 && thermalBias >= (HEATSTROKE_STAGE2_THRESHOLD - HEATSTROKE_STAGE2_DEACTIVATION_BUFFER) && sicknessValue <= 2.5)
 		{
 			tempModifier = m_heatStrokeIncPerSec;
 		}
@@ -98,22 +98,19 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		sicknessValue = Math.Clamp(sicknessValue, 0, 5);
 	}
 	
-	void IZ_HeatStrokeStart(int heatStrokeStage, PlayerBase player)
+	void IZ_HeatStrokeStart(int sicknessLevel, PlayerBase player)
 	{
-		if (m_LastHeatStrokeStage < 0)
-			m_LastHeatStrokeStage = 0;
-		
-		if (heatStrokeStage == m_LastHeatStrokeStage)
-			return;
+		if (m_lastSicknessLevel < 0) m_lastSicknessLevel = 0;
+		if (sicknessLevel == m_lastSicknessLevel) return;
 		
 		// Stage 2 activation/deactivation effects.
-		if (m_LastHeatStrokeStage < 2 && heatStrokeStage >= 2)
+		if (m_lastSicknessLevel < 2 && sicknessLevel >= 2)
 		{
 			player.GetSymptomManager().QueueUpSecondarySymptom(SymptomIDs.SYMPTOM_FEVERBLUR);
 			player.GetStaminaHandler().ActivateRecoveryModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
 			player.GetStaminaHandler().ActivateDepletionModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
 		}
-		else if (m_LastHeatStrokeStage >= 2 && heatStrokeStage < 2)
+		else if (m_lastSicknessLevel >= 2 && sicknessLevel < 2)
 		{
 			player.GetSymptomManager().RemoveSecondarySymptom(SymptomIDs.SYMPTOM_FEVERBLUR);
 			player.GetStaminaHandler().DeactivateRecoveryModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
@@ -121,22 +118,22 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		}
 		
 		// Stage 3 has its own temporary exhaustion state.
-		if (m_LastHeatStrokeStage >= 3 && heatStrokeStage < 3)
+		if (m_lastSicknessLevel >= 3 && sicknessLevel < 3)
 		{
 			IZ_StopVomitExhaustion(player);
 		}
 		
 		// Stage 4 fainting effect setup and cleanup.
-		if (m_LastHeatStrokeStage < 4 && heatStrokeStage >= 4)
+		if (m_lastSicknessLevel < 4 && sicknessLevel >= 4)
 		{
 			IZ_StartCriticalHeatStroke(player);
 		}
-		else if (m_LastHeatStrokeStage >= 4 && heatStrokeStage < 4)
+		else if (m_lastSicknessLevel >= 4 && sicknessLevel < 4)
 		{
 			IZ_StopCriticalHeatStroke(player);
 		}
 		
-		m_LastHeatStrokeStage = heatStrokeStage;
+		m_lastSicknessLevel = sicknessLevel;
 	}
 	
 	void IZ_HeatStrokeSymptoms(int heatStrokeStage, float thermalBias, PlayerBase player, float deltaTime)
