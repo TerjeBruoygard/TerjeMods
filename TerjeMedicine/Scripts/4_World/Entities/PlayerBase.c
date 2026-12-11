@@ -12,6 +12,8 @@ enum TerjeMedicineWoundsMask
 modded class PlayerBase
 {
 	private int m_terjeMedWoundsMask = 0;
+	protected float m_terjeInfluenzaExposure = 0;
+	protected float m_terjeInfluenzaExposureCooldown = 0;
 	
 	override void Init()
 	{
@@ -358,13 +360,27 @@ modded class PlayerBase
 	
 	override bool Consume(PlayerConsumeData data)
 	{
+		// Read before the bite: vanilla moves the item's agents into the stomach inside super.Consume.
+		bool influenzaOnItem = false;
+		if (g_Game && g_Game.IsDedicatedServer() && data && data.m_Source)
+		{
+			influenzaOnItem = (data.m_Source.GetAgents() & eAgents.INFLUENZA) != 0;
+		}
+
 		if (super.Consume(data))
 		{	
-			if (g_Game && g_Game.IsDedicatedServer() && HasBloodyHands() && !GetItemOnSlot("Gloves"))
+			if (g_Game && g_Game.IsDedicatedServer())
 			{
-				if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_CHANCE)))
+				if (HasBloodyHands() && !GetItemOnSlot("Gloves"))
 				{
-					InsertAgent(eAgents.FOOD_POISON, data.m_Amount * GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_AMOUNT));
+					if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_CHANCE)))
+					{
+						InsertAgent(eAgents.FOOD_POISON, data.m_Amount * GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_AMOUNT));
+					}
+				}
+				if (data && data.m_Source)
+				{
+					OnTerjeInfluenzaConsume(data.m_Source, influenzaOnItem);
 				}
 			}
 			
@@ -374,6 +390,131 @@ modded class PlayerBase
 		return false;
 	}
 	
+	// Influenza contagion. The agent pool cannot carry it: TerjePlayerModifierInfluenza converts and removes
+	// the vanilla agents every tick, so vanilla's spreading (cough, sneeze, eating after someone) finds nothing.
+	// Here the illness itself decides: a player with influenza level 1 or more is contagious.
+	bool IsTerjeInfluenzaContagious()
+	{
+		return GetTerjeStats() && GetTerjeStats().GetInfluenzaValue() >= 1.0;
+	}
+
+	// A chance to catch influenza from someone else. TerjePlayerModifierInfluenza rolls it on its next tick,
+	// with the same immunity, cold resistance perk and vaccine rules as catching it from the cold.
+	void AddTerjeInfluenzaExposure(float chance)
+	{
+		if (chance <= 0 || !g_Game)
+		{
+			return;
+		}
+
+		float now = g_Game.GetTime() * 0.001;
+		if (now < m_terjeInfluenzaExposureCooldown)
+		{
+			return;
+		}
+
+		m_terjeInfluenzaExposureCooldown = now + GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_COOLDOWN);
+		m_terjeInfluenzaExposure = Math.Max(m_terjeInfluenzaExposure, chance);
+	}
+
+	float TakeTerjeInfluenzaExposure()
+	{
+		float result = m_terjeInfluenzaExposure;
+		m_terjeInfluenzaExposure = 0;
+		return result;
+	}
+
+	// Eating or drinking after an infected player is a chance to catch it; an infected player leaves it on what
+	// they eat or drink from (it fades, see ItemBase).
+	protected void OnTerjeInfluenzaConsume(ItemBase item, bool influenzaOnItem)
+	{
+		if (!GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_ENABLED))
+		{
+			return;
+		}
+
+		if (influenzaOnItem)
+		{
+			AddTerjeInfluenzaExposure(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_FOOD_CHANCE));
+		}
+
+		if (IsTerjeInfluenzaContagious() && item.GetQuantity() > 0)
+		{
+			item.InsertAgent(eAgents.INFLUENZA, 1);
+		}
+	}
+
+	// Vanilla calls this on the server when a cough, sneeze or laugh plays. Vanilla's own part passes the
+	// agents of the pool (empty here); this rolls for every player in range of an infected one.
+	override void SpreadAgentsEx(float distance = 3, float chance = 0.25)
+	{
+		super.SpreadAgentsEx(distance, chance);
+
+		if (!CanTerjeSpreadInfluenzaByAir())
+		{
+			return;
+		}
+
+		array<Man> players = new array<Man>;
+		g_Game.GetPlayers(players);
+		foreach (Man man : players)
+		{
+			SpreadTerjeInfluenzaByAir(PlayerBase.Cast(man), distance);
+		}
+	}
+
+	bool CanTerjeSpreadInfluenzaByAir()
+	{
+		if (!g_Game || !g_Game.IsDedicatedServer() || !IsAlive() || !IsTerjeInfluenzaContagious())
+		{
+			return false;
+		}
+
+		if (!GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_ENABLED))
+		{
+			return false;
+		}
+
+		return GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_AIR_CHANCE) > 0;
+	}
+
+	// One player in range of this player's cough or sneeze.
+	void SpreadTerjeInfluenzaByAir(PlayerBase target, float distance)
+	{
+		if (!target || target == this || !target.IsAlive())
+		{
+			return;
+		}
+
+		if (vector.DistanceSq(GetWorldPosition(), target.GetWorldPosition()) >= distance * distance)
+		{
+			return;
+		}
+
+		// Vanilla's AGT_AIRBOURNE_BIOLOGICAL formula: masks on both sides.
+		float protection = 1.0 - ((1.0 - GetTerjeAirborneProtection(target)) * (1.0 - GetTerjeAirborneProtection(this)));
+		float airChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_AIR_CHANCE);
+		target.AddTerjeInfluenzaExposure(airChance * Math.Clamp(1.0 - protection, 0, 1));
+	}
+
+	// Biological protection of the mask and headgear, read the way vanilla does for airborne agents.
+	static float GetTerjeAirborneProtection(Man man)
+	{
+		if (!man)
+		{
+			return 0;
+		}
+
+#ifdef DAYZ_1_29
+		float protection = PluginTransmissionAgents.GetProtectionLevelEx(DEF_BIOLOGICAL, InventorySlots.MASK, man);
+#else
+		float mask = PluginTransmissionAgents.GetProtectionLevelCachedEquipment(DEF_BIOLOGICAL, ECachedEquipmentItemCategory.MASK, man);
+		float headgear = PluginTransmissionAgents.GetProtectionLevelCachedEquipment(DEF_BIOLOGICAL, ECachedEquipmentItemCategory.EYEWEAR | ECachedEquipmentItemCategory.MASK, man);
+		float protection = Math.Max(mask, headgear);
+#endif
+		return Math.Clamp(protection, 0, 1);
+	}
+ 	
 	override void OnTerjeRPC(PlayerIdentity sender, string id, ParamsReadContext ctx)
 	{
 		super.OnTerjeRPC(sender, id, ctx);

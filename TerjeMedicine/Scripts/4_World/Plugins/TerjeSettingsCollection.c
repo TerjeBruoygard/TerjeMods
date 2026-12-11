@@ -178,6 +178,12 @@ modded class TerjeSettingsCollection
 	static int MEDICINE_INFLUENZA_TEMPERATURE_WARN_MODIFIER;
 	static int MEDICINE_INFLUENZA_TEMPERATURE_CRIT_MODIFIER;
 	static int MEDICINE_INFLUENZA_TEMPERATURE_EMPTY_MODIFIER;
+	static int MEDICINE_INFLUENZA_CONTAGION_ENABLED;
+	static int MEDICINE_INFLUENZA_CONTAGION_AIR_CHANCE;
+	static int MEDICINE_INFLUENZA_CONTAGION_FOOD_CHANCE;
+	static int MEDICINE_INFLUENZA_CONTAGION_COOLDOWN;
+	static int MEDICINE_INFLUENZA_CONTAGION_INFECT_VALUE;
+	static int MEDICINE_INFLUENZA_ITEM_MARK_MINUTES;
 	static int MEDICINE_HEATSTROKE_ENABLED;
 	static int MEDICINE_OVERDOSE_ENABLED;
 	static int MEDICINE_OVERDOSE_VISUAL_EFFECTS;
@@ -539,6 +545,12 @@ modded class TerjeSettingsCollection
 		MEDICINE_INFLUENZA_TEMPERATURE_WARN_MODIFIER = RegisterSettingFloat("Medicine.InfluenzaTemperatureWarnModifier", "Medicine", "Modifier for the evolve of the disease when the player’s temperature drops below the warning mark (light-blue thermometer).", 0.1, true);
 		MEDICINE_INFLUENZA_TEMPERATURE_CRIT_MODIFIER = RegisterSettingFloat("Medicine.InfluenzaTemperatureCritModifier", "Medicine", "Modifier for the evolve of the disease when the player’s temperature drops below the critical mark (blue thermometer).", 0.5, true);
 		MEDICINE_INFLUENZA_TEMPERATURE_EMPTY_MODIFIER = RegisterSettingFloat("Medicine.InfluenzaTemperatureEmptyModifier", "Medicine", "Modifier for the evolve of the disease when the player’s temperature drops below the empty mark (empty thermometer).", 1.0, true);
+		MEDICINE_INFLUENZA_CONTAGION_ENABLED = RegisterSettingBool("Medicine.InfluenzaContagionEnabled", "Medicine", "Players with influenza (level 1 and above) pass it on: by sneezing or coughing near other players, and on the food and drink they eat or drink from.", true, true);
+		MEDICINE_INFLUENZA_CONTAGION_AIR_CHANCE = RegisterSettingFloat("Medicine.InfluenzaContagionAirChance", "Medicine", "Chance that a player within 3 meters catches influenza when an infected player sneezes or coughs. Reduced by masks on both players (vanilla biological protection), immunity and the cold resistance perk. Value from 0 to 1.", 0.2, true);
+		MEDICINE_INFLUENZA_CONTAGION_FOOD_CHANCE = RegisterSettingFloat("Medicine.InfluenzaContagionFoodChance", "Medicine", "Chance to catch influenza from eating or drinking something an infected player ate or drank from. Reduced by immunity and the cold resistance perk. Cooking, boiling, disinfecting or emptying the item removes the influenza from it. Value from 0 to 1.", 0.5, true);
+		MEDICINE_INFLUENZA_CONTAGION_COOLDOWN = RegisterSettingFloat("Medicine.InfluenzaContagionCooldown", "Medicine", "After a chance to catch influenza from another player, the same player gets no new chance for this many seconds, so a meal of many bites or a coughing fit is one roll.", 300, true);
+		MEDICINE_INFLUENZA_CONTAGION_INFECT_VALUE = RegisterSettingFloat("Medicine.InfluenzaContagionInfectValue", "Medicine", "The influenza value a player gets when catching it from another player (if lower). Above 0.5 influenza grows by itself unless the player stays warm. The influenza vaccine prevents it.", 0.6, true);
+		MEDICINE_INFLUENZA_ITEM_MARK_MINUTES = RegisterSettingFloat("Medicine.InfluenzaItemMarkMinutes", "Medicine", "Minutes the influenza left by an infected player stays on food and drink. Every new bite or sip of an infected player starts the time again. A server restart clears it. 0 = never fades.", 60, true);
 		
 		RegisterRegion("Medicine", "HeatStroke settings");
 		MEDICINE_HEATSTROKE_ENABLED = RegisterSettingBool("Medicine.HeatStrokeEnabled", "Medicine", "The parameter determines whether heatstroke is enabled on the server or not.", true, true);
