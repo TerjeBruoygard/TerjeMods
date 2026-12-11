@@ -43,38 +43,58 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 	private float m_NextUnconsciousnessEvent;
 	private ref SymptomBase m_FaintSymptom;
 	
+	private float m_heatStrokeIncPerSec = 0.1;
+	private float m_heatStrokeDecPerSec = 0.5;
+	
 	override void OnServerFixedTick(PlayerBase player, float deltaTime)
 	{
 		if (!player || !player.IsAlive())
 			return;
 		
-		float thermalBias = Math.Clamp(player.GetThermalBiasHandler().Get(), 0.0, 1.0);
-		int heatStrokeStage = IZ_GetHeatStrokeStage(thermalBias);
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
 		
-		IZ_HeatStrokeStart(heatStrokeStage, player);
-		IZ_HeatStrokeSymptoms(heatStrokeStage, thermalBias, player, deltaTime);
+		float thermalBias = Math.Clamp(player.GetThermalBiasHandler().Get(), 0.0, 1.0);
+		float heatStrokeValue = stats.GetHeatStrokeValue();
+		
+		IZ_GetHeatStrokeStage(thermalBias, heatStrokeValue, heatStrokeValue, deltaTime);
+		
+		stats.SetHeatStrokeValue(heatStrokeValue);
+		int heatStrokeLevel = (int)heatStrokeValue;
+		
+		IZ_HeatStrokeStart(heatStrokeLevel, player);
+		IZ_HeatStrokeSymptoms(heatStrokeLevel, thermalBias, player, deltaTime);
 	}
 	
 	// Convert the original thermal-bias thresholds into four severity stages.
-	int IZ_GetHeatStrokeStage(float thermalBias)
+	void IZ_GetHeatStrokeStage(float thermalBias, float sicknessValueIn, out float sicknessValue, float deltaTime)
 	{
-		if (thermalBias > HEATSTROKE_STAGE4_THRESHOLD)
-			return 4;
+		sicknessValue = sicknessValueIn;
 		
-		if (thermalBias > HEATSTROKE_STAGE3_THRESHOLD)
-			return 3;
-		
-		if (thermalBias > HEATSTROKE_STAGE2_THRESHOLD)
-			return 2;
-		
+		float tempModifier = m_heatStrokeDecPerSec * -1;
+		if (thermalBias > HEATSTROKE_STAGE4_THRESHOLD && sicknessValue <= 4.5)
+		{
+			tempModifier = m_heatStrokeIncPerSec;
+		}
+		else if (thermalBias > HEATSTROKE_STAGE3_THRESHOLD && sicknessValue <= 3.5)
+		{
+			tempModifier = m_heatStrokeIncPerSec;
+		}
+		else if (thermalBias > HEATSTROKE_STAGE2_THRESHOLD && sicknessValue <= 2.5)
+		{
+			tempModifier = m_heatStrokeIncPerSec;
+		}
 		// Preserve the original stage-2 deactivation buffer (0.02).
-		if (m_LastHeatStrokeStage >= 2 && thermalBias >= (HEATSTROKE_STAGE2_THRESHOLD - HEATSTROKE_STAGE2_DEACTIVATION_BUFFER))
-			return 2;
+		else if (m_LastHeatStrokeStage >= 2 && thermalBias >= (HEATSTROKE_STAGE2_THRESHOLD - HEATSTROKE_STAGE2_DEACTIVATION_BUFFER) && sicknessValue <= 2.5)
+		{
+			tempModifier = m_heatStrokeIncPerSec;
+		}
+		else if (thermalBias > HEATSTROKE_STAGE1_THRESHOLD && sicknessValue <= 1.5)
+		{
+			tempModifier = m_heatStrokeIncPerSec;
+		}
 		
-		if (thermalBias > HEATSTROKE_STAGE1_THRESHOLD)
-			return 1;
-		
-		return 0;
+		sicknessValue += (tempModifier * deltaTime);
 	}
 	
 	void IZ_HeatStrokeStart(int heatStrokeStage, PlayerBase player)
@@ -103,13 +123,19 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		
 		// Stage 3 has its own temporary exhaustion state.
 		if (m_LastHeatStrokeStage >= 3 && heatStrokeStage < 3)
+		{
 			IZ_StopVomitExhaustion(player);
+		}
 		
 		// Stage 4 fainting effect setup and cleanup.
 		if (m_LastHeatStrokeStage < 4 && heatStrokeStage >= 4)
+		{
 			IZ_StartCriticalHeatStroke(player);
+		}
 		else if (m_LastHeatStrokeStage >= 4 && heatStrokeStage < 4)
+		{
 			IZ_StopCriticalHeatStroke(player);
+		}
 		
 		m_LastHeatStrokeStage = heatStrokeStage;
 	}
@@ -120,11 +146,11 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		PlayerStat<float> energyStat = player.GetStatEnergy();
 		
 		// Stage 1: initial dehydration.
-		if (heatStrokeStage >= 1)
+		if (heatStrokeStage == 1)
 			waterStat.Add(-WATER_DRAIN_FROM_FEVER_ST1 * deltaTime);
 		
 		// Stage 2: stronger dehydration and hot flashes.
-		if (heatStrokeStage >= 2)
+		if (heatStrokeStage == 2)
 		{
 			float hotSymptomChance = Math.Lerp(2.0, 10.0, thermalBias);
 			hotSymptomChance = (hotSymptomChance / 500.0) * deltaTime;
@@ -136,7 +162,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		}
 		
 		// Stage 3: severe dehydration and vomiting.
-		if (heatStrokeStage >= 3)
+		if (heatStrokeStage == 3)
 		{
 			waterStat.Add(-WATER_DRAIN_FROM_FEVER_ST3 * deltaTime);
 			IZ_ProcessVomiting(thermalBias, player, waterStat, energyStat, deltaTime);
@@ -144,7 +170,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		}
 		
 		// Stage 4: critical health damage, fainting and unconsciousness.
-		if (heatStrokeStage >= 4)
+		if (heatStrokeStage == 4)
 			IZ_ProcessCriticalHeatStroke(thermalBias, player, deltaTime);
 	}
 	
