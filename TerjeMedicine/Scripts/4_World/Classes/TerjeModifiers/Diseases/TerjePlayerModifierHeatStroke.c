@@ -43,9 +43,6 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 	
 	private int m_lastSicknessLevel = -1;
 	
-	private float m_heatStrokeIncPerSec = 0.1;
-	private float m_heatStrokeDecPerSec = -0.1;
-	
 	override void OnServerFixedTick(PlayerBase player, float deltaTime)
 	{
 		if (!player || !player.IsAlive())
@@ -54,51 +51,62 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		TerjePlayerStats stats = player.GetTerjeStats();
 		if (!stats) return;
 		
+		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_HEATSTROKE_ENABLED) == false)
+		{
+			stats.SetHeatStrokeValue(0);
+			return;
+		}
+		
 		float thermalBias = Math.Clamp(player.GetThermalBiasHandler().Get(), 0.0, 1.0);
 		float heatStrokeValue = stats.GetHeatStrokeValue();
 		
-		IZ_GetHeatStrokeStage(thermalBias, heatStrokeValue, heatStrokeValue, deltaTime);
+		TERJE_GetHeatStrokeStage(thermalBias, heatStrokeValue, heatStrokeValue, deltaTime);
 		
 		stats.SetHeatStrokeValue(heatStrokeValue);
 		int heatStrokeLevel = (int)heatStrokeValue;
 		
-		IZ_HeatStrokeStart(heatStrokeLevel, player);
-		IZ_HeatStrokeSymptoms(heatStrokeLevel, thermalBias, player, deltaTime);
+		TERJE_HeatStrokeStart(heatStrokeLevel, player);
+		TERJE_HeatStrokeSymptoms(heatStrokeLevel, thermalBias, player, deltaTime);
 	}
 	
 	// Convert the original thermal-bias thresholds into four severity stages.
-	void IZ_GetHeatStrokeStage(float thermalBias, float sicknessValueIn, out float sicknessValue, float deltaTime)
+	void TERJE_GetHeatStrokeStage(float thermalBias, float sicknessValueIn, out float sicknessValue, float deltaTime)
 	{
 		sicknessValue = sicknessValueIn;
 		
-		float tempModifier = m_heatStrokeDecPerSec;
+		float heatStrokeIncPerSec = 0;
+		float heatStrokeDecPerSec = 0;
+		GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_HEATSTROKE_INC_PER_SEC, heatStrokeIncPerSec)
+		GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_HEATSTROKE_DEC_PER_SEC, heatStrokeDecPerSec)
+		
+		float tempModifier = heatStrokeDecPerSec * -1;
 		if (thermalBias > HEATSTROKE_STAGE4_THRESHOLD && sicknessValue <= 4.5)
 		{
-			tempModifier = m_heatStrokeIncPerSec;
+			tempModifier = heatStrokeIncPerSec;
 		}
 		else if (thermalBias > HEATSTROKE_STAGE3_THRESHOLD && sicknessValue <= 3.5)
 		{
-			tempModifier = m_heatStrokeIncPerSec;
+			tempModifier = heatStrokeIncPerSec;
 		}
 		else if (thermalBias > HEATSTROKE_STAGE2_THRESHOLD && sicknessValue <= 2.5)
 		{
-			tempModifier = m_heatStrokeIncPerSec;
+			tempModifier = heatStrokeIncPerSec;
 		}
 		// Preserve the original stage-2 deactivation buffer (0.02).
 		else if (m_lastSicknessLevel >= 2 && thermalBias >= (HEATSTROKE_STAGE2_THRESHOLD - HEATSTROKE_STAGE2_DEACTIVATION_BUFFER) && sicknessValue <= 2.5)
 		{
-			tempModifier = m_heatStrokeIncPerSec;
+			tempModifier = heatStrokeIncPerSec;
 		}
 		else if (thermalBias > HEATSTROKE_STAGE1_THRESHOLD && sicknessValue <= 1.5)
 		{
-			tempModifier = m_heatStrokeIncPerSec;
+			tempModifier = heatStrokeIncPerSec;
 		}
 		
 		sicknessValue += (tempModifier * deltaTime);
 		sicknessValue = Math.Clamp(sicknessValue, 0, 5);
 	}
 	
-	void IZ_HeatStrokeStart(int sicknessLevel, PlayerBase player)
+	void TERJE_HeatStrokeStart(int sicknessLevel, PlayerBase player)
 	{
 		if (m_lastSicknessLevel < 0) m_lastSicknessLevel = 0;
 		if (sicknessLevel == m_lastSicknessLevel) return;
@@ -120,23 +128,23 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		// Stage 3 has its own temporary exhaustion state.
 		if (m_lastSicknessLevel >= 3 && sicknessLevel < 3)
 		{
-			IZ_StopVomitExhaustion(player);
+			TERJE_StopVomitExhaustion(player);
 		}
 		
 		// Stage 4 fainting effect setup and cleanup.
 		if (m_lastSicknessLevel < 4 && sicknessLevel >= 4)
 		{
-			IZ_StartCriticalHeatStroke(player);
+			TERJE_StartCriticalHeatStroke(player);
 		}
 		else if (m_lastSicknessLevel >= 4 && sicknessLevel < 4)
 		{
-			IZ_StopCriticalHeatStroke(player);
+			TERJE_StopCriticalHeatStroke(player);
 		}
 		
 		m_lastSicknessLevel = sicknessLevel;
 	}
 	
-	void IZ_HeatStrokeSymptoms(int heatStrokeStage, float thermalBias, PlayerBase player, float deltaTime)
+	void TERJE_HeatStrokeSymptoms(int heatStrokeStage, float thermalBias, PlayerBase player, float deltaTime)
 	{
 		PlayerStat<float> waterStat = player.GetStatWater();
 		PlayerStat<float> energyStat = player.GetStatEnergy();
@@ -161,16 +169,16 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		if (heatStrokeStage == 3)
 		{
 			waterStat.Add(-WATER_DRAIN_FROM_FEVER_ST3 * deltaTime);
-			IZ_ProcessVomiting(thermalBias, player, waterStat, energyStat, deltaTime);
-			IZ_ProcessVomitExhaustion(thermalBias, player, deltaTime);
+			TERJE_ProcessVomiting(thermalBias, player, waterStat, energyStat, deltaTime);
+			TERJE_ProcessVomitExhaustion(thermalBias, player, deltaTime);
 		}
 		
 		// Stage 4: critical health damage, fainting and unconsciousness.
 		if (heatStrokeStage == 4)
-			IZ_ProcessCriticalHeatStroke(thermalBias, player, deltaTime);
+			TERJE_ProcessCriticalHeatStroke(thermalBias, player, deltaTime);
 	}
 	
-	void IZ_ProcessVomiting(float thermalBias, PlayerBase player, PlayerStat<float> waterStat, PlayerStat<float> energyStat, float deltaTime)
+	void TERJE_ProcessVomiting(float thermalBias, PlayerBase player, PlayerStat<float> waterStat, PlayerStat<float> energyStat, float deltaTime)
 	{
 		float thermalBiasRemapped = Math.Remap(HEATSTROKE_STAGE3_THRESHOLD, 1.0, 0.0, 1.0, thermalBias);
 		float vomitChance = Math.Lerp(VOMIT_OCCURRENCES_MIN, VOMIT_OCCURRENCES_MAX, thermalBiasRemapped);
@@ -199,7 +207,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		m_VomitExhaustionTimer = 0.0;
 	}
 	
-	void IZ_ProcessVomitExhaustion(float thermalBias, PlayerBase player, float deltaTime)
+	void TERJE_ProcessVomitExhaustion(float thermalBias, PlayerBase player, float deltaTime)
 	{
 		if (!m_VomitExhaustionActive)
 			return;
@@ -208,10 +216,10 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		
 		float thermalBiasRemapped = Math.Remap(HEATSTROKE_STAGE3_THRESHOLD, 1.0, 0.0, 1.0, thermalBias);
 		if (m_VomitExhaustionTimer >= 30.0 * thermalBiasRemapped)
-			IZ_StopVomitExhaustion(player);
+			TERJE_StopVomitExhaustion(player);
 	}
 	
-	void IZ_StopVomitExhaustion(PlayerBase player)
+	void TERJE_StopVomitExhaustion(PlayerBase player)
 	{
 		if (!m_VomitExhaustionActive)
 			return;
@@ -222,7 +230,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		m_VomitExhaustionTimer = 0.0;
 	}
 	
-	void IZ_StartCriticalHeatStroke(PlayerBase player)
+	void TERJE_StartCriticalHeatStroke(PlayerBase player)
 	{
 		m_CanFaintEffectFadeIn = true;
 		m_CanFaintEffectFadeOut = false;
@@ -249,7 +257,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		}
 	}
 	
-	void IZ_StopCriticalHeatStroke(PlayerBase player)
+	void TERJE_StopCriticalHeatStroke(PlayerBase player)
 	{
 		player.GetSymptomManager().RemoveSecondarySymptom(SymptomIDs.SYMPTOM_FAINT);
 		m_FaintSymptom = null;
@@ -258,7 +266,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		m_CanFaintEffectFadeOut = false;
 	}
 	
-	void IZ_ProcessCriticalHeatStroke(float thermalBias, PlayerBase player, float deltaTime)
+	void TERJE_ProcessCriticalHeatStroke(float thermalBias, PlayerBase player, float deltaTime)
 	{
 		Param2<int, ref SymptomSyncData> faintParams = new Param2<int, ref SymptomSyncData>(0, null);
 		SymptomSyncData faintData = new SymptomSyncData();
@@ -276,7 +284,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 			
 			if (m_FaintSymptom && m_FaintEffectTimer > interval && m_CanFaintEffectFadeIn)
 			{
-				IZ_SetFaintEffect(vignette, fadeOut, interval, 1);
+				TERJE_SetFaintEffect(vignette, fadeOut, interval, 1);
 				m_FaintEffectTimer = 0.0;
 				m_FaintEffectActive = true;
 				m_CanFaintEffectFadeIn = false;
@@ -284,7 +292,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 			}
 			else if (m_FaintSymptom && m_FaintEffectTimer > interval && m_CanFaintEffectFadeOut)
 			{
-				IZ_SetFaintEffect(vignette, fadeOut, interval, 1);
+				TERJE_SetFaintEffect(vignette, fadeOut, interval, 1);
 				m_FaintEffectTimer = 0.0;
 				m_CanFaintEffectFadeIn = true;
 				m_CanFaintEffectFadeOut = false;
@@ -297,7 +305,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 			float vignetteInactive = Math.Remap(HEATSTROKE_STAGE4_THRESHOLD, 1.0, 1.0, 2.0, thermalBias);
 			float fadeOutInactive = Math.Remap(HEATSTROKE_STAGE4_THRESHOLD, 1.0, 3.0, 5.0, thermalBias);
 			float intervalInactive = Math.Remap(1.0, HEATSTROKE_STAGE4_THRESHOLD, 2.0, 10.0, thermalBias) + fadeOutInactive;
-			IZ_SetFaintEffect(vignetteInactive, fadeOutInactive, intervalInactive, 2);
+			TERJE_SetFaintEffect(vignetteInactive, fadeOutInactive, intervalInactive, 2);
 		}
 		
 		m_UnconsciousnessActiveTimer += deltaTime;
@@ -325,7 +333,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		}
 	}
 	
-	void IZ_SetFaintEffect(float vignette, float fadeOut, float interval, int effectState)
+	void TERJE_SetFaintEffect(float vignette, float fadeOut, float interval, int effectState)
 	{
 		if (!m_FaintSymptom)
 			return;
