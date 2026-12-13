@@ -185,6 +185,8 @@ modded class TerjeSettingsCollection
 	static int MEDICINE_INFLUENZA_CONTAGION_INFECT_VALUE;
 	static int MEDICINE_INFLUENZA_ITEM_MARK_MINUTES;
 	static int MEDICINE_HEATSTROKE_ENABLED;
+	static int MEDICINE_HEATSTROKE_INC_PER_SEC;
+	static int MEDICINE_HEATSTROKE_DEC_PER_SEC;
 	static int MEDICINE_OVERDOSE_ENABLED;
 	static int MEDICINE_OVERDOSE_VISUAL_EFFECTS;
 	static int MEDICINE_OVERDOSE_DEC_PER_SEC;
@@ -554,6 +556,8 @@ modded class TerjeSettingsCollection
 		
 		RegisterRegion("Medicine", "HeatStroke settings");
 		MEDICINE_HEATSTROKE_ENABLED = RegisterSettingBool("Medicine.HeatStrokeEnabled", "Medicine", "The parameter determines whether heatstroke is enabled on the server or not.", true, true);
+		MEDICINE_HEATSTROKE_INC_PER_SEC = RegisterSettingFloat("Medicine.HeatStrokeIncPerSec", "Medicine", "The number of heatstroke agents the player gains every second.", 0.1, true);
+		MEDICINE_HEATSTROKE_DEC_PER_SEC = RegisterSettingFloat("Medicine.HeatStrokeDecPerSec", "Medicine", "The number of heatstroke agents the player loses every second.", 0.1, true);
 		
 		RegisterRegion("Medicine", "Overdose settings");
 		MEDICINE_OVERDOSE_ENABLED = RegisterSettingBool("Medicine.OverdoseEnabled", "Medicine", "The parameter determines whether overdose is enabled on the server or not.", true, true);
