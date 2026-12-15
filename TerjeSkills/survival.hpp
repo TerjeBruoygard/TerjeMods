@@ -148,6 +148,19 @@ class Survival: SkillsBase
 			requiredPerkPoints[]={1,1,1,1,1,2};
 			values[]={0.35,0.45,0.55,0.65,0.75,1.0};
 		};
+		class Gunplay
+		{
+			id="firearmzmb";
+			enabled=1;
+			displayName="#STR_TERJEPERK_SURV_GUNPLAY";
+			description="#STR_TERJEPERK_SURV_GUNPLAY_DES";
+			stagesCount=5;
+			disabledIcon="set:TerjePerkGunplay_icon image:tp_gunplay_black";
+			enabledIcon="set:TerjePerkGunplay_icon image:tp_gunplay";
+			requiredSkillLevels[]={1,5,10,15,25};
+			requiredPerkPoints[]={1,1,2,2,3};
+			values[]={0.2,0.35,0.7,1.1,1.5};
+		};
 		class Expert
 		{
 			id="expert";

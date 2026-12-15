@@ -44,6 +44,17 @@ class TerjeDamageHandler
 			if (sourcePlayer && sourcePlayer.GetTerjeSkills())
 			{
 				string ammoType = GetTerjeGameConfig().ConfigGetTextOut( "CfgAmmo " + ammo + " DamageApplied " + "type" );
+				if (ammoType == "Projectile" && target.IsZombie() && !ammo.Contains("Bolt"))
+				{
+					// Survival perk "Gunplay": more firearm damage to the infected (crossbow bolts excluded)
+					float gunplayPerkValue;
+					if (sourcePlayer.GetTerjeSkills().GetPerkValue("surv", "firearmzmb", gunplayPerkValue))
+					{
+						float gunplayDmg = damageResult.GetDamage(dmgZone, "Health");
+						TerjeCommitAdditionalPerkDamage(source, target, dmgZone, "Dummy_TerjeSurvivalGunplay", modelPos, gunplayDmg * gunplayPerkValue, 100);
+					}
+				}
+				
 				if (ammoType == "Melee")
 				{
 					float additionalDmg = damageResult.GetDamage(dmgZone, "Health");
