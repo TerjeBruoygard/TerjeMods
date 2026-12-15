@@ -42,7 +42,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 	private float m_NextUnconsciousnessEvent;
 	private ref SymptomBase m_FaintSymptom;
 	
-	private int m_lastSicknessLevel = -1;
+	private int m_lastHeatStrokeLevel = -1;
 	
 	override void OnServerFixedTick(PlayerBase player, float deltaTime)
 	{
@@ -71,9 +71,9 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 	}
 	
 	// Convert the original thermal-bias thresholds into four severity stages.
-	void GetHeatStrokeStage(float thermalBias, float sicknessValueIn, out float sicknessValue, float deltaTime)
+	void GetHeatStrokeStage(float thermalBias, float heatstrokeValueIn, out float heatstrokeValue, float deltaTime)
 	{
-		sicknessValue = sicknessValueIn;
+		heatstrokeValue = heatstrokeValueIn;
 		
 		float heatStrokeIncPerSec = 0;
 		float heatStrokeDecPerSec = 0;
@@ -81,45 +81,45 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_HEATSTROKE_DEC_PER_SEC, heatStrokeDecPerSec)
 		
 		float tempModifier = heatStrokeDecPerSec * -1;
-		if (thermalBias > HEATSTROKE_STAGE4_THRESHOLD && sicknessValue <= 4.5)
+		if (thermalBias > HEATSTROKE_STAGE4_THRESHOLD && heatstrokeValue <= 4.5)
 		{
 			tempModifier = heatStrokeIncPerSec;
 		}
-		else if (thermalBias > HEATSTROKE_STAGE3_THRESHOLD && sicknessValue <= 3.5)
+		else if (thermalBias > HEATSTROKE_STAGE3_THRESHOLD && heatstrokeValue <= 3.5)
 		{
 			tempModifier = heatStrokeIncPerSec;
 		}
-		else if (thermalBias > HEATSTROKE_STAGE2_THRESHOLD && sicknessValue <= 2.5)
+		else if (thermalBias > HEATSTROKE_STAGE2_THRESHOLD && heatstrokeValue <= 2.5)
 		{
 			tempModifier = heatStrokeIncPerSec;
 		}
 		// Preserve the original stage-2 deactivation buffer (0.02).
-		else if (m_lastSicknessLevel >= 2 && thermalBias >= (HEATSTROKE_STAGE2_THRESHOLD - HEATSTROKE_STAGE2_DEACTIVATION_BUFFER) && sicknessValue <= 2.5)
+		else if (m_lastheatstrokeLevel >= 2 && thermalBias >= (HEATSTROKE_STAGE2_THRESHOLD - HEATSTROKE_STAGE2_DEACTIVATION_BUFFER) && heatstrokeValue <= 2.5)
 		{
 			tempModifier = heatStrokeIncPerSec;
 		}
-		else if (thermalBias > HEATSTROKE_STAGE1_THRESHOLD && sicknessValue <= 1.5)
+		else if (thermalBias > HEATSTROKE_STAGE1_THRESHOLD && heatstrokeValue <= 1.5)
 		{
 			tempModifier = heatStrokeIncPerSec;
 		}
 		
-		sicknessValue += (tempModifier * deltaTime);
-		sicknessValue = Math.Clamp(sicknessValue, 0, 5);
+		heatstrokeValue += (tempModifier * deltaTime);
+		heatstrokeValue = Math.Clamp(heatstrokeValue, 0, 5);
 	}
 	
-	void HeatStrokeStart(int sicknessLevel, PlayerBase player)
+	void HeatStrokeStart(int heatstrokeLevel, PlayerBase player)
 	{
-		if (m_lastSicknessLevel < 0) m_lastSicknessLevel = 0;
-		if (sicknessLevel == m_lastSicknessLevel) return;
+		if (m_lastHeatStrokeLevel < 0) m_lastHeatStrokeLevel = 0;
+		if (heatstrokeLevel == m_lastHeatStrokeLevel) return;
 		
 		// Stage 2 activation/deactivation effects.
-		if (m_lastSicknessLevel < 2 && sicknessLevel >= 2)
+		if (m_lastHeatStrokeLevel < 2 && heatstrokeLevel >= 2)
 		{
 			player.GetSymptomManager().QueueUpSecondarySymptom(SymptomIDs.SYMPTOM_FEVERBLUR);
 			player.GetStaminaHandler().ActivateRecoveryModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
 			player.GetStaminaHandler().ActivateDepletionModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
 		}
-		else if (m_lastSicknessLevel >= 2 && sicknessLevel < 2)
+		else if (m_lastHeatStrokeLevel >= 2 && heatstrokeLevel < 2)
 		{
 			player.GetSymptomManager().RemoveSecondarySymptom(SymptomIDs.SYMPTOM_FEVERBLUR);
 			player.GetStaminaHandler().DeactivateRecoveryModifier(EStaminaMultiplierTypes.DISEASE_PNEUMONIA);
@@ -127,22 +127,22 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 		}
 		
 		// Stage 3 has its own temporary exhaustion state.
-		if (m_lastSicknessLevel >= 3 && sicknessLevel < 3)
+		if (m_lastHeatStrokeLevel >= 3 && heatstrokeLevel < 3)
 		{
 			StopVomitExhaustion(player);
 		}
 		
 		// Stage 4 fainting effect setup and cleanup.
-		if (m_lastSicknessLevel < 4 && sicknessLevel >= 4)
+		if (m_lastHeatStrokeLevel < 4 && heatstrokeLevel >= 4)
 		{
 			StartCriticalHeatStroke(player);
 		}
-		else if (m_lastSicknessLevel >= 4 && sicknessLevel < 4)
+		else if (m_lastHeatStrokeLevel >= 4 && heatstrokeLevel < 4)
 		{
 			StopCriticalHeatStroke(player);
 		}
 		
-		m_lastSicknessLevel = sicknessLevel;
+		m_lastHeatStrokeLevel = heatstrokeLevel;
 	}
 	
 	void HeatStrokeSymptoms(int heatStrokeStage, float thermalBias, PlayerBase player, float deltaTime)
