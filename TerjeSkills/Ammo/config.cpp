@@ -182,4 +182,25 @@ class CfgAmmo
 			};
 		};
 	};
+	
+	class Dummy_TerjeSurvivalGunplay: MeleeDamage
+	{
+		terjeIgnoreExpStrength=1;
+		class DamageApplied
+		{
+			type="Melee";
+			class Health
+			{
+				damage=1;
+			};
+			class Blood
+			{
+				damage=0;
+			};
+			class Shock
+			{
+				damage=0;
+			};
+		};
+	};
 };
