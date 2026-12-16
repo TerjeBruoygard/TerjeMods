@@ -94,7 +94,7 @@ class TerjePlayerModifierHeatStroke : TerjePlayerModifierBase
 			tempModifier = heatStrokeIncPerSec;
 		}
 		// Preserve the original stage-2 deactivation buffer (0.02).
-		else if (m_lastheatstrokeLevel >= 2 && thermalBias >= (HEATSTROKE_STAGE2_THRESHOLD - HEATSTROKE_STAGE2_DEACTIVATION_BUFFER) && heatstrokeValue <= 2.5)
+		else if (m_lastHeatStrokeLevel >= 2 && thermalBias >= (HEATSTROKE_STAGE2_THRESHOLD - HEATSTROKE_STAGE2_DEACTIVATION_BUFFER) && heatstrokeValue <= 2.5)
 		{
 			tempModifier = heatStrokeIncPerSec;
 		}
