@@ -187,6 +187,11 @@ modded class TerjeSettingsCollection
 	static int MEDICINE_HEATSTROKE_ENABLED;
 	static int MEDICINE_HEATSTROKE_INC_PER_SEC;
 	static int MEDICINE_HEATSTROKE_DEC_PER_SEC;
+	static int MEDICINE_IRRITATEDEYES_ENABLED;
+	static int MEDICINE_IRRITATEDEYES_DECREMENT;
+	static int MEDICINE_IRRITATEDEYES_TRANSFER_AGENTS_MODIFIER;
+	static int MEDICINE_SILICOSIS_ENABLED;
+	static int MEDICINE_SILICOSIS_TRANSFER_AGENTS_MODIFIER;
 	static int MEDICINE_OVERDOSE_ENABLED;
 	static int MEDICINE_OVERDOSE_VISUAL_EFFECTS;
 	static int MEDICINE_OVERDOSE_DEC_PER_SEC;
@@ -558,6 +563,15 @@ modded class TerjeSettingsCollection
 		MEDICINE_HEATSTROKE_ENABLED = RegisterSettingBool("Medicine.HeatStrokeEnabled", "Medicine", "The parameter determines whether heatstroke is enabled on the server or not.", true, true);
 		MEDICINE_HEATSTROKE_INC_PER_SEC = RegisterSettingFloat("Medicine.HeatStrokeIncPerSec", "Medicine", "The number of heatstroke agents the player gains every second.", 0.1, true);
 		MEDICINE_HEATSTROKE_DEC_PER_SEC = RegisterSettingFloat("Medicine.HeatStrokeDecPerSec", "Medicine", "The number of heatstroke agents the player loses every second.", 0.1, true);
+		
+		RegisterRegion("Medicine", "IrritatedEyes settings");
+		MEDICINE_IRRITATEDEYES_ENABLED = RegisterSettingBool("Medicine.IrritatedEyesEnabled", "Medicine", "The parameter determines whether irritatedeyes is enabled on the server or not.", true, true);
+		MEDICINE_IRRITATEDEYES_DECREMENT = RegisterSettingFloat("Medicine.IrritatedEyesDecrement", "Medicine", "The number of irritatedeyes agents the player removes by washing.", 0.5, true);
+		MEDICINE_IRRITATEDEYES_TRANSFER_AGENTS_MODIFIER = RegisterSettingFloat("Medicine.IrritatedEyesTransferAgentsModifier", "Medicine", "A modifier responsible for converting classic irritatedeyes agents into agents of the Terje medicine system.", 0.05, true);
+		
+		RegisterRegion("Medicine", "Silicosis settings");
+		MEDICINE_SILICOSIS_ENABLED = RegisterSettingBool("Medicine.SilicosisEnabled", "Medicine", "The parameter determines whether silicosis is enabled on the server or not.", true, true);
+		MEDICINE_SILICOSIS_TRANSFER_AGENTS_MODIFIER = RegisterSettingFloat("Medicine.SilicosisTransferAgentsModifier", "Medicine", "A modifier responsible for converting classic irritatedeyes agents into agents of the Terje medicine system.", 0.005, true);
 		
 		RegisterRegion("Medicine", "Overdose settings");
 		MEDICINE_OVERDOSE_ENABLED = RegisterSettingBool("Medicine.OverdoseEnabled", "Medicine", "The parameter determines whether overdose is enabled on the server or not.", true, true);
