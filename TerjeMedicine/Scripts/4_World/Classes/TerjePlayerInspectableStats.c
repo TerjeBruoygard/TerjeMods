@@ -231,6 +231,78 @@ modded class TerjePlayerInspectableStats
 					AddInspectableStat("#STR_TERJEMED_PIS_INFLUENZA", "set:TerjeMedicine_icon image:tm_influenza", "#STR_TERJECORE_PIS_INCUBATION");
 				}
 				
+				int heatstroke = stats.GetHeatStrokeLevel();
+				if (heatstroke > 0)
+				{
+					if (level >= 2)
+					{
+						if (heatstroke == 1)
+						{
+							AddInspectableStat("#STR_TERJEMED_PIS_HEATSTROKE", "set:TerjeMedicine_icon image:tm_heatstroke", "#STR_TERJEMED_PIS_L1");
+						}
+						else if (heatstroke == 2)
+						{
+							AddInspectableStat("#STR_TERJEMED_PIS_HEATSTROKE", "set:TerjeMedicine_icon image:tm_heatstroke", "#STR_TERJEMED_PIS_L2");
+						}
+						else if (heatstroke == 3)
+						{
+							AddInspectableStat("#STR_TERJEMED_PIS_HEATSTROKE", "set:TerjeMedicine_icon image:tm_heatstroke", "#STR_TERJEMED_PIS_L3");
+						}
+					}
+					else if (level == 1)
+					{
+						AddInspectableStat("#STR_TERJEMED_PIS_HEATSTROKE", "set:TerjeMedicine_icon image:tm_heatstroke", "");
+					}
+				}
+				
+				int irritatedeyes = stats.GetIrritatedEyesLevel();
+				if (irritatedeyes > 0)
+				{
+					if (level >= 2)
+					{
+						if (irritatedeyes == 1)
+						{
+							AddInspectableStat("#STR_TERJEMED_PIS_IRRITATEDEYES", "set:TerjeMedicine_icon image:tm_irritatedeyes", "#STR_TERJEMED_PIS_L1");
+						}
+						else if (irritatedeyes == 2)
+						{
+							AddInspectableStat("#STR_TERJEMED_PIS_IRRITATEDEYES", "set:TerjeMedicine_icon image:tm_irritatedeyes", "#STR_TERJEMED_PIS_L2");
+						}
+						else if (irritatedeyes == 3)
+						{
+							AddInspectableStat("#STR_TERJEMED_PIS_IRRITATEDEYES", "set:TerjeMedicine_icon image:tm_irritatedeyes", "#STR_TERJEMED_PIS_L3");
+						}
+					}
+					else if (level == 1)
+					{
+						AddInspectableStat("#STR_TERJEMED_PIS_IRRITATEDEYES", "set:TerjeMedicine_icon image:tm_irritatedeyes", "");
+					}
+				}
+				
+				int silicosis = stats.GetSilicosisLevel();
+				if (silicosis > 0)
+				{
+					if (level >= 2)
+					{
+						if (silicosis == 1)
+						{
+							AddInspectableStat("#STR_TERJEMED_PIS_SILICOSIS", "set:TerjeMedicine_icon image:tm_silicosis", "#STR_TERJEMED_PIS_L1");
+						}
+						else if (silicosis == 2)
+						{
+							AddInspectableStat("#STR_TERJEMED_PIS_SILICOSIS", "set:TerjeMedicine_icon image:tm_silicosis", "#STR_TERJEMED_PIS_L2");
+						}
+						else if (silicosis == 3)
+						{
+							AddInspectableStat("#STR_TERJEMED_PIS_SILICOSIS", "set:TerjeMedicine_icon image:tm_silicosis", "#STR_TERJEMED_PIS_L3");
+						}
+					}
+					else if (level == 1)
+					{
+						AddInspectableStat("#STR_TERJEMED_PIS_SILICOSIS", "set:TerjeMedicine_icon image:tm_silicosis", "");
+					}
+				}
+				
 				int overdose = stats.GetOverdoseLevel();
 				if (overdose > 0)
 				{

@@ -405,7 +405,7 @@ ImageSetClass {
    Flags 0
   }
   ImageSetDefClass {
-   Name "tm_iritatedeye"
+   Name "tm_irritatedeyes"
    Pos 692 79
    Size 70 70
    Flags 0

@@ -184,6 +184,14 @@ modded class TerjeSettingsCollection
 	static int MEDICINE_INFLUENZA_CONTAGION_COOLDOWN;
 	static int MEDICINE_INFLUENZA_CONTAGION_INFECT_VALUE;
 	static int MEDICINE_INFLUENZA_ITEM_MARK_MINUTES;
+	static int MEDICINE_HEATSTROKE_ENABLED;
+	static int MEDICINE_HEATSTROKE_INC_PER_SEC;
+	static int MEDICINE_HEATSTROKE_DEC_PER_SEC;
+	static int MEDICINE_IRRITATEDEYES_ENABLED;
+	static int MEDICINE_IRRITATEDEYES_DECREMENT;
+	static int MEDICINE_IRRITATEDEYES_TRANSFER_AGENTS_MODIFIER;
+	static int MEDICINE_SILICOSIS_ENABLED;
+	static int MEDICINE_SILICOSIS_TRANSFER_AGENTS_MODIFIER;
 	static int MEDICINE_OVERDOSE_ENABLED;
 	static int MEDICINE_OVERDOSE_VISUAL_EFFECTS;
 	static int MEDICINE_OVERDOSE_DEC_PER_SEC;
@@ -550,6 +558,20 @@ modded class TerjeSettingsCollection
 		MEDICINE_INFLUENZA_CONTAGION_COOLDOWN = RegisterSettingFloat("Medicine.InfluenzaContagionCooldown", "Medicine", "After a chance to catch influenza from another player, the same player gets no new chance for this many seconds, so a meal of many bites or a coughing fit is one roll.", 300, true);
 		MEDICINE_INFLUENZA_CONTAGION_INFECT_VALUE = RegisterSettingFloat("Medicine.InfluenzaContagionInfectValue", "Medicine", "The influenza value a player gets when catching it from another player (if lower). Above 0.5 influenza grows by itself unless the player stays warm. The influenza vaccine prevents it.", 0.6, true);
 		MEDICINE_INFLUENZA_ITEM_MARK_MINUTES = RegisterSettingFloat("Medicine.InfluenzaItemMarkMinutes", "Medicine", "Minutes the influenza left by an infected player stays on food and drink. Every new bite or sip of an infected player starts the time again. A server restart clears it. 0 = never fades.", 60, true);
+		
+		RegisterRegion("Medicine", "HeatStroke settings");
+		MEDICINE_HEATSTROKE_ENABLED = RegisterSettingBool("Medicine.HeatStrokeEnabled", "Medicine", "The parameter determines whether heatstroke is enabled on the server or not.", true, true);
+		MEDICINE_HEATSTROKE_INC_PER_SEC = RegisterSettingFloat("Medicine.HeatStrokeIncPerSec", "Medicine", "The number of heatstroke agents the player gains every second.", 0.1, true);
+		MEDICINE_HEATSTROKE_DEC_PER_SEC = RegisterSettingFloat("Medicine.HeatStrokeDecPerSec", "Medicine", "The number of heatstroke agents the player loses every second.", 0.1, true);
+		
+		RegisterRegion("Medicine", "IrritatedEyes settings");
+		MEDICINE_IRRITATEDEYES_ENABLED = RegisterSettingBool("Medicine.IrritatedEyesEnabled", "Medicine", "The parameter determines whether irritatedeyes is enabled on the server or not.", true, true);
+		MEDICINE_IRRITATEDEYES_DECREMENT = RegisterSettingFloat("Medicine.IrritatedEyesDecrement", "Medicine", "The number of irritatedeyes agents the player removes by washing.", 0.5, true);
+		MEDICINE_IRRITATEDEYES_TRANSFER_AGENTS_MODIFIER = RegisterSettingFloat("Medicine.IrritatedEyesTransferAgentsModifier", "Medicine", "A modifier responsible for converting classic irritatedeyes agents into agents of the Terje medicine system.", 0.05, true);
+		
+		RegisterRegion("Medicine", "Silicosis settings");
+		MEDICINE_SILICOSIS_ENABLED = RegisterSettingBool("Medicine.SilicosisEnabled", "Medicine", "The parameter determines whether silicosis is enabled on the server or not.", true, true);
+		MEDICINE_SILICOSIS_TRANSFER_AGENTS_MODIFIER = RegisterSettingFloat("Medicine.SilicosisTransferAgentsModifier", "Medicine", "A modifier responsible for converting classic irritatedeyes agents into agents of the Terje medicine system.", 0.005, true);
 		
 		RegisterRegion("Medicine", "Overdose settings");
 		MEDICINE_OVERDOSE_ENABLED = RegisterSettingBool("Medicine.OverdoseEnabled", "Medicine", "The parameter determines whether overdose is enabled on the server or not.", true, true);

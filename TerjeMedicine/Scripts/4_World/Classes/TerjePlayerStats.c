@@ -28,6 +28,12 @@ modded class TerjePlayerStats
 	private int m_TerjeMed_PainValue;
 	private int m_TerjeMed_InfluenzaLevel;
 	private int m_TerjeMed_InfluenzaValue;
+	private int m_TerjeMed_HeatStrokeLevel;
+	private int m_TerjeMed_HeatStrokeValue;
+	private int m_TerjeMed_IrritatedEyesLevel;
+	private int m_TerjeMed_IrritatedEyesValue;
+	private int m_TerjeMed_SilicosisLevel;
+	private int m_TerjeMed_SilicosisValue;
 	private int m_TerjeMed_OverdoseLevel;
 	private int m_TerjeMed_OverdoseValue;
 	private int m_TerjeMed_PoisonLevel;
@@ -141,6 +147,15 @@ modded class TerjePlayerStats
 		
 		m_TerjeMed_InfluenzaLevel = RegisterRecordInt("tm.inf_l", 0, false); // Influenza level
 		m_TerjeMed_InfluenzaValue = RegisterRecordFloat("tm.inf_v", 0, true); // Influenza value
+		
+		m_TerjeMed_HeatStrokeLevel = RegisterRecordInt("tm.hs_l", 0, false); // HeatStroke level
+		m_TerjeMed_HeatStrokeValue = RegisterRecordFloat("tm.hs_v", 0, true); // HeatStroke value
+		
+		m_TerjeMed_IrritatedEyesLevel = RegisterRecordInt("tm.ie_l", 0, false); // IrritatedEyes level
+		m_TerjeMed_IrritatedEyesValue = RegisterRecordFloat("tm.ie_v", 0, true); // IrritatedEyes value
+		
+		m_TerjeMed_SilicosisLevel = RegisterRecordInt("tm.sc_l", 0, false); // Silicosis level
+		m_TerjeMed_SilicosisValue = RegisterRecordFloat("tm.sc_v", 0, true); // Silicosis value
 		
 		m_TerjeMed_OverdoseLevel = RegisterRecordInt("tm.ovd_l", 0, false); // Overdose level
 		m_TerjeMed_OverdoseValue = RegisterRecordFloat("tm.ovd_v", 0, true); // Overdose value
@@ -395,6 +410,69 @@ modded class TerjePlayerStats
 		value = Math.Clamp(value, 0, TerjeMedicineConstants.INFLUENZA_MAX_VALUE);
 		SetFloatValue(this.m_TerjeMed_InfluenzaValue, value);
 		SetIntValue(this.m_TerjeMed_InfluenzaLevel, TerjeMathHelper.ClampInt((int)value, 0, 3));
+	}
+	
+	// HeatStroke level
+	int GetHeatStrokeLevel()
+	{
+		return TerjeMathHelper.ClampInt(GetIntValue(this.m_TerjeMed_HeatStrokeLevel), 0, 5);
+	}
+	float GetHeatStrokeValue()
+	{
+		return Math.Clamp(GetFloatValue(this.m_TerjeMed_HeatStrokeValue), 0, TerjeMedicineConstants.HEATSTROKE_MAX_VALUE);
+	}
+	void SetHeatStrokeValue(float value)
+	{
+		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_HEATSTROKE_ENABLED) == false)
+		{
+			value = 0;
+		}
+		
+		value = Math.Clamp(value, 0, TerjeMedicineConstants.HEATSTROKE_MAX_VALUE);
+		SetFloatValue(this.m_TerjeMed_HeatStrokeValue, value);
+		SetIntValue(this.m_TerjeMed_HeatStrokeLevel, TerjeMathHelper.ClampInt((int)value, 0, 5));
+	}
+	
+	// IrritatedEyes level
+	int GetIrritatedEyesLevel()
+	{
+		return TerjeMathHelper.ClampInt(GetIntValue(this.m_TerjeMed_IrritatedEyesLevel), 0, 1);
+	}
+	float GetIrritatedEyesValue()
+	{
+		return Math.Clamp(GetFloatValue(this.m_TerjeMed_IrritatedEyesValue), 0, TerjeMedicineConstants.IRRITATEDEYES_MAX_VALUE);
+	}
+	void SetIrritatedEyesValue(float value)
+	{
+		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_IRRITATEDEYES_ENABLED) == false)
+		{
+			value = 0;
+		}
+		
+		value = Math.Clamp(value, 0, TerjeMedicineConstants.IRRITATEDEYES_MAX_VALUE);
+		SetFloatValue(this.m_TerjeMed_IrritatedEyesValue, value);
+		SetIntValue(this.m_TerjeMed_IrritatedEyesLevel, TerjeMathHelper.ClampInt((int)value, 0, 5));
+	}
+	
+	// Silicosis level
+	int GetSilicosisLevel()
+	{
+		return TerjeMathHelper.ClampInt(GetIntValue(this.m_TerjeMed_SilicosisLevel), 0, 5);
+	}
+	float GetSilicosisValue()
+	{
+		return Math.Clamp(GetFloatValue(this.m_TerjeMed_SilicosisValue), 0, TerjeMedicineConstants.SILICOSIS_MAX_VALUE);
+	}
+	void SetSilicosisValue(float value)
+	{
+		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_SILICOSIS_ENABLED) == false)
+		{
+			value = 0;
+		}
+		
+		value = Math.Clamp(value, 0, TerjeMedicineConstants.SILICOSIS_MAX_VALUE);
+		SetFloatValue(this.m_TerjeMed_SilicosisValue, value);
+		SetIntValue(this.m_TerjeMed_SilicosisLevel, TerjeMathHelper.ClampInt((int)value, 0, 5));
 	}
 	
 	// Sepsis level

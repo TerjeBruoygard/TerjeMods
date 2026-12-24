@@ -15,6 +15,8 @@ modded class IngameHud
 	int TERJE_BADGE_SEPSIS = -1;
 	int TERJE_BADGE_INFLUENZA = -1;
 	int TERJE_BADGE_HEATSTROKE = -1;
+	int TERJE_BADGE_IRRITATEDEYES = -1;
+	int TERJE_BADGE_SILICOSIS = -1;
 	int TERJE_BADGE_POISON = -1;
 	int TERJE_BADGE_BIOHAZARD = -1;
 	int TERJE_BADGE_RABIES = -1;
@@ -118,6 +120,8 @@ modded class IngameHud
 		TERJE_BADGE_SEPSIS = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_sepsis", "TerjeSepsis", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_INFLUENZA = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_influenza", "TerjeInfluenza", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_HEATSTROKE = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_heatstroke", "TerjeHeatStroke", TerjeBadgeType.LEVELED);
+		TERJE_BADGE_IRRITATEDEYES = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_irritatedeyes", "TerjeIrritatedEyes", TerjeBadgeType.DEFAULT);
+		TERJE_BADGE_SILICOSIS = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_silicosis", "TerjeSilicosis", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_POISON = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_poison", "TerjePoison", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_BIOHAZARD = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_biohazard", "TerjeBiohazard", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_RABIES = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_rabies", "TerjeRabies", TerjeBadgeType.LEVELED);
@@ -159,6 +163,7 @@ modded class IngameHud
     
 		switch (key)
 		{
+			case TERJE_BADGE_IRRITATEDEYES:
 			case TERJE_BADGE_CONTUSION:
 			case TERJE_BADGE_BANDAGED_DIRTY:
 			case TERJE_BADGE_SUTURES_DIRTY:
@@ -182,6 +187,7 @@ modded class IngameHud
 			case TERJE_BADGE_SEPSIS:
 			case TERJE_BADGE_INFLUENZA:
 			case TERJE_BADGE_HEATSTROKE:
+			case TERJE_BADGE_SILICOSIS:
 			case TERJE_BADGE_POISON:
 			case TERJE_BADGE_RABIES:
 			{

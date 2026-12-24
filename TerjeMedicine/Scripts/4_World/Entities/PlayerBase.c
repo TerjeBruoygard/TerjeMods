@@ -34,6 +34,9 @@ modded class PlayerBase
 		modifiers.Insert(new TerjePlayerModifierZVirus());
 		modifiers.Insert(new TerjePlayerModifierPoison());
 		modifiers.Insert(new TerjePlayerModifierInfluenza());
+		modifiers.Insert(new TerjePlayerModifierHeatStroke());
+		modifiers.Insert(new TerjePlayerModifierIrritatedEyes());
+		modifiers.Insert(new TerjePlayerModifierSilicosis());
 		modifiers.Insert(new TerjePlayerModifierOverdose());
 		modifiers.Insert(new TerjePlayerModifierContusion());
 		modifiers.Insert(new TerjePlayerModifierHemostatic());
@@ -95,6 +98,9 @@ modded class PlayerBase
 		if (stats.GetSepsisLevel())     return true;
 		if (stats.GetRabiesLevel())     return true;
 		if (stats.GetInfluenzaLevel())  return true;
+		if (stats.GetHeatStrokeLevel()) return true;
+		if (stats.GetIrritatedEyesLevel()) return true;
+		if (stats.GetSilicosisLevel()) return true;
 		if (stats.GetPoisonLevel())     return true;
 		if (stats.GetBiohazardLevel())  return true;
 		
@@ -214,15 +220,18 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		if (stats.GetViscera())              return true;
-		if (stats.GetBulletWounds() > 3)     return true;
-		if (stats.GetStubWounds() > 3)       return true;
-		if (stats.GetPainLevel() > 1)        return true;
-		if (stats.GetSepsisLevel() > 1)      return true;
-		if (stats.GetZVirusLevel() > 1)      return true;
-		if (stats.GetInfluenzaLevel() > 2)   return true;
-		if (stats.GetOverdoseLevel() > 2)    return true;
-		if (stats.GetMindLevel() > 3)        return true;
+		if (stats.GetViscera())                return true;
+		if (stats.GetBulletWounds() > 3)       return true;
+		if (stats.GetStubWounds() > 3)         return true;
+		if (stats.GetPainLevel() > 1)          return true;
+		if (stats.GetSepsisLevel() > 1)        return true;
+		if (stats.GetZVirusLevel() > 1)        return true;
+		if (stats.GetInfluenzaLevel() > 2)     return true;
+		if (stats.GetHeatStrokeLevel() > 2)    return true;
+		if (stats.GetIrritatedEyesLevel() > 1) return true;
+		if (stats.GetSilicosisLevel() > 2)     return true;
+		if (stats.GetOverdoseLevel() > 2)      return true;
+		if (stats.GetMindLevel() > 3)          return true;
 		
 		return false;
 	}
