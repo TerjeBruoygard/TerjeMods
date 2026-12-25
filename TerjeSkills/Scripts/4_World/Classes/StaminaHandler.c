@@ -169,7 +169,6 @@ modded class StaminaHandler
 			m_StaminaConsumers.SetTerjeMaxStaminaModifier(m_terjeMaxStaminaModifier);
 		}
 		
-		m_StaminaDepletion /= m_terjeMaxStaminaModifier;
 		super.Update(deltaT, pCurrentCommandID);
 	}
 	
