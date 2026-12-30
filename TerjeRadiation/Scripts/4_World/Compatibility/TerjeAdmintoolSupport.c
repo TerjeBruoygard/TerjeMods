@@ -12,10 +12,11 @@ modded class TerjeAdmintoolSupport
 	{
 		super.OnHeal(player);
 		
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
-			player.GetTerjeStats().SetRadiationAccumulated(0);
-			player.GetTerjeStats().SetRadiationValue(0);
+			stats.SetRadiationAccumulated(0);
+			stats.SetRadiationValue(0);
 		}
 	}
 }
@@ -24,9 +25,10 @@ class TerjeAdmintoolSupport_PlayerStat_RadiationAccum : TerjeAdmintoolSupport_Pl
 {
 	override float GetValue(PlayerBase player)
 	{
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
-			return player.GetTerjeStats().GetRadiationAccumulated();
+			return stats.GetRadiationAccumulated();
 		}
 		else
 		{
@@ -36,9 +38,10 @@ class TerjeAdmintoolSupport_PlayerStat_RadiationAccum : TerjeAdmintoolSupport_Pl
 	
 	override void SetValue(PlayerBase player, float value)
 	{
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
-			player.GetTerjeStats().SetRadiationAccumulated(value);
+			stats.SetRadiationAccumulated(value);
 		}
 	}
 }
@@ -47,9 +50,10 @@ class TerjeAdmintoolSupport_PlayerStat_RadiationSick : TerjeAdmintoolSupport_Pla
 {
 	override float GetValue(PlayerBase player)
 	{
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
-			return player.GetTerjeStats().GetRadiationValue();
+			return stats.GetRadiationValue();
 		}
 		else
 		{
@@ -59,9 +63,10 @@ class TerjeAdmintoolSupport_PlayerStat_RadiationSick : TerjeAdmintoolSupport_Pla
 	
 	override void SetValue(PlayerBase player, float value)
 	{
-		if (player.GetTerjeStats())
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
-			player.GetTerjeStats().SetRadiationValue(value);
+			stats.SetRadiationValue(value);
 		}
 	}
 }

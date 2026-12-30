@@ -15,9 +15,10 @@ class TerjePlayerConditionGreaterThen : TerjePlayerConditionBase
 			}
 			else
 			{
-				if (player.GetTerjeStats() != null)
+				TerjePlayerStats stats = player.GetTerjeStats();
+				if (stats)
 				{
-					return (player.GetTerjeStats().GetUserVariableInt(name)) > (EvaluateValueParameter(player, value));
+					return (stats.GetUserVariableInt(name)) > (EvaluateValueParameter(player, value));
 				}
 			}
 		}

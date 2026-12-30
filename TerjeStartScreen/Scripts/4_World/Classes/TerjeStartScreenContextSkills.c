@@ -38,8 +38,15 @@ class TerjeStartScreenContextSkills : TerjeStartScreenContextBase
 		if (!super.Deserialize(ctx))
 			return false;
 		
-		if (!ctx.Read(m_inputPoints))
+		// The server keeps its own points
+		int inputPoints;
+		if (!ctx.Read(inputPoints))
 			return false;
+		
+		if (!GetGame().IsDedicatedServer())
+		{
+			m_inputPoints = inputPoints;
+		}
 		
 		int count;
 		if (!ctx.Read(count))
@@ -67,6 +74,30 @@ class TerjeStartScreenContextSkills : TerjeStartScreenContextBase
 		super.Build(player);
 		
 		m_inputPoints = GetTerjeSettingInt(TerjeSettingsCollection.STARTSCREEN_SKILLS_PAGE_POINTS);
+	}
+	
+	// The points limit was only in the client's menu, so a modified client could start with every
+	// skill at max level. Same limits as the menu (TerjeStartScreenPageSkills.OnSkillItemChanged): 1 point per level.
+	override bool ValidateClientChoice(PlayerBase player)
+	{
+		int total = 0;
+		foreach (string skillId, int level : m_outputPoints)
+		{
+			TerjeSkillCfg skillCfg;
+			if (!GetTerjeSkillsRegistry().FindSkill(skillId, skillCfg))
+			{
+				return false;
+			}
+			
+			if ((level < 0) || (level > skillCfg.GetMaxLevel()))
+			{
+				return false;
+			}
+			
+			total = total + level;
+		}
+		
+		return total <= m_inputPoints;
 	}
 	
 	override void Apply(PlayerBase player)

@@ -14,6 +14,9 @@ modded class IngameHud
 	int TERJE_BADGE_ZVIRUS = -1;
 	int TERJE_BADGE_SEPSIS = -1;
 	int TERJE_BADGE_INFLUENZA = -1;
+	int TERJE_BADGE_HEATSTROKE = -1;
+	int TERJE_BADGE_IRRITATEDEYES = -1;
+	int TERJE_BADGE_SILICOSIS = -1;
 	int TERJE_BADGE_POISON = -1;
 	int TERJE_BADGE_BIOHAZARD = -1;
 	int TERJE_BADGE_RABIES = -1;
@@ -116,6 +119,9 @@ modded class IngameHud
 		TERJE_BADGE_ZVIRUS = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_virusz", "TerjeZVirus", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_SEPSIS = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_sepsis", "TerjeSepsis", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_INFLUENZA = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_influenza", "TerjeInfluenza", TerjeBadgeType.LEVELED);
+		TERJE_BADGE_HEATSTROKE = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_heatstroke", "TerjeHeatStroke", TerjeBadgeType.LEVELED);
+		TERJE_BADGE_IRRITATEDEYES = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_irritatedeyes", "TerjeIrritatedEyes", TerjeBadgeType.DEFAULT);
+		TERJE_BADGE_SILICOSIS = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_silicosis", "TerjeSilicosis", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_POISON = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_poison", "TerjePoison", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_BIOHAZARD = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_biohazard", "TerjeBiohazard", TerjeBadgeType.LEVELED);
 		TERJE_BADGE_RABIES = RegisterTerjeBadgetWidget("set:TerjeMedicine_icon image:tm_rabies", "TerjeRabies", TerjeBadgeType.LEVELED);
@@ -154,38 +160,53 @@ modded class IngameHud
 		{
 			return true;
 		}
-		else if (key == TERJE_BADGE_CONTUSION || key == TERJE_BADGE_BANDAGED_DIRTY || key == TERJE_BADGE_SUTURES_DIRTY)
+    
+		switch (key)
 		{
-			outputColor = GetTerjeBadgeColorWarning();
-			return true;
-		}
-		else if (key == TERJE_BADGE_BULLETWOUND || key == TERJE_BADGE_VISCERA || key == TERJE_BADGE_STUBWOUND || key == TERJE_BADGE_ZVIRUS)
-		{
-			outputColor = GetTerjeBadgeColorCritical();
-			return true;
-		}
-		else if (key == TERJE_BADGE_BIOHAZARD || key == TERJE_BADGE_PAIN || key == TERJE_BADGE_OVERDOSE || key == TERJE_BADGE_SEPSIS || key == TERJE_BADGE_INFLUENZA || key == TERJE_BADGE_POISON || key == TERJE_BADGE_RABIES)
-		{
-			if (value <= 2)
+			case TERJE_BADGE_IRRITATEDEYES:
+			case TERJE_BADGE_CONTUSION:
+			case TERJE_BADGE_BANDAGED_DIRTY:
+			case TERJE_BADGE_SUTURES_DIRTY:
 			{
 				outputColor = GetTerjeBadgeColorWarning();
 				return true;
 			}
-			else
+			
+			case TERJE_BADGE_BULLETWOUND:
+			case TERJE_BADGE_VISCERA:
+			case TERJE_BADGE_STUBWOUND:
+			case TERJE_BADGE_ZVIRUS:
 			{
 				outputColor = GetTerjeBadgeColorCritical();
 				return true;
 			}
-		}
-		else if (key == TERJE_BADGE_HEMATOMA)
-		{
-			if (value <= 8)
+			
+			case TERJE_BADGE_BIOHAZARD:
+			case TERJE_BADGE_PAIN:
+			case TERJE_BADGE_OVERDOSE:
+			case TERJE_BADGE_SEPSIS:
+			case TERJE_BADGE_INFLUENZA:
+			case TERJE_BADGE_HEATSTROKE:
+			case TERJE_BADGE_SILICOSIS:
+			case TERJE_BADGE_POISON:
+			case TERJE_BADGE_RABIES:
 			{
-				outputColor = GetTerjeBadgeColorWarning();
+				if (value <= 2)
+				{
+					outputColor = GetTerjeBadgeColorWarning();
+					return true;
+				}
+				outputColor = GetTerjeBadgeColorCritical();
 				return true;
 			}
-			else
+			
+			case TERJE_BADGE_HEMATOMA:
 			{
+				if (value <= 8)
+				{
+					outputColor = GetTerjeBadgeColorWarning();
+					return true;
+				}
 				outputColor = GetTerjeBadgeColorCritical();
 				return true;
 			}

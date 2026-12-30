@@ -23,9 +23,9 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		else if (GetTerjeStats() != null && GetTerjeStats().GetAntiradLevel())
+		if (GetTerjeStats() != null)
 		{
-			return true;
+			if (GetTerjeStats().GetAntiradLevel()) return true;
 		}
 		
 		return false;
@@ -37,9 +37,9 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		else if (GetTerjeStats() != null && GetTerjeStats().GetRadiationLevel())
+		if (GetTerjeStats() != null)
 		{
-			return true;
+			if (GetTerjeStats().GetRadiationLevel()) return true;
 		}
 		
 		return false;

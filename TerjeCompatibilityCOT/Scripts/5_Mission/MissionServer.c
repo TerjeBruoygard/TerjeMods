@@ -5,6 +5,11 @@ modded class MissionServer
 		super.OnInit();
 		
 		GetTerjeRPC().RegisterHandler("JM_COT_SetTerjeValue", this, "OnReceive_JM_COT_SetTerjeValue");
+		
+#ifdef TERJE_SKILLS_MOD
+		// Let COT admins use the Terje Perks tab on other players
+		TerjeSkillsPerkAdmins.Register(new TerjeSkillsPerkAdminCheckCOT());
+#endif
 	}
 	
 	private void OnReceive_JM_COT_SetTerjeValue(ParamsReadContext ctx, PlayerIdentity sender)

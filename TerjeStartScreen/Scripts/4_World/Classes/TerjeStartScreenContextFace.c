@@ -27,8 +27,15 @@ class TerjeStartScreenContextFace : TerjeStartScreenContextBase
 		if (!super.Deserialize(ctx))
 			return false;
 		
-		if (!m_inputFacesXml.Unbinarize(ctx))
+		// The server keeps the faces it built for this player
+		ref TerjeXmlObject inputFacesXml = new TerjeXmlObject;
+		if (!inputFacesXml.Unbinarize(ctx))
 			return false;
+		
+		if (!GetGame().IsDedicatedServer())
+		{
+			m_inputFacesXml = inputFacesXml;
+		}
 		
 		if (!m_selectedFaceXml.Unbinarize(ctx))
 			return false;
@@ -36,6 +43,32 @@ class TerjeStartScreenContextFace : TerjeStartScreenContextBase
 		return true;
 	}
 	
+	// The server's own entry of a face this player may use, null = none
+	protected TerjeXmlObject FindValidFace(string classname)
+	{
+		for (int i = 0; i < m_inputFacesXml.GetChildrenCount(); i++)
+		{
+			TerjeXmlObject faceXml = m_inputFacesXml.GetChild(i);
+			if ((faceXml != null) && faceXml.EqualAttribute("classname", classname) && faceXml.EqualAttribute("$valid", "1"))
+			{
+				return faceXml;
+			}
+		}
+		
+		return null;
+	}
+	
+	override bool ValidateClientChoice(PlayerBase player)
+	{
+		string classname;
+		if (!m_selectedFaceXml.FindAttribute("classname", classname))
+		{
+			return true; // nothing chosen, Apply does nothing
+		}
+		
+		return FindValidFace(classname) != null;
+	}
+ 	
 	override void Build(PlayerBase player)
 	{
 		super.Build(player);
@@ -53,16 +86,23 @@ class TerjeStartScreenContextFace : TerjeStartScreenContextBase
 			return;
 		}
 
+		// The class, its conditions and the beard limits come from the server's list
+		TerjeXmlObject faceXml = FindValidFace(classname);
+		if (faceXml == null)
+		{
+			return;
+		}
+		
 		string beardEnabledRaw = "false";
 		string beardDefaultRaw = "0";
 		string beardMaxRaw = "3";
 		string beardSelectedRaw = string.Empty;
-		m_selectedFaceXml.FindAttribute("$beardEnabled", beardEnabledRaw);
-		m_selectedFaceXml.FindAttribute("$beardDefault", beardDefaultRaw);
-		m_selectedFaceXml.FindAttribute("$beardMax", beardMaxRaw);
+		faceXml.FindAttribute("$beardEnabled", beardEnabledRaw);
+		faceXml.FindAttribute("$beardDefault", beardDefaultRaw);
+		faceXml.FindAttribute("$beardMax", beardMaxRaw);
 		m_selectedFaceXml.FindAttribute("beardSelected", beardSelectedRaw);
 		
-		TerjeXmlObject conditionsXml = m_selectedFaceXml.GetChildByNodeName("Conditions");
+		TerjeXmlObject conditionsXml = faceXml.GetChildByNodeName("Conditions");
 		if (conditionsXml != null)
 		{
 			TerjePlayerConditions playerConds = TerjePlayerConditions.GetInstance();

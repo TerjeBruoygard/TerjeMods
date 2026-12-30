@@ -17,8 +17,8 @@ modded class IngameHud
 	
 	protected int RegisterTerjeNotifierWidget(string iconPath, string name)
 	{
-		ref Widget defaultNotifiersPanel = m_HudPanelWidget.FindAnyWidget("NotifiersPanel");
-		ref Widget oldNotifierWidget = defaultNotifiersPanel.FindAnyWidget(name);
+		Widget defaultNotifiersPanel = m_HudPanelWidget.FindAnyWidget("NotifiersPanel");
+		Widget oldNotifierWidget = defaultNotifiersPanel.FindAnyWidget(name);
 		if (oldNotifierWidget != null)
 		{
 			m_StatesWidgets.Set(oldNotifierWidget.GetUserID(), ImageWidget.Cast( oldNotifierWidget.FindAnyWidget("Icon" + name) ));
@@ -26,8 +26,8 @@ modded class IngameHud
 			return oldNotifierWidget.GetUserID();
 		}
 		
-		ref Widget tendencyRoot = g_Game.GetWorkspace().CreateWidgets("TerjeCore/Layouts/TendencyTemplate.layout");
-		ref Widget notifierWidget = tendencyRoot.FindAnyWidget("TendencyTemplate");
+		Widget tendencyRoot = g_Game.GetWorkspace().CreateWidgets("TerjeCore/Layouts/TendencyTemplate.layout");
+		Widget notifierWidget = tendencyRoot.FindAnyWidget("TendencyTemplate");
 		
 		notifierWidget.SetName(name);
 		notifierWidget.FindAnyWidget("IconTendencyTemplate").SetName("Icon" + name);
@@ -37,7 +37,9 @@ modded class IngameHud
 		notifierWidget.FindAnyWidget("TendencyTemplateArrowDown1").SetName(name + "ArrowDown1");
 		notifierWidget.FindAnyWidget("TendencyTemplateArrowDown2").SetName(name + "ArrowDown2");
 		notifierWidget.FindAnyWidget("TendencyTemplateArrowDown3").SetName(name + "ArrowDown3");
+		
 		tendencyRoot.RemoveChild(notifierWidget);
+		tendencyRoot.Unlink();
 		
 		int id = 0;
 		foreach (int xid, string xname : m_StatesWidgetNames)
@@ -50,8 +52,8 @@ modded class IngameHud
 		
 		m_StatesWidgetNames.Set( id, name );
 		
-		ref Widget defaultBadgesSpacer = m_HudPanelWidget.FindAnyWidget("BadgesSpacer");
-		ref Widget defaultBadgesPanel = m_HudPanelWidget.FindAnyWidget("BadgesPanel");
+		Widget defaultBadgesSpacer = m_HudPanelWidget.FindAnyWidget("BadgesSpacer");
+		Widget defaultBadgesPanel = m_HudPanelWidget.FindAnyWidget("BadgesPanel");
 		
 		float widgetWidth;
 		float x;
@@ -65,10 +67,7 @@ modded class IngameHud
 			if (childNotifierIter != null && childNotifierIter.IsVisible())
 			{
 				childNotifierIter.GetPos(x, y);
-				if (offsetX < x)
-				{
-					offsetX = x;
-				}
+				if (offsetX < x) offsetX = x;
 			}
 			
 			childNotifierIter = childNotifierIter.GetSibling();
@@ -92,7 +91,7 @@ modded class IngameHud
 		defaultBadgesPanel.GetPos(x, y);
 		defaultBadgesPanel.SetPos(x + widgetWidth, y);
 		
-		ref ImageWidget imagew = ImageWidget.Cast( notifierWidget.FindAnyWidget("Icon" + name) ); 
+		ImageWidget imagew = ImageWidget.Cast( notifierWidget.FindAnyWidget("Icon" + name) ); 
 		m_StatesWidgets.Set(id, imagew);
 		for ( int i = 0; i < 5; i++ )
 		{
@@ -107,21 +106,23 @@ modded class IngameHud
 	
 	protected int RegisterTerjeBadgetWidget(string iconPath, string name, TerjeBadgeType type)
 	{
-		ref Widget oldBadgeWidget = m_Badges.FindAnyWidget(name);
+		Widget oldBadgeWidget = m_Badges.FindAnyWidget(name);
 		if (oldBadgeWidget != null)
 		{
 			oldBadgeWidget.Unlink();
 		}
 		
-		ref Widget badgeRoot = g_Game.GetWorkspace().CreateWidgets("TerjeCore/Layouts/BadgeTemplate.layout");	
-		ref ImageWidget badgeWidget = ImageWidget.Cast( badgeRoot.FindAnyWidget("BadgeTemplate") );
-		ref TextWidget badgeText = TextWidget.Cast( badgeRoot.FindAnyWidget("BadgeTemplateText") );
+		Widget badgeRoot = g_Game.GetWorkspace().CreateWidgets("TerjeCore/Layouts/BadgeTemplate.layout");	
+		ImageWidget badgeWidget = ImageWidget.Cast(badgeRoot.FindAnyWidget("BadgeTemplate"));
+		TextWidget badgeText = TextWidget.Cast(badgeRoot.FindAnyWidget("BadgeTemplateText"));
 		
 		badgeWidget.SetName(name);
 		badgeText.SetName(name + "_TerjeCounter");
 		badgeText.SetText("");
+		
 		badgeWidget.LoadImageFile(0, iconPath);
 		badgeRoot.RemoveChild(badgeWidget);
+		badgeRoot.Unlink();
 		m_Badges.AddChild(badgeWidget);
 		
 		int id = 0;
@@ -133,11 +134,13 @@ modded class IngameHud
 			}
 		}
 
-		m_BadgesWidgetNames.Set( id, name );
-		m_BadgesWidgets.Set( id, badgeWidget );
-		m_BadgesWidgetDisplay.Set( id, false );
-		m_BadgesWidgetTerjeType.Set( id, type );
-		badgeWidget.Show( false );
+		m_BadgesWidgetNames.Set(id, name);
+		m_BadgesWidgets.Set(id, badgeWidget);
+		m_BadgesWidgetDisplay.Set(id, false);
+		m_BadgesWidgetTerjeType.Set(id, type);
+		
+		badgeWidget.Show(false);
+		
 		return id;
 	}
 	
@@ -149,7 +152,7 @@ modded class IngameHud
 		TerjeBadgeType terjeType;
 		if (m_BadgesWidgetTerjeType.Find(key, terjeType) && m_BadgesWidgetNames.Find(key, name))
 		{
-			ref TextWidget badgeText = TextWidget.Cast( m_Badges.FindAnyWidget( name + "_TerjeCounter" ) );
+			TextWidget badgeText = TextWidget.Cast( m_Badges.FindAnyWidget( name + "_TerjeCounter" ) );
 			if (badgeText)
 			{
 				if (terjeType == TerjeBadgeType.DEFAULT)
@@ -162,17 +165,17 @@ modded class IngameHud
 				}
 				else if (terjeType == TerjeBadgeType.LEVELED)
 				{
-					if (value == 1) { badgeText.SetText("I "); }
-					else if (value == 2) { badgeText.SetText("II"); }
-					else if (value == 3) { badgeText.SetText("III"); }
-					else if (value == 4) { badgeText.SetText("IV"); }
-					else if (value == 5) { badgeText.SetText("V "); }
-					else if (value == 6) { badgeText.SetText("VI "); }
-					else if (value == 7) { badgeText.SetText("VII"); }
-					else if (value == 8) { badgeText.SetText("VIII"); }
-					else if (value == 9) { badgeText.SetText("IX "); }
-					else if (value == 10) { badgeText.SetText("X "); }
-					else { badgeText.SetText(""); }
+					     if (value == 1 ) badgeText.SetText("I ");
+					else if (value == 2 ) badgeText.SetText("II");
+					else if (value == 3 ) badgeText.SetText("III");
+					else if (value == 4 ) badgeText.SetText("IV");
+					else if (value == 5 ) badgeText.SetText("V ");
+					else if (value == 6 ) badgeText.SetText("VI ");
+					else if (value == 7 ) badgeText.SetText("VII");
+					else if (value == 8 ) badgeText.SetText("VIII");
+					else if (value == 9 ) badgeText.SetText("IX ");
+					else if (value == 10) badgeText.SetText("X ");
+					else                  badgeText.SetText("");
 				}
 			}
 		}
@@ -181,31 +184,32 @@ modded class IngameHud
 		int overridedBadgeColor;
 		if (GetTerjeSettingBool(TerjeSettingsCollection.CORE_COLORIZED_HUD_BADGES, colorizedHudBadges) && colorizedHudBadges && m_BadgesWidgetNames.Find(key, name) && GetTerjeBadgeColor(key, value, overridedBadgeColor))
 		{
-			ref ImageWidget badgeImageCol = ImageWidget.Cast( m_Badges.FindAnyWidget( name ) );
-			if (badgeImageCol)
-			{
-				badgeImageCol.SetColor(overridedBadgeColor);
-			}
+			ImageWidget badgeImageCol = ImageWidget.Cast( m_Badges.FindAnyWidget( name ) );
+			if (badgeImageCol) badgeImageCol.SetColor(overridedBadgeColor);
 			
-			ref TextWidget badgeTextCol = TextWidget.Cast( m_Badges.FindAnyWidget( name + "_TerjeCounter" ) );
-			if (badgeTextCol)
-			{
-				badgeTextCol.SetColor(overridedBadgeColor);
-			}
+			TextWidget badgeTextCol = TextWidget.Cast( m_Badges.FindAnyWidget( name + "_TerjeCounter" ) );
+			if (badgeTextCol) badgeTextCol.SetColor(overridedBadgeColor);
 		}
 	}
 	
 	bool GetTerjeBadgeColor( int key, int value, out int outputColor )
 	{
-		if (key == NTFKEY_FRACTURE || key == NTFKEY_BLEEDISH)
+		switch (key)
 		{
-			outputColor = GetTerjeBadgeColorCritical();
-			return true;
-		}
-		else if (key == NTFKEY_SICK || key == NTFKEY_POISONED || key == NTFKEY_LEGS)
-		{
-			outputColor = GetTerjeBadgeColorWarning();
-			return true;
+			case NTFKEY_FRACTURE:
+			case NTFKEY_BLEEDISH:
+			{
+				outputColor = GetTerjeBadgeColorCritical();
+				return true;
+			}
+			
+			case NTFKEY_SICK:
+			case NTFKEY_POISONED:
+			case NTFKEY_LEGS:
+			{
+				outputColor = GetTerjeBadgeColorWarning();
+				return true;
+			}
 		}
 		
 		outputColor = GetTerjeBadgeColorDefault();

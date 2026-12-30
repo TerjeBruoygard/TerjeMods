@@ -4,8 +4,14 @@ class TerjeSettingsSynch
 	
 	void OnReceiveClientSettings(ParamsReadContext ctx)
 	{
-		Reset();
-		ctx.Read(m_settings);
+		// Server -> client only, as in TerjeGameConfig
+		if (!g_Game || !g_Game.IsClient())
+		{
+			return;
+		}
+		
+ 		Reset();
+ 		ctx.Read(m_settings);
 	}
 	
 	void Reset()

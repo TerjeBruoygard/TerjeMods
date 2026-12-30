@@ -11,40 +11,43 @@ class TerjePlayerModifierPain : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		if (GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_PAIN_ENABLED) == false)
 		{
-			player.GetTerjeStats().SetPainValue(0);
-			player.GetTerjeStats().SetPainLevel(0);
-			player.GetTerjeStats().SetPainkiller(0, 0);
+			stats.SetPainValue(0);
+			stats.SetPainLevel(0);
+			stats.SetPainkiller(0, 0);
 			return;
 		}
 		
 		eBrokenLegs currentBrokenLegs = player.GetBrokenLegs();
-		float painValue = player.GetTerjeStats().GetPainValue();
-		if (painValue < 3.1 && player.GetTerjeStats().GetViscera())
+		float painValue = stats.GetPainValue();
+		if (painValue < 3.1 && stats.GetViscera())
 		{
 			painValue = 3.2;
 		}
-		else if (painValue < 2.1 && ((currentBrokenLegs == eBrokenLegs.BROKEN_LEGS) || (player.GetTerjeStats().GetStubWounds() > 0) || (player.GetTerjeStats().GetBulletWounds() > 0) || (player.GetTerjeStats().GetBandagesClean() > 0) || (player.GetTerjeStats().GetBandagesDirty() > 0)))
+		else if (painValue < 2.1 && ((currentBrokenLegs == eBrokenLegs.BROKEN_LEGS) || (stats.GetStubWounds() > 0) || (stats.GetBulletWounds() > 0) || (stats.GetBandagesClean() > 0) || (stats.GetBandagesDirty() > 0)))
 		{
 			painValue = 2.2;
 		}
-		else if (painValue < 1.1 && ((currentBrokenLegs == eBrokenLegs.BROKEN_LEGS_SPLINT) || (player.GetTerjeStats().GetHematomasCount() >= TerjeMedicineConstants.HEMATOMAS_PAIN_COUNT) || (player.GetTerjeStats().GetSuturesClean() > 0) || (player.GetTerjeStats().GetSuturesDirty() > 0)))
+		else if (painValue < 1.1 && ((currentBrokenLegs == eBrokenLegs.BROKEN_LEGS_SPLINT) || (stats.GetHematomasCount() >= TerjeMedicineConstants.HEMATOMAS_PAIN_COUNT) || (stats.GetSuturesClean() > 0) || (stats.GetSuturesDirty() > 0)))
 		{
 			painValue = 1.2;
 		}
 		
 		int painkillerLevel = 0;
 		float painkillerTime = 0;
-		if (player.GetTerjeStats().GetPainkiller(painkillerLevel, painkillerTime))
+		if (stats.GetPainkiller(painkillerLevel, painkillerTime))
 		{
 			if (painkillerTime > 0)
 			{
-				player.GetTerjeStats().SetPainkiller(painkillerLevel, painkillerTime - deltaTime);
+				stats.SetPainkiller(painkillerLevel, painkillerTime - deltaTime);
 			}
 			else if (painkillerLevel > 0)
 			{
-				player.GetTerjeStats().SetPainkiller(0, 0);
+				stats.SetPainkiller(0, 0);
 			}
 			
 			if (painkillerLevel > 0)
@@ -108,8 +111,8 @@ class TerjePlayerModifierPain : TerjePlayerModifierBase
 		
 		float immunityMod = 1.0 + GetPlayerImmunity(player);
 		float newPainValue = painValue - (painDecLevelValue * immunityMod * deltaTime);
-		player.GetTerjeStats().SetPainValue(newPainValue);
-		player.GetTerjeStats().SetPainLevel(painLevel);
+		stats.SetPainValue(newPainValue);
+		stats.SetPainLevel(painLevel);
 		
 		if (!player.GetAllowDamage())
 		{
@@ -123,16 +126,14 @@ class TerjePlayerModifierPain : TerjePlayerModifierBase
 		
 		if (painLevel == 2)
 		{
-			GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_LIGHT_SYMPTOM_CHANCE, painSymtomChance);	
-			if (Math.RandomFloat01() < painSymtomChance * deltaTime)
+			if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_LIGHT_SYMPTOM_CHANCE) * deltaTime))
 			{
 				player.GetSymptomManager().QueueUpPrimarySymptom(SymptomIDs.SYMPTOM_PAIN_LIGHT);
 			}
 		}
 		else if (painLevel == 3)
 		{
-			GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_HEAVY_SYMPTOM_CHANCE, painSymtomChance);	
-			if (Math.RandomFloat01() < painSymtomChance * deltaTime)
+			if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_HEAVY_SYMPTOM_CHANCE) * deltaTime))
 			{
 				player.GetSymptomManager().QueueUpPrimarySymptom(SymptomIDs.SYMPTOM_PAIN_HEAVY);
 			}
@@ -143,8 +144,7 @@ class TerjePlayerModifierPain : TerjePlayerModifierBase
 			int currentShock = player.GetHealth("","Shock");
 			if (painLevel == 3 && currentShock > PlayerConstants.UNCONSCIOUS_THRESHOLD + GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_LEVEL3_MAX_SHOCK))
 			{
-				float uncChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_LEVEL3_UNCOUNCION_CHANCE);	
-				if (Math.RandomFloat01() < uncChance * deltaTime)
+				if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_LEVEL3_UNCOUNCION_CHANCE) * deltaTime))
 				{
 					SetPlayerShock(player, TerjeDamageSource.PAIN, 10);
 				}
@@ -153,7 +153,7 @@ class TerjePlayerModifierPain : TerjePlayerModifierBase
 					DecreasePlayerShock(player, TerjeDamageSource.PAIN, 5);
 				}
 			}
-			else if ((player.GetTerjeStats().GetContusion() || painLevel == 2) && currentShock > PlayerConstants.UNCONSCIOUS_THRESHOLD + GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_LEVEL2_MAX_SHOCK))
+			else if ((stats.GetContusion() || painLevel == 2) && currentShock > PlayerConstants.UNCONSCIOUS_THRESHOLD + GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_PAIN_LEVEL2_MAX_SHOCK))
 			{
 				DecreasePlayerShock(player, TerjeDamageSource.PAIN, 5);
 			}

@@ -12,6 +12,8 @@ enum TerjeMedicineWoundsMask
 modded class PlayerBase
 {
 	private int m_terjeMedWoundsMask = 0;
+	protected float m_terjeInfluenzaExposure = 0;
+	protected float m_terjeInfluenzaExposureCooldown = 0;
 	
 	override void Init()
 	{
@@ -32,6 +34,9 @@ modded class PlayerBase
 		modifiers.Insert(new TerjePlayerModifierZVirus());
 		modifiers.Insert(new TerjePlayerModifierPoison());
 		modifiers.Insert(new TerjePlayerModifierInfluenza());
+		modifiers.Insert(new TerjePlayerModifierHeatStroke());
+		modifiers.Insert(new TerjePlayerModifierIrritatedEyes());
+		modifiers.Insert(new TerjePlayerModifierSilicosis());
 		modifiers.Insert(new TerjePlayerModifierOverdose());
 		modifiers.Insert(new TerjePlayerModifierContusion());
 		modifiers.Insert(new TerjePlayerModifierHemostatic());
@@ -53,30 +58,28 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		else if (GetTerjeStats().GetAntipoisonLevel() || GetTerjeStats().GetSalve() || GetTerjeStats().GetHealthExtraRegen())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetPainkillerLevel() || GetTerjeStats().GetHemostatic() || GetTerjeStats().GetBloodRegen())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetAntidepresantLevel() || GetTerjeStats().GetAntibioticLevel() || GetTerjeStats().GetAntisepsis())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetZAntidot() || GetTerjeStats().GetAdrenalin() || GetTerjeStats().GetContusionHeal())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetAntibiohazardLevel() || GetTerjeStats().GetInfluenzaVacine() || GetTerjeStats().GetZVirusVacine())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetRabiesVacine() || GetTerjeStats().GetRabiesCureLevel() || GetTerjeStats().GetImmunityGain())
-		{
-			return true;
-		}
+		
+		TerjePlayerStats stats = GetTerjeStats();
+		if (!stats) return false;
+		
+		if (stats.GetAntipoisonLevel())    return true;
+		if (stats.GetSalve())              return true;
+		if (stats.GetHealthExtraRegen())   return true;
+		if (stats.GetPainkillerLevel())    return true;
+		if (stats.GetHemostatic())         return true;
+		if (stats.GetBloodRegen())         return true;
+		if (stats.GetAntidepresantLevel()) return true;
+		if (stats.GetAntibioticLevel())    return true;
+		if (stats.GetAntisepsis())         return true;
+		if (stats.GetZAntidot())           return true;
+		if (stats.GetAdrenalin())          return true;
+		if (stats.GetContusionHeal())      return true;
+		if (stats.GetAntibiohazardLevel()) return true;
+		if (stats.GetInfluenzaVacine())    return true;
+		if (stats.GetZVirusVacine())       return true;
+		if (stats.GetRabiesVacine())       return true;
+		if (stats.GetRabiesCureLevel())    return true;
+		if (stats.GetImmunityGain())       return true;
 		
 		return false;
 	}
@@ -87,14 +90,19 @@ modded class PlayerBase
 		{
 			return true;
 		}
-		else if (GetTerjeStats().GetZVirusLevel() || GetTerjeStats().GetSepsisLevel() || GetTerjeStats().GetRabiesLevel())
-		{
-			return true;
-		}
-		else if (GetTerjeStats().GetInfluenzaLevel() || GetTerjeStats().GetPoisonLevel() || GetTerjeStats().GetBiohazardLevel())
-		{
-			return true;
-		}
+		
+		TerjePlayerStats stats = GetTerjeStats();
+		if (!stats) return false;
+		
+		if (stats.GetZVirusLevel())     return true;
+		if (stats.GetSepsisLevel())     return true;
+		if (stats.GetRabiesLevel())     return true;
+		if (stats.GetInfluenzaLevel())  return true;
+		if (stats.GetHeatStrokeLevel()) return true;
+		if (stats.GetIrritatedEyesLevel()) return true;
+		if (stats.GetSilicosisLevel()) return true;
+		if (stats.GetPoisonLevel())     return true;
+		if (stats.GetBiohazardLevel())  return true;
 		
 		return false;
 	}
@@ -205,58 +213,25 @@ modded class PlayerBase
 			return true;
 		}
 		
-		if (GetTerjeStats() != null)
+		TerjePlayerStats stats = GetTerjeStats();
+		if (!stats) return false;
+		
+		if (stats.GetHematomasCount() >= TerjeMedicineConstants.HEMATOMAS_BAD_COUNT) 
 		{
-			if (GetTerjeStats().GetHematomasCount() >= TerjeMedicineConstants.HEMATOMAS_BAD_COUNT) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetBulletWounds() > 3) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetStubWounds() > 3) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetViscera()) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetPainLevel() > 1) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetSepsisLevel() > 1) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetZVirusLevel() > 1) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetInfluenzaLevel() > 2) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetOverdoseLevel() > 2) 
-			{
-				return true;
-			}
-			
-			if (GetTerjeStats().GetMindLevel() > 3) 
-			{
-				return true;
-			}
+			return true;
 		}
+		if (stats.GetViscera())                return true;
+		if (stats.GetBulletWounds() > 3)       return true;
+		if (stats.GetStubWounds() > 3)         return true;
+		if (stats.GetPainLevel() > 1)          return true;
+		if (stats.GetSepsisLevel() > 1)        return true;
+		if (stats.GetZVirusLevel() > 1)        return true;
+		if (stats.GetInfluenzaLevel() > 2)     return true;
+		if (stats.GetHeatStrokeLevel() > 2)    return true;
+		if (stats.GetIrritatedEyesLevel() > 1) return true;
+		if (stats.GetSilicosisLevel() > 2)     return true;
+		if (stats.GetOverdoseLevel() > 2)      return true;
+		if (stats.GetMindLevel() > 3)          return true;
 		
 		return false;
 	}
@@ -389,15 +364,29 @@ modded class PlayerBase
 		super.SetActionsRemoteTarget(InputActionMap);
 	}
 	
-	override bool Consume(ItemBase source, float amount, EConsumeType consume_type)
+	override bool Consume(PlayerConsumeData data)
 	{
-		if (super.Consume(source, amount, consume_type))
+		// Read before the bite: vanilla moves the item's agents into the stomach inside super.Consume.
+		bool influenzaOnItem = false;
+		if (g_Game && g_Game.IsDedicatedServer() && data && data.m_Source)
+		{
+			influenzaOnItem = (data.m_Source.GetAgents() & eAgents.INFLUENZA) != 0;
+		}
+
+		if (super.Consume(data))
 		{	
-			if (g_Game && g_Game.IsDedicatedServer() && HasBloodyHands() && !GetItemOnSlot("Gloves"))
+			if (g_Game && g_Game.IsDedicatedServer())
 			{
-				if (Math.RandomFloat01() < GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_CHANCE))
+				if (HasBloodyHands() && !GetItemOnSlot("Gloves"))
 				{
-					InsertAgent(eAgents.FOOD_POISON, amount * GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_AMOUNT));
+					if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_CHANCE)))
+					{
+						InsertAgent(eAgents.FOOD_POISON, data.m_Amount * GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_POISON_DIRTY_HANDS_CONSUME_AMOUNT));
+					}
+				}
+				if (data && data.m_Source)
+				{
+					OnTerjeInfluenzaConsume(data.m_Source, influenzaOnItem);
 				}
 			}
 			
@@ -407,6 +396,131 @@ modded class PlayerBase
 		return false;
 	}
 	
+	// Influenza contagion. The agent pool cannot carry it: TerjePlayerModifierInfluenza converts and removes
+	// the vanilla agents every tick, so vanilla's spreading (cough, sneeze, eating after someone) finds nothing.
+	// Here the illness itself decides: a player with influenza level 1 or more is contagious.
+	bool IsTerjeInfluenzaContagious()
+	{
+		return GetTerjeStats() && GetTerjeStats().GetInfluenzaValue() >= 1.0;
+	}
+
+	// A chance to catch influenza from someone else. TerjePlayerModifierInfluenza rolls it on its next tick,
+	// with the same immunity, cold resistance perk and vaccine rules as catching it from the cold.
+	void AddTerjeInfluenzaExposure(float chance)
+	{
+		if (chance <= 0 || !g_Game)
+		{
+			return;
+		}
+
+		float now = g_Game.GetTime() * 0.001;
+		if (now < m_terjeInfluenzaExposureCooldown)
+		{
+			return;
+		}
+
+		m_terjeInfluenzaExposureCooldown = now + GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_COOLDOWN);
+		m_terjeInfluenzaExposure = Math.Max(m_terjeInfluenzaExposure, chance);
+	}
+
+	float TakeTerjeInfluenzaExposure()
+	{
+		float result = m_terjeInfluenzaExposure;
+		m_terjeInfluenzaExposure = 0;
+		return result;
+	}
+
+	// Eating or drinking after an infected player is a chance to catch it; an infected player leaves it on what
+	// they eat or drink from (it fades, see ItemBase).
+	protected void OnTerjeInfluenzaConsume(ItemBase item, bool influenzaOnItem)
+	{
+		if (!GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_ENABLED))
+		{
+			return;
+		}
+
+		if (influenzaOnItem)
+		{
+			AddTerjeInfluenzaExposure(GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_FOOD_CHANCE));
+		}
+
+		if (IsTerjeInfluenzaContagious() && item.GetQuantity() > 0)
+		{
+			item.InsertAgent(eAgents.INFLUENZA, 1);
+		}
+	}
+
+	// Vanilla calls this on the server when a cough, sneeze or laugh plays. Vanilla's own part passes the
+	// agents of the pool (empty here); this rolls for every player in range of an infected one.
+	override void SpreadAgentsEx(float distance = 3, float chance = 0.25)
+	{
+		super.SpreadAgentsEx(distance, chance);
+
+		if (!CanTerjeSpreadInfluenzaByAir())
+		{
+			return;
+		}
+
+		array<Man> players = new array<Man>;
+		g_Game.GetPlayers(players);
+		foreach (Man man : players)
+		{
+			SpreadTerjeInfluenzaByAir(PlayerBase.Cast(man), distance);
+		}
+	}
+
+	bool CanTerjeSpreadInfluenzaByAir()
+	{
+		if (!g_Game || !g_Game.IsDedicatedServer() || !IsAlive() || !IsTerjeInfluenzaContagious())
+		{
+			return false;
+		}
+
+		if (!GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_ENABLED))
+		{
+			return false;
+		}
+
+		return GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_AIR_CHANCE) > 0;
+	}
+
+	// One player in range of this player's cough or sneeze.
+	void SpreadTerjeInfluenzaByAir(PlayerBase target, float distance)
+	{
+		if (!target || target == this || !target.IsAlive())
+		{
+			return;
+		}
+
+		if (vector.DistanceSq(GetWorldPosition(), target.GetWorldPosition()) >= distance * distance)
+		{
+			return;
+		}
+
+		// Vanilla's AGT_AIRBOURNE_BIOLOGICAL formula: masks on both sides.
+		float protection = 1.0 - ((1.0 - GetTerjeAirborneProtection(target)) * (1.0 - GetTerjeAirborneProtection(this)));
+		float airChance = GetTerjeSettingFloat(TerjeSettingsCollection.MEDICINE_INFLUENZA_CONTAGION_AIR_CHANCE);
+		target.AddTerjeInfluenzaExposure(airChance * Math.Clamp(1.0 - protection, 0, 1));
+	}
+
+	// Biological protection of the mask and headgear, read the way vanilla does for airborne agents.
+	static float GetTerjeAirborneProtection(Man man)
+	{
+		if (!man)
+		{
+			return 0;
+		}
+
+#ifdef DAYZ_1_29
+		float protection = PluginTransmissionAgents.GetProtectionLevelEx(DEF_BIOLOGICAL, InventorySlots.MASK, man);
+#else
+		float mask = PluginTransmissionAgents.GetProtectionLevelCachedEquipment(DEF_BIOLOGICAL, ECachedEquipmentItemCategory.MASK, man);
+		float headgear = PluginTransmissionAgents.GetProtectionLevelCachedEquipment(DEF_BIOLOGICAL, ECachedEquipmentItemCategory.EYEWEAR | ECachedEquipmentItemCategory.MASK, man);
+		float protection = Math.Max(mask, headgear);
+#endif
+		return Math.Clamp(protection, 0, 1);
+	}
+ 	
 	override void OnTerjeRPC(PlayerIdentity sender, string id, ParamsReadContext ctx)
 	{
 		super.OnTerjeRPC(sender, id, ctx);
@@ -415,6 +529,22 @@ modded class PlayerBase
 		{
 			if (g_Game.IsDedicatedServer())
 			{
+				// Only the player's own client, in the state in which it asks for this (MissionGameplay.c)
+				if (!sender || !GetIdentity() || sender.GetId() != GetIdentity().GetId())
+				{
+					return;
+				}
+				
+				if (!GetTerjeSettingBool(TerjeSettingsCollection.MEDICINE_MIND_USE_RANDOM_GESTURES))
+				{
+					return;
+				}
+				
+				if (!GetTerjeStats() || GetTerjeStats().GetMindLevel() < 4)
+				{
+					return;
+				}
+				
 				Weapon_Base weapon;
 				if (Weapon_Base.CastTo(weapon, GetItemInHands()))
 				{
@@ -428,6 +558,12 @@ modded class PlayerBase
 		}
 		else if (id == "tm.body.drag")
 		{
+			// Server -> client only, the server moves the body itself
+			if (g_Game.IsDedicatedServer())
+			{
+				return;
+			}
+			
 			Param2<vector, vector> dragPayload;
 			if (!ctx.Read(dragPayload))
 				return;

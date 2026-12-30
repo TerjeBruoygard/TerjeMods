@@ -8,10 +8,11 @@ modded class TerjeStartScreenParams
 	{
 		super.Build(player);
 		
-		if (player.GetTerjeStats() != null)
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
-			m_sleep = player.GetTerjeStats().GetSleepingValue();
-			m_mind = player.GetTerjeStats().GetMindValue();
+			m_sleep = stats.GetSleepingValue();
+			m_mind = stats.GetMindValue();
 		}
 	}
 	
@@ -19,10 +20,14 @@ modded class TerjeStartScreenParams
 	{
 		super.OnServerTick(player, deltaTime);
 		
-		if (g_Game && g_Game.IsDedicatedServer() && (player.GetTerjeStats() != null))
+		if (g_Game && g_Game.IsDedicatedServer())
 		{
-			player.GetTerjeStats().SetSleepingValue(m_sleep);
-			player.GetTerjeStats().SetMindValue(m_mind);
+			TerjePlayerStats stats = player.GetTerjeStats();
+			if (stats)
+			{
+				stats.SetSleepingValue(m_sleep);
+				stats.SetMindValue(m_mind);
+			}
 		}
 	}
 	
@@ -47,16 +52,20 @@ modded class TerjeStartScreenParams
 	{
 		super.OnServerDone(player);
 		
-		if (player.IsAlive() && (player.GetTerjeStats() != null))
+		if (player.IsAlive())
 		{
-			if (m_sleep > 0)
+			TerjePlayerStats stats = player.GetTerjeStats();
+			if (stats)
 			{
-				player.GetTerjeStats().SetSleepingValue(m_sleep);
-			}
-			
-			if (m_mind > 0)
-			{
-				player.GetTerjeStats().SetMindValue(m_mind);
+				if (m_sleep > 0)
+				{
+					stats.SetSleepingValue(m_sleep);
+				}
+				
+				if (m_mind > 0)
+				{
+					stats.SetMindValue(m_mind);
+				}
 			}
 		}
 	}

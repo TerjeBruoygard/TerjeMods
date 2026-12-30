@@ -14,11 +14,15 @@ modded class ItemBase
 				if (ownerPlayer && ownerPlayer.IsAlive() && ownerPlayer.GetTerjeSkills() != null && ownerPlayer.GetTerjeSkills().GetPerkValue("surv", "durequip", perkValue))
 				{
 					m_terjeSkillsDamageModifier = Math.Clamp(1.0 + perkValue, 0, 1);
-				
-					float addHealth = damageResult.GetDamage("", "Health") * Math.Clamp(Math.AbsFloat(perkValue), 0, 1);
-					if (addHealth > 0)
+					
+					float actualDmg = damageResult.GetDamage("", "Health");
+					if (actualDmg == actualDmg) //protection against NaN
 					{
-						AddHealth("", "Health", addHealth);
+						actualDmg *= Math.Clamp(Math.AbsFloat(perkValue), 0, 1);
+						if (actualDmg > 0)
+						{
+							AddHealth("", "Health", actualDmg);
+						}
 					}
 				}
 			}

@@ -147,7 +147,7 @@ modded class ActionSkinning
 					string itemType = item.GetType();
 					if (uniqItemsCache.Find(itemType) != -1)
 					{
-						if (Math.RandomFloat01() > skillModifier)
+						if (TerjeEventInverse(skillModifier))
 						{
 							item.Delete();
 						}
@@ -190,7 +190,7 @@ modded class ActionSkinning
 					float newQuantityInit = item2.GetQuantityMax() * Math.RandomFloat01() * meathunterInitSetting;
 					float newQuantityAdd = (item2.GetQuantityMax() - newQuantityMin) * meathuntSkill;
 					float newQuantityTotal = Math.Max(newQuantityMin, newQuantityInit + newQuantityAdd);
-					item2.SetQuantity(newQuantityTotal);
+					item2.SetQuantity(Math.Round(newQuantityTotal));
 				}
 				else if (item2.IsPeltBase())
 				{

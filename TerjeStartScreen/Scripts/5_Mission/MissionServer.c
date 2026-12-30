@@ -3,16 +3,21 @@ modded class MissionServer
 	override void InvokeOnConnect(PlayerBase player, PlayerIdentity identity)
 	{
 		super.InvokeOnConnect(player, identity);
+		
 		GetPluginTerjeRespawnObjects().SendToClient(identity);
 		
-		if ((player.GetTerjeStats() != null) && (player.GetTerjeStats().IsStartScreenInProgress()))
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (stats)
 		{
-			if (player.m_terjeStartScreenParams == null)
+			if (stats.IsStartScreenInProgress())
 			{
-				player.SetTerjeServerStartScreenImmunity(false);
-				player.ClearInventory();
-				player.SetTerjeMaintenanceMode(true);
-				player.SetHealth("", "", 0);
+				if (player.m_terjeStartScreenParams == null)
+				{
+					player.SetTerjeServerStartScreenImmunity(false);
+					player.ClearInventory();
+					player.SetTerjeMaintenanceMode(true);
+					player.SetHealth("", "", 0);
+				}
 			}
 		}
 	}

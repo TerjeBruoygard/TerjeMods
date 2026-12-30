@@ -32,10 +32,14 @@ class ActionDisinfectSutureSelf: ActionDisinfectBase
 		PlayerBase target = PlayerBase.Cast(action_data.m_Player);
 		if (action_data.m_MainItem && target)
 		{
-			if (target.GetTerjeStats().GetSuturesDirty() > 0)
+			TerjePlayerStats stats = target.GetTerjeStats();
+			if (stats)
 			{
-				target.GetTerjeStats().SetSuturesDirty(target.GetTerjeStats().GetSuturesDirty() - 1);
-				target.GetTerjeStats().SetSuturesClean(target.GetTerjeStats().GetSuturesClean() + 1);
+				if (stats.GetSuturesDirty() > 0)
+				{
+					stats.SetSuturesDirty(stats.GetSuturesDirty() - 1);
+					stats.SetSuturesClean(stats.GetSuturesClean() + 1);
+				}
 			}
 		}
 		
@@ -83,10 +87,14 @@ class ActionDisinfectSutureTarget: ActionDisinfectBase
 		{
 			if (CanReceiveAction(action_data.m_Target))
 			{
-				if (target.GetTerjeStats().GetSuturesDirty() > 0)
+				TerjePlayerStats stats = target.GetTerjeStats();
+				if (stats)
 				{
-					target.GetTerjeStats().SetSuturesDirty(target.GetTerjeStats().GetSuturesDirty() - 1);
-					target.GetTerjeStats().SetSuturesClean(target.GetTerjeStats().GetSuturesClean() + 1);
+					if (stats.GetSuturesDirty() > 0)
+					{
+						stats.SetSuturesDirty(stats.GetSuturesDirty() - 1);
+						stats.SetSuturesClean(stats.GetSuturesClean() + 1);
+					}
 				}
 				
 				Apply(action_data);

@@ -11,17 +11,20 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 	{
 		super.OnServerFixedTick(player, deltaTime);
 		
+		TerjePlayerStats stats = player.GetTerjeStats();
+		if (!stats) return;
+		
 		int antiradLevel = 0;
 		float antiradTime = 0;
-		if (player.GetTerjeStats().GetAntirad(antiradLevel, antiradTime))
+		if (stats.GetAntirad(antiradLevel, antiradTime))
 		{
 			if (antiradTime > 0)
 			{
-				player.GetTerjeStats().SetAntirad(antiradLevel, antiradTime - deltaTime);
+				stats.SetAntirad(antiradLevel, antiradTime - deltaTime);
 			}
 			else if (antiradLevel > 0)
 			{
-				player.GetTerjeStats().SetAntirad(0, 0);
+				stats.SetAntirad(0, 0);
 			}
 		}
 		
@@ -35,8 +38,8 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 			m_immunityInterval -= deltaTime;
 		}
 		
-		float radiationValue = player.GetTerjeStats().GetRadiationValue();
-		float radiationAccumulator = player.GetTerjeStats().GetRadiationAccumulated();
+		float radiationValue = stats.GetRadiationValue();
+		float radiationAccumulator = stats.GetRadiationAccumulated();
 		if (radiationAccumulator > 0)
 		{
 			if (antiradLevel > 0)
@@ -75,20 +78,14 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 				}
 			}
 
-			player.GetTerjeStats().SetRadiationAccumulated(radiationAccumulator);
+			stats.SetRadiationAccumulated(radiationAccumulator);
 		}
 		
 		if (radiationValue > 0)
 		{
-			float immunityMod = 1.0;
 			float perkRadgenMod = 1.0;
 			if (player.GetTerjeSkills())
 			{
-				float resdiseasesmod;
-				if (player.GetTerjeSkills().GetSkillModifierValue("immunity", "resdiseasesmod", resdiseasesmod))
-				{
-					immunityMod += resdiseasesmod;
-				}
 				float radregen;
 				if (player.GetTerjeSkills().GetPerkValue("immunity", "radregen", radregen))
 				{
@@ -108,14 +105,12 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 				GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_COMMON_DEC_PER_SEC, radiationDecPerSec);	
 			}
 			
-			radiationValue -= (radiationDecPerSec * immunityMod * perkRadgenMod * deltaTime);
-			player.GetTerjeStats().SetRadiationValue(radiationValue);
+			radiationValue -= (radiationDecPerSec * perkRadgenMod * deltaTime);
+			stats.SetRadiationValue(radiationValue);
 			
 			if (radiationValue > 1)
 			{
-				float radiationLightSymptomChance = 0;
-				GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_LIGHT_SYMPTOM_CHANCE, radiationLightSymptomChance);
-				if (Math.RandomFloat01() < radiationLightSymptomChance * deltaTime)
+				if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_LIGHT_SYMPTOM_CHANCE) * deltaTime))
 				{
 					float radiationVomitForceModifier = 1;
 					GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_VOMIT_FORCE_MODIFIER, radiationVomitForceModifier);					
@@ -125,9 +120,7 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 			
 			if (radiationValue > 2)
 			{
-				float radiationHeavySymptomChance = 0;
-				GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_HEAVY_SYMPTOM_CHANCE, radiationHeavySymptomChance);
-				if (Math.RandomFloat01() < radiationHeavySymptomChance * deltaTime)
+				if (TerjeEvent(GetTerjeSettingFloat(TerjeSettingsCollection.RADIATION_HEAVY_SYMPTOM_CHANCE) * deltaTime))
 				{
 					player.GetSymptomManager().QueueUpPrimarySymptom(SymptomIDs.SYMPTOM_PAIN_LIGHT);
 					player.GetBleedingManagerServer().AttemptAddBleedingSource( Math.RandomIntInclusive(0, 5) );
@@ -138,7 +131,7 @@ class TerjePlayerModifierRadiation : TerjePlayerModifierBase
 				float dmgForce = (radiationValue - 2.0) * radiationCriticalDmgMultiplier;
 				DecreasePlayerHealth(player, TerjeDamageSource.RADIATION, dmgForce * deltaTime);
 				
-				if (!player || !player.IsAlive() || player.GetTerjeStats() == null)
+				if (!player || !player.IsAlive())
 				{
 					return;
 				}

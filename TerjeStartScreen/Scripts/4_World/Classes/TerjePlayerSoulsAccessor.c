@@ -64,19 +64,23 @@ modded class TerjePlayerSoulsAccessor
 		{
 			int oldSouls = GetCount();
 			int newSouls = oldSouls + count;
-			if ((newSouls > oldSouls) && m_Player && (!m_Player.GetTerjeMaintenanceMode()) && (m_Player.GetTerjeStats() != null))
+			if ((newSouls > oldSouls) && m_Player && (!m_Player.GetTerjeMaintenanceMode()))
 			{
-				int timeout = GetTerjeSettingInt(TerjeSettingsCollection.STARTSCREEN_SOULS_GAIN_TIMEOUT);
-				if (timeout > 0)
+				TerjePlayerStats stats = m_Player.GetTerjeStats();
+				if (stats)
 				{
-					int lastGainTimestamp = 0;
-					int serverTimestamp = GetTerjeServertime().GetTimestamp();
-					if (m_Player.GetTerjeStats().GetInstantTimestamp("$tss.sg", lastGainTimestamp) && (serverTimestamp < (lastGainTimestamp + timeout)))
+					int timeout = GetTerjeSettingInt(TerjeSettingsCollection.STARTSCREEN_SOULS_GAIN_TIMEOUT);
+					if (timeout > 0)
 					{
-						return;
+						int lastGainTimestamp = 0;
+						int serverTimestamp = GetTerjeServertime().GetTimestamp();
+						if (stats.GetInstantTimestamp("$tss.sg", lastGainTimestamp) && (serverTimestamp < (lastGainTimestamp + timeout)))
+						{
+							return;
+						}
+						
+						stats.SetInstantTimestamp("$tss.sg", serverTimestamp + timeout);
 					}
-					
-					m_Player.GetTerjeStats().SetInstantTimestamp("$tss.sg", serverTimestamp + timeout);
 				}
 			}
 			

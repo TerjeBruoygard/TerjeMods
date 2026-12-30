@@ -2,20 +2,20 @@ modded class TerjePlayerModifierBase
 {
 	override float GetPlayerImmunity(PlayerBase player)
 	{
+		float immunity = super.GetPlayerImmunity(player);
+		if (player.GetTerjeStats())
+		{
+			immunity += player.GetTerjeStats().GetInternalImmunity();
+		}
 		if (player.GetTerjeSkills())
 		{
-			if (player.GetTerjeSkills().IsPerkRegistered("immunity", "resdiseasesmod"))
+			float immunityMod;
+			if (player.GetTerjeSkills().GetSkillModifierValue("immunity", "resdiseasesmod", immunityMod))
 			{
-				float immunityMod;
-				if (player.GetTerjeSkills().GetSkillModifierValue("immunity", "resdiseasesmod", immunityMod))
-				{
-					return Math.Clamp(immunityMod, 0, 1);
-				}
-				
-				return 0;
+				immunity += immunityMod;
 			}
 		}
 		
-		return player.GetTerjeStats().GetInternalImmunity();
+		return Math.Clamp(immunity, 0, 1);
 	}
 }

@@ -108,18 +108,18 @@ modded class StaminaHandler
 				m_terjeUpdateTimer = 0;
 				
 				float athleticSkillModifier;
-				float athleticPerkModifier;
 				if (!m_Player.GetTerjeSkills().GetSkillModifierValue("athlc", "maxstaminamod", athleticSkillModifier))
 				{
 					athleticSkillModifier = 0;
 				}
 				
+				float athleticPerkModifier;
 				if (!m_Player.GetTerjeSkills().GetPerkValue("athlc", "enduring", athleticPerkModifier))
 				{
 					athleticPerkModifier = 0;
 				}
 				
-				float athleticGlobalStaminaModifier = athleticSkillModifier + (athleticPerkModifier * 3);
+				float athleticGlobalStaminaModifier = athleticSkillModifier + athleticPerkModifier; 
 				float newMaxStaminaModifier = Math.Max(1.0, athleticGlobalStaminaModifier + 1.0);
 				if (m_terjeMaxStaminaModifier != newMaxStaminaModifier)
 				{
@@ -133,30 +133,34 @@ modded class StaminaHandler
 				}
 				
 				float jumperPerkModifier;
-				if (m_Player.GetTerjeSkills().GetPerkValue("strng", "jumper", jumperPerkModifier))
+				if (!m_Player.GetTerjeSkills().GetPerkValue("strng", "jumper", jumperPerkModifier))
 				{
-					m_StaminaModifiers.GetModifierData(EStaminaModifiers.JUMP).SetTerjeModifier(jumperPerkModifier);
-					m_StaminaModifiers.GetModifierData(EStaminaModifiers.CLIMB).SetTerjeModifier(jumperPerkModifier);
-					m_StaminaModifiers.GetModifierData(EStaminaModifiers.VAULT).SetTerjeModifier(jumperPerkModifier);
+					jumperPerkModifier = 0;
 				}
+				m_StaminaModifiers.GetModifierData(EStaminaModifiers.JUMP).SetTerjeModifier(jumperPerkModifier);
+				m_StaminaModifiers.GetModifierData(EStaminaModifiers.CLIMB).SetTerjeModifier(jumperPerkModifier);
+				m_StaminaModifiers.GetModifierData(EStaminaModifiers.VAULT).SetTerjeModifier(jumperPerkModifier);
 				
 				float defencePerkModifier;
-				if (m_Player.GetTerjeSkills().GetPerkValue("strng", "mrdefence", defencePerkModifier))
+				if (!m_Player.GetTerjeSkills().GetPerkValue("strng", "mrdefence", defencePerkModifier))
 				{
-					m_StaminaModifiers.GetModifierData(EStaminaModifiers.MELEE_EVADE).SetTerjeModifier(defencePerkModifier);
+					defencePerkModifier = 0;
 				}
+				m_StaminaModifiers.GetModifierData(EStaminaModifiers.MELEE_EVADE).SetTerjeModifier(defencePerkModifier);
 				
 				float lattkspeedPerkModifier;
-				if (m_Player.GetTerjeSkills().GetPerkValue("strng", "lattkspeed", lattkspeedPerkModifier))
+				if (!m_Player.GetTerjeSkills().GetPerkValue("strng", "lattkspeed", lattkspeedPerkModifier))
 				{
-					m_StaminaModifiers.GetModifierData(EStaminaModifiers.MELEE_LIGHT).SetTerjeModifier(lattkspeedPerkModifier);
+					lattkspeedPerkModifier = 0;
 				}
+				m_StaminaModifiers.GetModifierData(EStaminaModifiers.MELEE_LIGHT).SetTerjeModifier(lattkspeedPerkModifier);
 				
 				float hattkspeedPerkModifier;
-				if (m_Player.GetTerjeSkills().GetPerkValue("strng", "hattkspeed", hattkspeedPerkModifier))
+				if (!m_Player.GetTerjeSkills().GetPerkValue("strng", "hattkspeed", hattkspeedPerkModifier))
 				{
-					m_StaminaModifiers.GetModifierData(EStaminaModifiers.MELEE_HEAVY).SetTerjeModifier(hattkspeedPerkModifier);
+					hattkspeedPerkModifier = 0;
 				}
+				m_StaminaModifiers.GetModifierData(EStaminaModifiers.MELEE_HEAVY).SetTerjeModifier(hattkspeedPerkModifier);
 			}
 		}
 
@@ -165,7 +169,6 @@ modded class StaminaHandler
 			m_StaminaConsumers.SetTerjeMaxStaminaModifier(m_terjeMaxStaminaModifier);
 		}
 		
-		m_StaminaDepletion /= m_terjeMaxStaminaModifier;
 		super.Update(deltaT, pCurrentCommandID);
 	}
 	
