@@ -1,0 +1,26 @@
+ImageSetClass {
+ Name "TerjePerkGunplay_icon"
+ RefSize 256 256
+ Textures {
+  ImageSetTextureClass {
+   mpix 1
+   path "TerjeSkills/Textures/Icons/TerjePerkGunplay.paa"
+  }
+ }
+ Images {
+  ImageSetDefClass tp_gunplay {
+   Name "tp_gunplay"
+   Pos 0 0
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass tp_gunplay_black {
+   Name "tp_gunplay_black"
+   Pos 128 0
+   Size 128 128
+   Flags 0
+  }
+ }
+ Groups {
+ }
+}

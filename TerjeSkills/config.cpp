@@ -36,7 +36,8 @@ class CfgMods
 					"TerjeSkills/Textures/Icons/PerkBorders.imageset", 
 					"TerjeSkills/Textures/Icons/PerkLevels.imageset", 
 					"TerjeSkills/Textures/Icons/TerjePerk.imageset",
-					"TerjeSkills/Textures/Icons/TerjePerkBlack.imageset"
+					"TerjeSkills/Textures/Icons/TerjePerkBlack.imageset",
+					"TerjeSkills/Textures/Icons/TerjePerkGunplay.imageset"
 				};
 			};
 			class gameScriptModule
